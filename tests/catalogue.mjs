@@ -242,8 +242,9 @@ console.log('\n═══ Arborescence de la boutique /eshop ═══');
   verifier('/eshop lie le catalogue complet', accueil.includes('href="/eshop/catalogue"'));
   const { rayonsBoutique, collectionsDuRayon, urlRayon } = await import('../data/produits.mjs');
   const { marques } = await import('../data/marques.mjs');
-  verifier('7 rayons : Froid, Cuisson, Fours, Laverie, Buanderie, Extraction, Consommables',
-    rayonsBoutique.map((r) => r.nom).join(',') === 'Froid,Cuisson,Fours,Laverie,Buanderie,Extraction,Consommables');
+  // Rayon Préparation ajouté le 04/12/2026 (pétrins, machines à chantilly).
+  verifier('8 rayons : Froid, Cuisson, Fours, Préparation, Laverie, Buanderie, Extraction, Consommables',
+    rayonsBoutique.map((r) => r.nom).join(',') === 'Froid,Cuisson,Fours,Préparation,Laverie,Buanderie,Extraction,Consommables');
   verifier('chaque collection publique appartient à un rayon',
     categoriesPubliques.every((c) => rayonsBoutique.some((r) => r.slug === c.rayon)),
     categoriesPubliques.filter((c) => !rayonsBoutique.some((r) => r.slug === c.rayon)).map((c) => c.slug).join(', '));
@@ -891,6 +892,54 @@ console.log('\n═══ Lave-vaisselle Miele retirés (03/12/2026) ═══');
   const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
   verifier('leurs anciennes adresses redirigent vers la collection',
     ['ptd-702', 'ptd-703', 'pfd-101', 'pfd-404', 'pfd-407'].every((m) => vercel.redirects.some((x) => x.source.includes(`miele-${m}`) && x.destination === '/eshop/lave-vaisselle-professionnel')));
+}
+
+console.log('\n═══ Atosa, groupe Furnotel, Angelo Po, Bartscher (04/12/2026) ═══');
+{
+  const fs = await import('node:fs');
+  // Grille des forfaits de pose décidée par la direction, par fiche.
+  const lots = [
+    { nom: 'Atosa', mod: 'atosa', exp: 'Atosa', fiches: /^https:\/\/atosafr\.fr\//, sansPhoto: [],
+      forfait: (r) => (/2-3 portes/.test(r) ? 250 : 150) },
+    { nom: 'groupe Furnotel', mod: 'furnotel', exp: 'Furnotel', fiches: /^https:\/\/(www\.(furnotel\.fr|isotech\.fr|nosem\.mc|sofraca\.fr)|cdnapi\.interactiv-database\.fr)\//, sansPhoto: [],
+      forfait: (r) => (r === 'Four Caruso' ? 850 : /^Four /.test(r) ? 250 : 150) },
+    { nom: 'Angelo Po', mod: 'angelo-po', exp: 'AngeloPo', fiches: null, sansPhoto: [],
+      forfait: (r) => (/^(Marmite|Sauteuse) /.test(r) ? 550 : 350) },
+    { nom: 'Bartscher', mod: 'bartscher', exp: 'Bartscher', fiches: /^https:\/\/bartscher\.com\//, sansPhoto: ['Grill contact'],
+      forfait: (r) => (r === 'Four pizza NT' ? 250 : 150) },
+  ];
+  for (const l of lots) {
+    const m = await import(`../data/${l.mod}.mjs`);
+    const liste = m[`produits${l.exp}`];
+    const manquantes = m[`refs${l.exp}Manquantes`];
+    verifier(`${l.nom} : toutes les versions sont au tarif généré`, !manquantes.length, manquantes.join(', '));
+    const brut = fs.readFileSync(`data/${l.mod}-tarif.mjs`, 'utf8').split('\n').filter((x) => !x.startsWith('//')).join('\n');
+    const { tarif } = await import(`../data/${l.mod}-tarif.mjs`);
+    const champs = new Set(Object.values(tarif).flatMap((t) => Object.keys(t)));
+    verifier(`${l.nom} : le tarif ne contient que prix public et fiche technique`,
+      [...champs].every((c) => ['prix', 'fiche'].includes(c)) && !/cost|revient|achat|remise|note/i.test(brut.replace(/"https:[^"]*"/g, '')), [...champs].join(', '));
+    const conds = liste.flatMap((p) => p.conditionnements.map((c) => ({ p, c })));
+    verifier(`${l.nom} : ${liste.length} fiches, ${conds.length} versions, toutes avec un prix public`,
+      conds.every(({ c }) => typeof c.prix === 'number' && c.prix > 0));
+    verifier(`${l.nom} : libellés « réf · précision » de 80 caractères au plus, sans doublon`,
+      conds.every(({ c }) => c.label.startsWith(c.refFabricant + ' · ') && c.label.length <= 80)
+      && liste.every((p) => new Set(p.conditionnements.map((c) => c.label)).size === p.conditionnements.length));
+    if (l.fiches) {
+      const liens = conds.map(({ c }) => c.ficheFabricant).filter(Boolean);
+      verifier(`${l.nom} : fiches techniques uniquement chez le fabricant`, liens.length && liens.every((u) => l.fiches.test(u)));
+    }
+    const sans = liste.filter((p) => !p.photo).map((p) => p.ref);
+    verifier(`${l.nom} : chaque fiche a sa photo (sauf ${l.sansPhoto.join(', ') || 'aucune'})`,
+      sans.join() === l.sansPhoto.join() && liste.every((p) => !p.photo || fs.existsSync(`static/assets/produits/${p.photo}.jpg`)), sans.join(', '));
+    verifier(`${l.nom} : photos sans métadonnées EXIF`,
+      liste.filter((p) => p.photo).every((p) => !fs.readFileSync(`static/assets/produits/${p.photo}.jpg`).includes('Exif')));
+    const ecarts = liste.filter((p) => p.type === 'machine' && forfaitDe(p)?.conditionnements[0].prix !== l.forfait(p.ref));
+    verifier(`${l.nom} : chaque machine a son forfait de pose, conforme à la grille`, !ecarts.length, ecarts.map((p) => p.ref).join(', '));
+    const fautes = liste.filter((p) => !fs.existsSync(fichier(p)) || (p.photo && !fs.readFileSync(fichier(p), 'utf8').includes(`© ${p.creditVisuel}`)));
+    verifier(`${l.nom} : fiches générées, avec le crédit du visuel`, !fautes.length, fautes.map((p) => p.ref).join(', '));
+  }
+  verifier('Atosa : pas de gamme MBF (hors sélection)', !tousProduits.some((p) => p.marque === 'Atosa' && /MBF/.test(JSON.stringify(p.conditionnements))));
+  verifier('Elettrobar absent tant que son tarif n’est pas fourni', !tousProduits.some((p) => /elettrobar/i.test(p.marque)));
 }
 
 console.log('\n═══ Redirections des anciennes URL ═══');

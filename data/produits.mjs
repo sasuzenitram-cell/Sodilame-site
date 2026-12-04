@@ -59,6 +59,10 @@ import { produitsCodigel } from './codigel.mjs';
 import { produitsMedcare } from './medcare.mjs';
 import { produitsGamko } from './gamko.mjs';
 import { produitsWinterhalter, appliquerTarifLessiviels } from './winterhalter.mjs';
+import { produitsAtosa } from './atosa.mjs';
+import { produitsFurnotel } from './furnotel.mjs';
+import { produitsAngeloPo } from './angelo-po.mjs';
+import { produitsBartscher } from './bartscher.mjs';
 
 export const categoriesProduits = [
   {
@@ -325,6 +329,141 @@ export const categoriesProduits = [
       "Une sauteuse multifonction saisit, fait bouillir, frit et confit dans la même cuve. Elle remplace plusieurs appareils du fourneau, et c'est souvent la solution quand une cuisine manque de feux sans pouvoir s'agrandir.",
     conseil:
       "Chaque machine est vendue avec son forfait de livraison, d'installation et de mise en service. Le raccordement triphasé, l'arrivée d'eau et l'évacuation se vérifient au relevé, avant la commande.",
+  },
+  {
+    slug: 'fourneaux',
+    univers: 'materiel',
+    rayon: 'cuisson',
+    nom: 'Fourneaux et plaques de cuisson',
+    nomCourt: 'Fourneaux',
+    icone: 'cuisson',
+    titreSeo: 'Fourneaux gaz et plaques coup de feu Angelo Po, fourneaux à poser Bartscher',
+    description:
+      'Fourneaux gaz à feux vifs et plaques coup de feu Angelo Po lignes 700 et 900, fourneaux électriques à poser Bartscher, livrés, raccordés et mis en service par nos techniciens dans les Bouches-du-Rhône, le Gard et le Vaucluse.',
+    intro:
+      "Le fourneau est la colonne vertébrale de la cuisine. Ligne 700 pour le restaurant, ligne 900 pour la grosse cuisine et la collectivité, ou un fourneau électrique à poser quand la cuisine n'a pas la place d'un piano.",
+    conseil:
+      "Chaque appareil est vendu avec son forfait de livraison, d'installation et de mise en service. Le gaz (naturel ou propane), l'alimentation électrique et l'extraction se vérifient au relevé, avant la commande : un appareil de cuisson ne se raccorde pas n'importe où.",
+  },
+  {
+    slug: 'friteuses',
+    univers: 'materiel',
+    rayon: 'cuisson',
+    nom: 'Friteuses professionnelles',
+    nomCourt: 'Friteuses',
+    icone: 'cuisson',
+    titreSeo: 'Friteuses professionnelles gaz et électriques Angelo Po et Bartscher',
+    description:
+      'Friteuses sur coffre Angelo Po lignes 700 et 900, gaz ou électriques, et friteuses de comptoir Bartscher, livrées, raccordées et mises en service par nos techniciens.',
+    intro:
+      "Une friteuse se choisit sur le volume frit au coup de feu, pas sur le volume de la cuve : c'est la puissance qui fait remonter l'huile en température entre deux paniers. Sur coffre pour la cuisine, de comptoir pour le snack et le bar.",
+    conseil:
+      "Chaque appareil est vendu avec son forfait de livraison, d'installation et de mise en service. Le gaz (naturel ou propane), l'alimentation électrique et l'extraction se vérifient au relevé, avant la commande : un appareil de cuisson ne se raccorde pas n'importe où.",
+  },
+  {
+    slug: 'planchas-grillades',
+    univers: 'materiel',
+    rayon: 'cuisson',
+    nom: 'Planchas, grills et grillades',
+    nomCourt: 'Planchas et grills',
+    icone: 'cuisson',
+    titreSeo: 'Planchas, grills contact et grillades professionnels Angelo Po et Bartscher',
+    description:
+      'Planchas électriques et gaz, grills contact, grills à pierres de lave et grillades barreaudées Angelo Po et Bartscher, livrés et installés par nos techniciens.',
+    intro:
+      'La plancha saisit à plat, le grill marque, le grill contact cuit des deux côtés à la fois. Choisissez sur ce que vous servez le plus : un burger, une entrecôte et un panini ne demandent pas le même appareil.',
+    conseil:
+      "Chaque appareil est vendu avec son forfait de livraison, d'installation et de mise en service. Le gaz (naturel ou propane), l'alimentation électrique et l'extraction se vérifient au relevé, avant la commande : un appareil de cuisson ne se raccorde pas n'importe où.",
+  },
+  {
+    slug: 'marmites-sauteuses',
+    univers: 'materiel',
+    rayon: 'cuisson',
+    nom: 'Marmites et sauteuses basculantes',
+    nomCourt: 'Marmites et sauteuses',
+    icone: 'cuisson',
+    titreSeo: 'Marmites et sauteuses basculantes Angelo Po — vente et installation',
+    description:
+      'Marmites à chauffe indirecte de 60 à 140 L et sauteuses basculantes Angelo Po, gaz ou électriques, installées et raccordées par nos techniciens.',
+    intro:
+      'La marmite et la sauteuse basculante sont les appareils du volume : soupes, sauces, ragoûts et sautés en grande quantité, pour la restauration collective, les cuisines centrales et les traiteurs.',
+    conseil:
+      "Ces appareils demandent une arrivée d'eau, une évacuation au sol devant l'appareil et une forte puissance : le relevé se fait avec vous avant la commande. Chacun est vendu avec son forfait de livraison, d'installation et de mise en service.",
+  },
+  {
+    slug: 'bains-marie-maintien-chaud',
+    univers: 'materiel',
+    rayon: 'cuisson',
+    nom: 'Bains-marie et maintien au chaud',
+    nomCourt: 'Bains-marie',
+    icone: 'cuisson',
+    titreSeo: 'Bains-marie professionnels Angelo Po et Bartscher',
+    description:
+      'Bains-marie électriques Angelo Po lignes 700 et 900 et bains-marie de comptoir Bartscher, pour garder sauces et garnitures au chaud pendant le service.',
+    intro:
+      'Le bain-marie garde au chaud sans dessécher : sauces, purées, garnitures du service ou du buffet, dans des bacs GN ou des pots.',
+    conseil:
+      "Chaque appareil est vendu avec son forfait de livraison, d'installation et de mise en service. Le gaz (naturel ou propane), l'alimentation électrique et l'extraction se vérifient au relevé, avant la commande : un appareil de cuisson ne se raccorde pas n'importe où.",
+  },
+  {
+    slug: 'induction-snacking',
+    univers: 'materiel',
+    rayon: 'cuisson',
+    nom: 'Induction, salamandres et snacking',
+    nomCourt: 'Snacking',
+    icone: 'cuisson',
+    titreSeo: 'Plaques à induction, salamandres et micro-ondes professionnels Bartscher',
+    description:
+      'Plaques et woks à induction posables, salamandres et micro-ondes professionnels Bartscher, livrés et mis en service par nos techniciens.',
+    intro:
+      "Les appareils d'appoint de la cuisine et du bar : un feu à induction sur une simple prise, une salamandre pour gratiner et dorer, un micro-ondes professionnel tout inox.",
+    conseil:
+      "Chaque appareil est vendu avec son forfait de livraison, d'installation et de mise en service. Le gaz (naturel ou propane), l'alimentation électrique et l'extraction se vérifient au relevé, avant la commande : un appareil de cuisson ne se raccorde pas n'importe où.",
+  },
+  {
+    slug: 'fours-a-pizza',
+    univers: 'materiel',
+    rayon: 'fours',
+    nom: 'Fours à pizza',
+    nomCourt: 'Fours à pizza',
+    icone: 'cuisson',
+    titreSeo: 'Fours à pizza électriques Furnotel, Nosem, AFI Collin-Lucy, Sofraca et Bartscher',
+    description:
+      'Fours à pizza électriques à sole réfractaire, de 1 à 18 pizzas, et fours napolitains Furnotel Caruso, livrés, installés et mis en service par nos techniciens dans les Bouches-du-Rhône, le Gard et le Vaucluse.',
+    intro:
+      "Un four à pizza se choisit sur le nombre de pizzas à sortir au coup de feu et sur leur diamètre. Une ou deux chambres, une sole en pierre réfractaire, voûte et sole réglables séparément : c'est ce qui donne une pâte cuite dessous sans brûler la garniture.",
+    conseil:
+      "La plupart des fours à pizza sont en 400 V triphasé, avec des puissances élevées, et demandent une extraction au-dessus de la porte. Nous vérifions l'alimentation, le support et l'extraction avant la commande.",
+  },
+  {
+    slug: 'petrins',
+    univers: 'materiel',
+    rayon: 'preparation',
+    nom: 'Pétrins',
+    nomCourt: 'Pétrins',
+    icone: 'outils',
+    titreSeo: 'Pétrins à spirale professionnels Furnotel, Nosem et AFI Collin-Lucy',
+    description:
+      'Pétrins à spirale de 10 à 120 L, tête fixe ou relevable, vitesse fixe ou variable, livrés et mis en service par nos techniciens.',
+    intro:
+      "Le pétrin à spirale travaille la pâte sans la chauffer : c'est l'outil de la pizzeria et de la boulangerie. Se choisit sur la quantité de pâte par fournée, la tension disponible, et la facilité de nettoyage (cuve amovible).",
+    conseil:
+      "Chaque pétrin est vendu avec son forfait de livraison, d'installation et de mise en service. Vérifiez la tension disponible avant de choisir : de nombreux modèles sont en 400 V triphasé.",
+  },
+  {
+    slug: 'machines-a-chantilly',
+    univers: 'materiel',
+    rayon: 'preparation',
+    nom: 'Machines à chantilly',
+    nomCourt: 'Chantilly',
+    icone: 'outils',
+    titreSeo: 'Machines à chantilly professionnelles Furnotel et Isotech',
+    description:
+      "Machines à chantilly professionnelles Furnotel et Isotech, de 2 à 5 L, jusqu'à 150 L par heure, livrées et mises en service par nos techniciens.",
+    intro:
+      "La machine à chantilly monte la crème à la demande et la garde au froid jusqu'au bec : une texture régulière, sans poche qui traîne au réfrigérateur.",
+    conseil:
+      'Chaque machine est vendue avec son forfait de livraison et de mise en service, qui comprend la démonstration du démontage et du nettoyage quotidien à votre équipe.',
   },
   {
     slug: 'accessoires-ivario',
@@ -1349,6 +1488,14 @@ export const produits = [
   // WINTERHALTER (laverie) — fiches, versions et prix dans data/winterhalter.mjs
   // =========================================================================
   ...produitsWinterhalter,
+  // =========================================================================
+  // ATOSA, GROUPE FURNOTEL, ANGELO PO, BARTSCHER (04/12/2026) — fiches et prix
+  // dans data/atosa.mjs, furnotel.mjs, angelo-po.mjs, bartscher.mjs
+  // =========================================================================
+  ...produitsAtosa,
+  ...produitsFurnotel,
+  ...produitsAngeloPo,
+  ...produitsBartscher,
 ];
 
 // Prix publics Winterhalter (tarif 2026) des produits lessiviels ci-dessus.
@@ -1606,6 +1753,52 @@ const PRIX_FORFAITS = {
   'BiBloc Compact': 750,
   // Pack CARSAT (10/11/2026) : lave-verres + osmoseur + adoucisseur, une seule pose.
   'Pack CARSAT': 750,
+  // Atosa — grille du froid (03/12/2026) : saladettes, tables, soubassements et
+  // armoires 1 porte 150 € ; armoires 2 et 3 portes 250 €.
+  MSF: 150,
+  MPF: 150,
+  MGF: 150,
+  'MCF positive 1 porte': 150,
+  'MCF positive 2-3 portes': 250,
+  'MCF négative 1 porte': 150,
+  'MCF négative 2-3 portes': 250,
+  // Groupe Furnotel (03/12/2026) : chantilly 150 €, pétrin 150 €, four à pizza
+  // électrique 250 €, four napolitain Caruso 850 €.
+  Prima: 150,
+  Beta: 150,
+  'Chantilly Isotech': 150,
+  'Pétrin PE tête fixe': 150,
+  'Pétrin PE tête relevable': 150,
+  'Nosem IF VS': 150,
+  'Nosem IR VS': 150,
+  'Pétrin AFI PD / PM': 150,
+  'Four Tekno': 250,
+  'Four Pyralis': 250,
+  'Four FAPE': 250,
+  'Four Sofraca': 250,
+  'Four Caruso': 850,
+  // Cuisson (04/12/2026) : appareil à poser 150 € ; élément de cuisson raccordé
+  // au gaz ou à l'électricité 350 € ; marmite ou sauteuse basculante 550 €.
+  'Fourneau gaz 700': 350,
+  'Fourneau gaz 900': 350,
+  'Plaque coup de feu': 350,
+  'Friteuse 700': 350,
+  'Friteuse 900': 350,
+  'Grillade Angelo Po': 350,
+  'Bain-marie Angelo Po': 350,
+  'Marmite Angelo Po': 550,
+  'Sauteuse Angelo Po': 550,
+  'Friteuses Bartscher': 150,
+  'Plancha GDP électrique': 150,
+  'Plancha GDP gaz': 150,
+  'Grill contact': 150,
+  'Grill pierre de lave': 150,
+  'Fourneau de table Bartscher': 150,
+  'Induction Bartscher': 150,
+  'Salamandre Bartscher': 150,
+  'Micro-ondes Bartscher': 150,
+  'Bain-marie Bartscher': 150,
+  'Four pizza NT': 250,
 };
 
 const LIBELLE_FORFAIT = 'Forfait';
@@ -1681,6 +1874,14 @@ export const machinesCatalogue = [
   { slug: 'buffet', nom: 'Buffet', icone: 'froid' },
   { slug: 'machine-a-glacons', nom: 'Machine à glaçons', icone: 'froid' },
   { slug: 'froid-medical', nom: 'Enceinte médicale', icone: 'froid' },
+  { slug: 'fourneau', nom: 'Fourneau et plaque', icone: 'cuisson' },
+  { slug: 'friteuse', nom: 'Friteuse', icone: 'cuisson' },
+  { slug: 'plancha', nom: 'Plancha et grill', icone: 'cuisson' },
+  { slug: 'marmite', nom: 'Marmite et sauteuse', icone: 'cuisson' },
+  { slug: 'bain-marie', nom: 'Bain-marie', icone: 'cuisson' },
+  { slug: 'four-pizza', nom: 'Four à pizza', icone: 'cuisson' },
+  { slug: 'petrin', nom: 'Pétrin', icone: 'outils' },
+  { slug: 'machine-chantilly', nom: 'Machine à chantilly', icone: 'outils' },
 ];
 
 export const marquesCatalogue = [...new Set(produitsPublics.map((p) => p.marque))].sort();
@@ -1757,7 +1958,7 @@ export const rayonsBoutique = [
     service: 'froid-professionnel',
     marques: ['foster', 'infrico', 'gamko', 'itv', 'atosa'],
     aVenir: ['Chambres froides'],
-    accroche: 'Armoires, tables, cellules de refroidissement, machines à glaçons et froid médical, installés et entretenus par nos frigoristes.',
+    accroche: 'Armoires, tables, saladettes, cellules de refroidissement, machines à glaçons et froid médical, installés et entretenus par nos frigoristes.',
   },
   {
     slug: 'cuisson',
@@ -1765,8 +1966,8 @@ export const rayonsBoutique = [
     icone: 'cuisson',
     service: 'materiel-cuisson-professionnel',
     marques: ['angelo-po', 'capic', 'ambassade-de-bourgogne', 'mkn'],
-    aVenir: ['Fourneaux et pianos', 'Friteuses', 'Planchas et grillades', 'Marmites'],
-    accroche: 'Fourneaux, pianos, friteuses et sauteuses, raccordés au gaz ou à l’électricité par nos techniciens.',
+    aVenir: ['Pianos sur mesure'],
+    accroche: 'Fourneaux, friteuses, planchas, marmites et sauteuses, raccordés au gaz ou à l’électricité par nos techniciens.',
   },
   {
     slug: 'fours',
@@ -1775,7 +1976,16 @@ export const rayonsBoutique = [
     service: 'materiel-cuisson-professionnel',
     marques: ['rational', 'unox', 'mkn'],
     aVenir: ['Fours à convection'],
-    accroche: 'Fours mixtes et fours à convection, installés, réglés et entretenus par nos techniciens.',
+    accroche: 'Fours mixtes et fours à pizza, installés, réglés et entretenus par nos techniciens.',
+  },
+  {
+    slug: 'preparation',
+    nom: 'Préparation',
+    icone: 'outils',
+    service: null,
+    marques: [],
+    aVenir: ['Batteurs-mélangeurs', 'Coupe-légumes et robots'],
+    accroche: 'Pétrins et machines à chantilly, livrés et mis en service par nos techniciens.',
   },
   {
     slug: 'laverie',

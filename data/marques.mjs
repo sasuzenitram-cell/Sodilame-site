@@ -217,6 +217,10 @@ export const marques = [
     ],
     clients: ['Cuisines centrales', 'Restauration collective', 'Hôtellerie', 'Marchés publics'],
     services: ['conception-cuisine-professionnelle', 'materiel-cuisson-professionnel', 'installation-mise-en-service'],
+    boutique: 'fourneaux',
+    boutiqueTitre: 'Angelo Po en boutique',
+    boutiqueTexte: 'Fourneaux, coups de feu, friteuses, grillades, bains-marie, marmites et sauteuses des gammes 700 et 900 au prix public Angelo Po, avec la pose',
+    boutiqueUrl: '/eshop/catalogue?marque=Angelo%20Po#catalogue',
   },
   {
     slug: 'capic',
@@ -422,6 +426,10 @@ export const marques = [
     ],
     clients: ['Snacking et pizzerias', 'Food-trucks', 'Restaurants indépendants', 'Petits commerces alimentaires', 'Premier équipement'],
     services: ['froid-professionnel', 'materiel-cuisson-professionnel', 'depannage-sav-cuisine-professionnelle'],
+    boutique: 'tables-refrigerees',
+    boutiqueTitre: 'Atosa en boutique',
+    boutiqueTexte: 'Tables réfrigérées MSF, saladettes MPF, soubassements MGF et armoires MCF au prix public Atosa, avec la pose',
+    boutiqueUrl: '/eshop/catalogue?marque=Atosa#catalogue',
   },
 
   // =========================================================================
