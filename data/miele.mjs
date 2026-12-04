@@ -1195,7 +1195,9 @@ const lignesTechniques = (desc = '') =>
 
 // Lave-vaisselle retirés de la boutique le 03/12/2026 (fiches gardées ci-dessus
 // pour mémoire ; leurs adresses redirigent vers la collection, vercel.json).
-const RETIRES = new Set(['PTD 702', 'PTD 703', 'PFD 101', 'PFD 404', 'PFD 407']);
+// Paniers U 502 / 504 / 507 / 520 retirés le 04/12/2026 (direction) : la collection
+// « Paniers » disparaît avec eux.
+const RETIRES = new Set(['PTD 702', 'PTD 703', 'PFD 101', 'PFD 404', 'PFD 407', 'U 502', 'U 504', 'U 507', 'U 520']);
 const enVente = fiches.filter((f) => !RETIRES.has(f.ref));
 
 /** Toutes les références du tarif utilisées ici — lu par le générateur. */

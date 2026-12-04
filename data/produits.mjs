@@ -280,21 +280,6 @@ export const categoriesProduits = [
     conseil:
       "Commandez les accessoires avec la machine : ils sont posés le jour de l'installation, et nous vérifions leur compatibilité avant de passer la commande chez Miele.",
   },
-  {
-    slug: 'paniers-lave-vaisselle',
-    univers: 'materiel',
-    rayon: 'laverie',
-    nom: 'Paniers pour lave-vaisselle',
-    nomCourt: 'Paniers',
-    icone: 'laverie',
-    titreSeo: 'Paniers 500 x 500 mm pour lave-vaisselle professionnels Miele',
-    description:
-      "Paniers à assiettes, à couverts, à verres et bistro au format 500 x 500 mm, pour les lave-vaisselle frontaux Miele PTD 702 et PTD 703.",
-    intro:
-      "Un panier de plus, c'est un panier qui se charge pendant que l'autre lave : au coup de feu, c'est souvent ce qui manque le plus à la plonge.",
-    conseil:
-      "Les paniers se choisissent au format de la machine. Ceux-ci sont au format 500 x 500 mm ; pour une autre machine, donnez-nous sa référence avant de commander.",
-  },
 
   {
     slug: 'fours-mixtes',
@@ -1430,7 +1415,7 @@ const PRIX_FORFAITS = {
   // Miele, ajouts du 03/12/2026 : lave-linge 27 et 35 kg et sèche-linge de 28
   // à 44 kg 850 € (direction) ; le reste suit la grille du 29/10 (jusqu'à
   // 10 kg 350 €, 11 à 25 kg 550 €). Colonne lave-linge + sèche-linge 9 kg :
-  // deux machines posées ensemble, rangée à 550 € — à confirmer.
+  // deux machines posées ensemble, 550 € (confirmé le 04/12/2026).
   'PWM 927': 850,
   'PWM 935': 850,
   'PDR 928': 850,

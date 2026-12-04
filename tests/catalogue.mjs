@@ -814,7 +814,7 @@ console.log('\n═══ Bandeau des prix retiré, barre de tri ═══');
     'public/eshop/lave-vaisselle-professionnel/index.html', 'public/eshop/lave-vaisselle-professionnel/winterhalter-uc-m-lave-verres-lave-vaisselle-frontal/index.html'];
   verifier('plus de bandeau « Tous les tarifs ne sont pas encore en ligne »',
     pages.every((f) => !/notice-prix|Tous les tarifs ne sont pas encore en ligne|Tarifs en cours de mise en ligne/.test(fs.readFileSync(f, 'utf8'))));
-  const ray = fs.readFileSync('public/eshop/laverie/index.html', 'utf8');
+  const ray = fs.readFileSync('public/eshop/froid/index.html', 'utf8');
   verifier('rayon : barre de tri avec marque et prix', ray.includes('id="tri-barre"') && ray.includes('id="tri-marque"') && ray.includes('value="prix-asc"'));
   const cat = fs.readFileSync('public/eshop/catalogue/index.html', 'utf8');
   verifier('catalogue : tri par prix, sans second filtre de marque', cat.includes('value="prix-desc"') && !cat.includes('id="tri-marque"'));
@@ -875,6 +875,13 @@ console.log('\n═══ Miele buanderie : ajouts du 03/12/2026 ═══');
   const col = produitsMiele.find((p) => p.ref === 'PDW 909 + PDR 909');
   verifier('colonne PDW 909 : prix = lave-linge + sèche-linge du tarif', col?.conditionnements.map((c) => c.prix).join() === '14055,14763');
   verifier('pas de lave-linge barrière (hors sélection)', !produitsMiele.some((p) => /^PW 6/.test(p.ref)));
+}
+
+{
+  // 04/12/2026 : un prix vide en base ne remplace plus le prix du build par
+  // « Prix sur demande » (500 lignes vides masquaient les prix des machines).
+  const js = readFileSync('static/assets/panier.js', 'utf8');
+  verifier('un prix vide en base laisse le prix du build affiché', !js.includes("textContent = 'Prix sur demande'"));
 }
 
 console.log('\n═══ Lave-vaisselle Miele retirés (03/12/2026) ═══');

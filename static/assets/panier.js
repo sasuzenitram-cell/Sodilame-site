@@ -232,10 +232,12 @@
               cible.className = 'prix'; cible.innerHTML = '<b>' + euros2(t.prix) + '</b>';
               if (eco) cible.appendChild(eco);
             }
-          } else {
-            b.dataset.prix = '';
-            if (cible) { cible.className = 'prix-nc'; cible.textContent = 'Prix sur demande'; }
           }
+          // Prix vide en base : pas de prix saisi dans l'administration. Le
+          // prix du build reste affiché, comme le serveur le retient à la
+          // commande (api/commande.js). Avant le 04/12/2026, il était remplacé
+          // par « Prix sur demande » : 500 lignes vides en base masquaient les
+          // prix des machines.
         });
 
         // Cartes des listes (rayons, collections, catalogue) : même prix que
@@ -270,12 +272,11 @@
           var cible = r.querySelector('.prix, .prix-nc');
           if (!cible) return;
           if (typeof t.prix === 'number') { cible.className = 'prix'; cible.innerHTML = '<b>' + euros2(t.prix) + '</b>'; }
-          else { cible.className = 'prix-nc'; cible.textContent = 'Prix sur demande'; }
         });
         boutons.forEach(function (b) {
           if (!b.dataset.forfaitRef) return;
           var t = carte[b.dataset.forfaitRef + '__' + b.dataset.forfaitCond];
-          if (t) b.dataset.forfaitPrix = typeof t.prix === 'number' ? String(t.prix) : '';
+          if (t && typeof t.prix === 'number') b.dataset.forfaitPrix = String(t.prix);
         });
 
         // Un prix a pu changer depuis la mise au panier : on resynchronise.
@@ -283,9 +284,8 @@
         var modif = false;
         l.forEach(function (x) {
           var t = carte[x.ref + '__' + x.cond];
-          if (!t) return;
-          var np = typeof t.prix === 'number' ? t.prix : null;
-          if (x.prix !== np) { x.prix = np; modif = true; }
+          if (!t || typeof t.prix !== 'number') return; // vide en base : prix du build
+          if (x.prix !== t.prix) { x.prix = t.prix; modif = true; }
         });
         if (modif) { ecrire(l); rendrePanier(); }
       })

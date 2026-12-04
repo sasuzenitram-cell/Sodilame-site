@@ -197,6 +197,31 @@
       "permanent": true
     },
     {
+      "source": "/eshop/paniers-lave-vaisselle",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
+      "source": "/eshop/paniers-lave-vaisselle/miele-u-502-panier-assiettes",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
+      "source": "/eshop/paniers-lave-vaisselle/miele-u-504-panier-couverts",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
+      "source": "/eshop/paniers-lave-vaisselle/miele-u-520-panier-verres",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
+      "source": "/eshop/paniers-lave-vaisselle/miele-u-507-panier-bistro",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
       "source": "/boutique",
       "destination": "/eshop",
       "permanent": true
