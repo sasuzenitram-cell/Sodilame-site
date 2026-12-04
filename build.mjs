@@ -12,7 +12,7 @@ import { articles } from './data/articles.mjs';
 import { cgv } from './data/cgv.mjs';
 import { offres, offresActives, postes, emailRecrutement } from './data/recrutement.mjs';
 import { realisationsDeMarque, realisationsDeCollection, realisationsDuProduit } from './data/realisations.mjs';
-import { marques, universMarques, marquesDeLUnivers, marquesPied, totalMarques, faqDe } from './data/marques.mjs';
+import { marques, universMarques, marquesDeLUnivers, marquesPied, totalMarques, faqDe, logosSansPage } from './data/marques.mjs';
 import {
   produits, produitsPublics, categoriesPubliques, produitsDeCategorie, categorieDuProduit, produitsNav, totalProduits,
   machinesCatalogue, marquesCatalogue, ficheSodilame, forfaitDe, etapesForfait,
@@ -2170,6 +2170,9 @@ const logoMarque = (m, cls = '') =>
     ? `<img class="logo-marque${cls ? ' ' + cls : ''}" src="/assets/marques/${m.logo.fichier}" width="${m.logo.largeur}" height="${m.logo.hauteur}" alt="${esc(m.logo.alt)}" loading="lazy" decoding="async">`
     : '';
 
+/** Logo d'une marque du catalogue : celui de sa page, sinon `logosSansPage`. */
+const logoDuNom = (nom) => pageMarque(nom) || (logosSansPage[nom] ? { logo: logosSansPage[nom] } : undefined);
+
 function boutonAjout(p, c, k) {
   const prix = typeof c.prix === 'number' ? c.prix : '';
   // Une machine emporte son forfait : panier.js lit ces attributs pour créer la
@@ -2192,7 +2195,7 @@ function boutonAjout(p, c, k) {
 function vignetteProduit(p, taille = '') {
   // Le logo de la marque (quand le fabricant nous l'a remis) se pose en
   // pastille en haut à droite, sur la photo comme sur la vignette de secours.
-  const lm = logoMarque(pageMarque(p.marque), 'logo-vign');
+  const lm = logoMarque(logoDuNom(p.marque), 'logo-vign');
   if (p.photo) {
     return `<span class="vign${taille}"><img src="/assets/produits/${p.photo}.jpg" width="800" height="800" alt="${esc(p.marque)} ${esc(p.nom)} — référence ${esc(p.ref)}" loading="lazy" decoding="async">${lm}</span>`;
   }
@@ -2405,7 +2408,7 @@ ${blocForfait()}
       ${marquesBoutique
         .map(
           (m) =>
-            `<a href="${m.page ? `/marques/${m.page.slug}` : `${URL_CATALOGUE}?marque=${encodeURIComponent(m.nom)}#catalogue`}">${logoMarque(m.page)}<b>${esc(m.nom)}</b><span>${pluriel(m.n, 'référence')}</span></a>`
+            `<a href="${m.page ? `/marques/${m.page.slug}` : `${URL_CATALOGUE}?marque=${encodeURIComponent(m.nom)}#catalogue`}">${logoMarque(logoDuNom(m.nom))}<b>${esc(m.nom)}</b><span>${pluriel(m.n, 'référence')}</span></a>`
         )
         .join('\n      ')}
     </div>

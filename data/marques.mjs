@@ -44,6 +44,11 @@
 //          (le portail revendeur n'en propose pas de téléchargement), repris
 //          le 09/11/2026 avec les visuels produit du portail revendeur, sur
 //          décision de la direction et sous sa responsabilité.
+//        — Atosa, Angelo Po, Bartscher, Furnotel, Italforni : logos transmis par la
+//          direction le 04/12/2026 (fond blanc rendu transparent, recadrés),
+//          sous sa responsabilité. Bartscher, Furnotel et Italforni (fours Tekno et
+//          Caruso, distribués par Furnotel) n'ont pas encore de
+//          page marque : leur logo est dans `logosSansPage`, en bas de liste.
 //        — ITV : pas de portail revendeur (achat via CODIGEL). Logo du site
 //          public ITV (itv.es), dont le texte blanc a été passé en gris foncé
 //          pour rester lisible sur fond clair ; repris le 30/10/2026 avec les
@@ -195,6 +200,7 @@ export const marques = [
   {
     slug: 'angelo-po',
     nom: 'Angelo Po',
+    logo: { fichier: 'angelo-po.png', largeur: 310, hauteur: 76, alt: 'Logo Angelo Po' },
     univers: 'cuisson',
     agree: true,
     pays: 'Italie',
@@ -406,6 +412,7 @@ export const marques = [
   {
     slug: 'atosa',
     nom: 'Atosa',
+    logo: { fichier: 'atosa.png', largeur: 213, hauteur: 79, alt: 'Logo Atosa' },
     univers: 'froid',
     agree: true,
     pays: 'Présence européenne : France, Royaume-Uni, Allemagne, Italie',
@@ -1128,6 +1135,17 @@ export const faqDe = (slug) => faqMarques[slug] || [];
 // ---------------------------------------------------------------------------
 // Aides
 // ---------------------------------------------------------------------------
+/**
+ * Logos des marques vendues en boutique sans page /marques (pastille sur les
+ * vignettes et liste des marques de la boutique). Transmis par la direction
+ * le 04/12/2026.
+ */
+export const logosSansPage = {
+  Bartscher: { fichier: 'bartscher.png', largeur: 235, hauteur: 83, alt: 'Logo Bartscher' },
+  Furnotel: { fichier: 'furnotel.png', largeur: 600, hauteur: 177, alt: 'Logo Furnotel' },
+  Italforni: { fichier: 'italforni.png', largeur: 600, hauteur: 250, alt: 'Logo Italforni' },
+};
+
 export const marquesNav = marques.map((m) => ({ nom: m.nom, url: `/marques/${m.slug}` }));
 export const marquesDeLUnivers = (slug) => marques.filter((m) => m.univers === slug);
 export const totalMarques = marques.length;

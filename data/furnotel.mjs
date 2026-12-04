@@ -263,16 +263,17 @@ const fiches = [
   // =========================================================================
   {
     cle: 'tekno',
-    slug: 'furnotel-tekno-four-a-pizza-electrique',
-    marque: 'Furnotel',
+    slug: 'italforni-tekno-four-a-pizza-electrique',
+    marque: 'Italforni',
+    credit: 'Furnotel',
     type: 'machine',
     machines: ['four-pizza'],
     ref: 'Four Tekno',
     categorie: PIZZA,
-    nom: 'Four à pizza électrique Furnotel Tekno, 1 ou 2 chambres',
+    nom: 'Four à pizza électrique Italforni Tekno, 1 ou 2 chambres',
     resume: 'Le four à sole réfractaire en inox, de 4 à 12 pizzas.',
     description:
-      "Le four Tekno cuit sur une pierre réfractaire chauffée par en dessous, avec des résistances visibles à la voûte : voûte et sole se règlent séparément, pour une pâte cuite dessous sans brûler la garniture. Façade inox, porte contrebalancée, éclairage intérieur, jusqu'à 450 °C.",
+      "Le four Tekno cuit sur une pierre réfractaire chauffée par en dessous, avec des résistances visibles à la voûte : voûte et sole se règlent séparément, pour une pâte cuite dessous sans brûler la garniture. Façade inox, porte contrebalancée, éclairage intérieur, jusqu'à 450 °C. Fabriqué par Italforni, distribué en France par Furnotel.",
     usages: ['Pizzerias', 'Restaurants', 'Snacks et food-trucks'],
     caracteristiques: [
       '1 chambre : 4 ou 6 pizzas Ø 30 cm ; 2 chambres : 2 x 4 ou 2 x 6 pizzas',
@@ -376,16 +377,17 @@ const fiches = [
   },
   {
     cle: 'caruso',
-    slug: 'furnotel-caruso-four-a-pizza-napolitaine',
-    marque: 'Furnotel',
+    slug: 'italforni-caruso-four-a-pizza-napolitaine',
+    marque: 'Italforni',
+    credit: 'Furnotel',
     type: 'machine',
     machines: ['four-pizza'],
     ref: 'Four Caruso',
     categorie: PIZZA,
-    nom: 'Four à pizza napolitaine électrique Furnotel Caruso',
+    nom: 'Four à pizza napolitaine électrique Italforni Caruso',
     resume: 'La cuisson napolitaine sans bois ni gaz : 6 ou 9 pizzas de 35 cm.',
     description:
-      "Le Caruso est un four électrique conçu pour la pizza napolitaine : chambre revêtue de pierre réfractaire, températures très élevées, réglage séparé de la voûte et de la sole, commande par écran tactile. Une cellule de pousse à 50 °C intégrée sous le four garde les pâtons à température. C'est le four de la pizzeria qui veut la cuisson au feu de bois sans les contraintes du bois.",
+      "Le Caruso est un four électrique conçu pour la pizza napolitaine : chambre revêtue de pierre réfractaire, températures très élevées, réglage séparé de la voûte et de la sole, commande par écran tactile. Une cellule de pousse à 50 °C intégrée sous le four garde les pâtons à température. C'est le four de la pizzeria qui veut la cuisson au feu de bois sans les contraintes du bois. Fabriqué par Italforni, distribué en France par Furnotel.",
     usages: ['Pizzerias napolitaines', 'Restaurants italiens haut de gamme'],
     caracteristiques: [
       '6 ou 9 pizzas Ø 35 cm',

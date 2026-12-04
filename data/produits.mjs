@@ -427,9 +427,9 @@ export const categoriesProduits = [
     nom: 'Fours à pizza',
     nomCourt: 'Fours à pizza',
     icone: 'cuisson',
-    titreSeo: 'Fours à pizza électriques Furnotel, Nosem, AFI Collin-Lucy, Sofraca et Bartscher',
+    titreSeo: 'Fours à pizza électriques Italforni, Nosem, AFI Collin-Lucy, Sofraca et Bartscher',
     description:
-      'Fours à pizza électriques à sole réfractaire, de 1 à 18 pizzas, et fours napolitains Furnotel Caruso, livrés, installés et mis en service par nos techniciens dans les Bouches-du-Rhône, le Gard et le Vaucluse.',
+      'Fours à pizza électriques à sole réfractaire, de 1 à 18 pizzas, et fours napolitains Italforni Caruso, livrés, installés et mis en service par nos techniciens dans les Bouches-du-Rhône, le Gard et le Vaucluse.',
     intro:
       "Un four à pizza se choisit sur le nombre de pizzas à sortir au coup de feu et sur leur diamètre. Une ou deux chambres, une sole en pierre réfractaire, voûte et sole réglables séparément : c'est ce qui donne une pâte cuite dessous sans brûler la garniture.",
     conseil:

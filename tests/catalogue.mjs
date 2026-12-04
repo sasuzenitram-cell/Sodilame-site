@@ -938,6 +938,24 @@ console.log('\n═══ Atosa, groupe Furnotel, Angelo Po, Bartscher (04/12/202
     const fautes = liste.filter((p) => !fs.existsSync(fichier(p)) || (p.photo && !fs.readFileSync(fichier(p), 'utf8').includes(`© ${p.creditVisuel}`)));
     verifier(`${l.nom} : fiches générées, avec le crédit du visuel`, !fautes.length, fautes.map((p) => p.ref).join(', '));
   }
+  // Logos transmis par la direction le 04/12/2026.
+  const { logosSansPage } = await import('../data/marques.mjs');
+  verifier('logos Bartscher, Furnotel et Italforni présents (marques sans page)',
+    ['Bartscher', 'Furnotel', 'Italforni'].every((n) => logosSansPage[n] && fs.existsSync(`static/assets/marques/${logosSansPage[n].fichier}`)));
+  const vCaruso = fs.readFileSync('public/eshop/fours-a-pizza/index.html', 'utf8');
+  verifier('pastille Italforni et Bartscher sur les vignettes des fours à pizza, Furnotel sur les pétrins',
+    vCaruso.includes('/assets/marques/italforni.png') && vCaruso.includes('/assets/marques/bartscher.png')
+    && fs.readFileSync('public/eshop/petrins/index.html', 'utf8').includes('/assets/marques/furnotel.png'));
+  // 04/12/2026 : Tekno et Caruso sont des fours Italforni distribués par Furnotel.
+  const { produitsFurnotel: pf } = await import('../data/furnotel.mjs');
+  verifier('Tekno et Caruso vendus sous la marque Italforni, visuel crédité Furnotel',
+    ['Four Tekno', 'Four Caruso'].every((r) => { const p = pf.find((x) => x.ref === r); return p.marque === 'Italforni' && p.creditVisuel === 'Furnotel' && p.slug.startsWith('italforni-'); }));
+  const vj = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  verifier('anciennes adresses furnotel-tekno et furnotel-caruso redirigées (301)',
+    ['tekno-four-a-pizza-electrique', 'caruso-four-a-pizza-napolitaine'].every((x) => vj.redirects.some((r) => r.source === `/eshop/fours-a-pizza/furnotel-${x}` && r.destination === `/eshop/fours-a-pizza/italforni-${x}` && r.permanent)));
+  verifier('pastille Atosa et Angelo Po sur leurs vignettes',
+    fs.readFileSync('public/eshop/tables-refrigerees/index.html', 'utf8').includes('/assets/marques/atosa.png')
+    && fs.readFileSync('public/eshop/fourneaux/index.html', 'utf8').includes('/assets/marques/angelo-po.png'));
   verifier('Atosa : pas de gamme MBF (hors sélection)', !tousProduits.some((p) => p.marque === 'Atosa' && /MBF/.test(JSON.stringify(p.conditionnements))));
   verifier('Elettrobar absent tant que son tarif n’est pas fourni', !tousProduits.some((p) => /elettrobar/i.test(p.marque)));
 }

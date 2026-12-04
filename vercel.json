@@ -314,6 +314,16 @@
       "source": "/machine",
       "destination": "/qr",
       "permanent": false
+    },
+    {
+      "source": "/eshop/fours-a-pizza/furnotel-tekno-four-a-pizza-electrique",
+      "destination": "/eshop/fours-a-pizza/italforni-tekno-four-a-pizza-electrique",
+      "permanent": true
+    },
+    {
+      "source": "/eshop/fours-a-pizza/furnotel-caruso-four-a-pizza-napolitaine",
+      "destination": "/eshop/fours-a-pizza/italforni-caruso-four-a-pizza-napolitaine",
+      "permanent": true
     }
   ],
   "rewrites": [
