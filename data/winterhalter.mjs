@@ -57,7 +57,7 @@ const ATT_OPT = "Option montée en usine : à commander avec la machine, ou à f
 // Renvoi vers le pack CARSAT, sur les fiches des machines qui le composent.
 const ENCART_PACK = {
   titre: 'Existe en pack CARSAT.',
-  texte: 'Lave-verres UC-S, UC-M ou UC-L, osmoseur et adoucisseur réunis : l’ensemble « lave-verres avec osmoseur » visé par les aides à la prévention de l’Assurance Maladie.',
+  texte: 'Lave-verres UC-S, UC-M ou UC-L, osmoseur et adoucisseur réunis : l’ensemble « lave-verres avec osmoseur » visé par les aides à la prévention de l’Assurance Maladie. Commandés ensemble, même séparément, un lave-verres UC et son traitement d’eau sont posés au forfait du pack.',
   versRef: 'Pack CARSAT',
   lien: 'Voir le pack lave-verres + osmoseur',
 };
@@ -480,6 +480,7 @@ const fiches = [
     ],
     attention: ATT_EAU,
     versions: [v('20000826', 'MonoMatik 3', T['20000826'])],
+    encart: ENCART_PACK,
   },
   {
     cle: 'duo',
@@ -501,6 +502,7 @@ const fiches = [
     ],
     attention: ATT_EAU,
     versions: [v('20000932', 'DuoMatik 3', T['20000932'])],
+    encart: ENCART_PACK,
   },
   {
     cle: 'bibloc',
@@ -521,6 +523,7 @@ const fiches = [
     ],
     attention: ATT_EAU,
     versions: [v('20006716', 'BiBloc Compact', T['20006716'])],
+    encart: ENCART_PACK,
   },
   {
     cle: 'ats',
@@ -610,9 +613,8 @@ const fiches = [
 // ---------------------------------------------------------------------------
 // Prix publics des produits lessiviels Winterhalter déjà en ligne
 // (data/produits.mjs) : libellé du conditionnement → n° d'article du tarif.
-// A15MC n'y figure pas : les conditionnements affichés (sachets de 0,05 et
-// 0,2 kg) ne correspondent pas à celui du tarif 2026 (boîte de 25 pastilles
-// de 8 g) — à faire vérifier avant de fixer un prix.
+// A15MC : conditionnement et prix posés directement dans produits.mjs le
+// 03/12/2026 (boîte de 25 pastilles, 20006217, 20 € HT).
 // ---------------------------------------------------------------------------
 export const articlesLessivielsWinterhalter = {
   F300: { 'Bidon de 5 L': '20006021', 'Bidon de 12 kg': '20006022', 'Bidon de 25 kg': '20006023' },

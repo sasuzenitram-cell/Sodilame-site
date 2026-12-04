@@ -442,10 +442,11 @@ console.log('\n═══ Sélection RATIONAL ═══');
   verifier('iVario Pro L : une fiche technique par variante, sans doublon',
     (l.match(/href="[^"]+fiche-technique-rational\.pdf"/g) || []).length === 2 && l.includes('sur soubassement'));
   verifier('chaque machine RATIONAL a son forfait', machines.every((m) => forfaitDe(m)));
-  // Grille de la direction du 30/10/2026 : 6 et 10 niveaux 550 €, 20 niveaux 850 €, iVario 750 €.
-  const attendu = (m) => (/^iVario/.test(m.ref) ? 750 : /20-/.test(m.ref) ? 850 : 550);
+  // Grille de la direction du 30/10/2026 : 6 et 10 niveaux 550 €, 20 niveaux 850 €, iVario 750 € ;
+  // iCombi Pro XS 350 € (03/12/2026).
+  const attendu = (m) => (/^iVario/.test(m.ref) ? 750 : /XS/.test(m.ref) ? 350 : /20-/.test(m.ref) ? 850 : 550);
   const ecarts = machines.filter((m) => forfaitDe(m)?.conditionnements[0].prix !== attendu(m));
-  verifier('forfaits RATIONAL conformes à la grille (550 / 850 / 750 € HT)', !ecarts.length, ecarts.map((m) => m.ref).join(', '));
+  verifier('forfaits RATIONAL conformes à la grille (350 / 550 / 850 / 750 € HT)', !ecarts.length, ecarts.map((m) => m.ref).join(', '));
 }
 
 console.log('\n═══ Sélection Foster ═══');
@@ -696,7 +697,7 @@ console.log('\n═══ Sélection Winterhalter ═══');
   verifier('documents Winterhalter : brochures publiques media.winterhalter.com',
     liens.length > 50 && liens.every((u) => u.startsWith('https://media.winterhalter.com/mc/mediabase?assetId=')));
 
-  // Lessiviels déjà en ligne : prix public du tarif 2026, sauf A15MC (conditionnement à vérifier).
+  // Lessiviels déjà en ligne : prix public du tarif 2026 (A15MC : boîte de 25 pastilles, 20 € HT, 03/12/2026).
   const lessiviels = produits.filter((p) => p.marque === 'Winterhalter' && articlesLessivielsWinterhalter[p.ref]);
   verifier(`${lessiviels.length} lessiviels Winterhalter au prix public, avec leur n° d’article`,
     lessiviels.length === Object.keys(articlesLessivielsWinterhalter).length
@@ -820,6 +821,69 @@ console.log('\n═══ Bandeau des prix retiré, barre de tri ═══');
   const cartes = [...cat.matchAll(/data-produit data-ref="[^"]*" data-prix="([^"]*)"/g)].map((m) => m[1]);
   verifier(`chaque carte porte son prix de tri (${cartes.length} cartes)`,
     cartes.length === produits.length && cartes.every((v) => v === '' || Number(v) > 0));
+}
+
+console.log('\n═══ Pose groupée lave-verres + traitement de l’eau ═══');
+{
+  const { POSES_GROUPEES, remisePose } = await import('../data/pose-groupee.mjs');
+  const r = POSES_GROUPEES[0];
+  const f = (ref) => forfaitDe(tousProduits.find((p) => p.ref === ref)).conditionnements[0].prix;
+  const pack = f('Pack CARSAT');
+  const L = (...x) => x.map(([ref, qte = 1]) => ({ ref, qte, forfaitPrix: f(ref) }));
+  verifier('toutes les références de la règle existent et ont un forfait chiffré',
+    [...r.machines, ...r.traitements, r.forfaitDe].every((ref) => typeof f(ref) === 'number'));
+  verifier('UC-M + osmoseur + adoucisseur : 1 850 € ramenés au forfait du pack',
+    f('UC-M') + f('AT Excellence') + f('MonoMatik 3') - remisePose(r, L(['UC-M'], ['AT Excellence'], ['MonoMatik 3']), pack) === pack);
+  verifier('UC-M + adoucisseur seul : forfait du pack',
+    f('UC-M') + f('MonoMatik 3') - remisePose(r, L(['UC-M'], ['MonoMatik 3']), pack) === pack);
+  verifier('traitement d’eau sans lave-verres : pas de remise', remisePose(r, L(['AT Excellence'], ['MonoMatik 3']), pack) === 0);
+  verifier('lave-verres seul : pas de remise', remisePose(r, L(['UC-M', 2]), pack) === 0);
+  verifier('2 lave-verres + 2 osmoseurs + 2 adoucisseurs : deux forfaits de pack',
+    2 * (f('UC-M') + f('AT Excellence') + f('MonoMatik 3')) - remisePose(r, L(['UC-M', 2], ['AT Excellence', 2], ['MonoMatik 3', 2]), pack) === 2 * pack);
+  const fs = await import('node:fs');
+  const js = fs.readFileSync('static/assets/panier.js', 'utf8');
+  const h = fs.readFileSync('public/eshop/panier/index.html', 'utf8');
+  verifier('le panier affiche la remise (configuration transmise par le build)',
+    js.includes('remisesPose(lignes, corps)') && /id="panier-lignes" data-poses="[^"]*Pack|id="panier-lignes" data-poses="\[\{&quot;libelle/.test(h));
+  verifier('les cartes prennent le prix de l’administration et relancent le tri',
+    js.includes("c.dataset.prix = String(p)") && js.includes('window.sodilameTri.trier()'));
+}
+
+verifier('A15MC vendu à la boîte de 25 pastilles, au prix public',
+  tousProduits.find((p) => p.ref === 'A15MC')?.conditionnements.map((c) => `${c.label}=${c.prix}`).join() === 'Boîte de 25 pastilles de 8 g=20');
+
+console.log('\n═══ À commander avec ═══');
+{
+  const fs = await import('node:fs');
+  const { complements } = await import('../data/complements.mjs');
+  const inconnues = Object.entries(complements).flatMap(([m, l]) => [m, ...l].filter((r) => !tousProduits.some((p) => p.ref === r)).map((r) => `${m} → ${r}`));
+  verifier('chaque référence de « À commander avec » existe', !inconnues.length, inconnues.join(', '));
+  verifier('les clés sont des machines, les produits proposés n’en sont pas',
+    Object.entries(complements).every(([m, l]) => tousProduits.find((p) => p.ref === m)?.type === 'machine' && l.every((r) => tousProduits.find((p) => p.ref === r)?.type !== 'machine')));
+  const h = fs.readFileSync('public/eshop/lave-vaisselle-professionnel/winterhalter-uc-m-lave-verres-lave-vaisselle-frontal/index.html', 'utf8');
+  verifier('la fiche UC-M propose détergent, rinçage et pastilles', h.includes('À commander avec') && ['F420e', 'B100N', 'A15MC'].every((r) => h.includes(`class="compl" href="`) && h.includes(`data-ref="${r}"`)));
+}
+
+console.log('\n═══ Miele buanderie : ajouts du 03/12/2026 ═══');
+{
+  const { produitsMiele } = await import('../data/miele.mjs');
+  const f = (ref) => forfaitDe(tousProduits.find((p) => p.ref === ref))?.conditionnements[0].prix;
+  verifier('grosses machines (27/35 kg, séchoirs 28 à 44 kg) : forfait 850 €',
+    ['PWM 927', 'PWM 935', 'PDR 928', 'PDR 944', 'PDR 528', 'PDR 544'].every((r) => f(r) === 850));
+  verifier('libre-service, SlimLine et séchoirs 14 à 22 kg : grille 350 / 550 €',
+    f('PWM 907 SeS') === 350 && ['PWM 511 SES', 'PWM 514 / 520 SeS', 'PDR 914', 'PDR 918', 'PDR 922', 'PDR 511 SlimLine', 'PDR 516 SlimLine'].every((r) => f(r) === 550));
+  const col = produitsMiele.find((p) => p.ref === 'PDW 909 + PDR 909');
+  verifier('colonne PDW 909 : prix = lave-linge + sèche-linge du tarif', col?.conditionnements.map((c) => c.prix).join() === '14055,14763');
+  verifier('pas de lave-linge barrière (hors sélection)', !produitsMiele.some((p) => /^PW 6/.test(p.ref)));
+}
+
+console.log('\n═══ Lave-vaisselle Miele retirés (03/12/2026) ═══');
+{
+  verifier('plus aucun lave-vaisselle Miele en vente',
+    !tousProduits.some((p) => p.marque.startsWith('Miele') && p.categorie === 'lave-vaisselle-professionnel'));
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  verifier('leurs anciennes adresses redirigent vers la collection',
+    ['ptd-702', 'ptd-703', 'pfd-101', 'pfd-404', 'pfd-407'].every((m) => vercel.redirects.some((x) => x.source.includes(`miele-${m}`) && x.destination === '/eshop/lave-vaisselle-professionnel')));
 }
 
 console.log('\n═══ Redirections des anciennes URL ═══');

@@ -172,6 +172,31 @@
       "permanent": true
     },
     {
+      "source": "/eshop/lave-vaisselle-professionnel/miele-ptd-702-lave-vaisselle-bistrot",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
+      "source": "/eshop/lave-vaisselle-professionnel/miele-ptd-703-lave-vaisselle-frontal",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
+      "source": "/eshop/lave-vaisselle-professionnel/miele-pfd-101-lave-vaisselle-profiline",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
+      "source": "/eshop/lave-vaisselle-professionnel/miele-pfd-404-lave-vaisselle-hygiene",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
+      "source": "/eshop/lave-vaisselle-professionnel/miele-pfd-407-lave-vaisselle-hygiene-plus",
+      "destination": "/eshop/lave-vaisselle-professionnel",
+      "permanent": true
+    },
+    {
       "source": "/boutique",
       "destination": "/eshop",
       "permanent": true

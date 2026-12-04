@@ -1,5 +1,5 @@
 // FICHIER GÉNÉRÉ par outils/miele-visuels.mjs — ne pas modifier à la main.
-// Visuels repris de miele-professional.fr le 2026-10-30, sur décision de la
+// Visuels repris de miele-professional.fr le 2026-12-03, sur décision de la
 // direction (30/10/2026). Photos : static/assets/produits/miele/. Les modèles
 // 3D sont lus directement chez Miele (media.miele.com), au clic.
 export const visuelsMiele = {
@@ -234,5 +234,81 @@ export const visuelsMiele = {
   "miele-ptd-703-lave-vaisselle-frontal": {
     "photo": "miele/miele-ptd-703-lave-vaisselle-frontal",
     "source": "https://www.miele-professional.fr/p/ptd-703-inox-3n-ac-380-415v-50hz-16-a-11097680-pp"
+  },
+  "miele-pwm-927-lave-linge-27-kg": {
+    "photo": "miele/miele-pwm-927-lave-linge-27-kg",
+    "source": "https://www.miele-professional.fr/p/pwm-927-el-dv-dd-inox-3n-ac-400v-50hz-50-a-12886660-pp"
+  },
+  "miele-pwm-935-lave-linge-35-kg": {
+    "photo": "miele/miele-pwm-935-lave-linge-35-kg",
+    "source": "https://www.miele-professional.fr/p/pwm-935-el-dv-dd-inox-3n-ac-400v-50hz-63-a-12886800-pp"
+  },
+  "miele-apwm-091-accessoires-pwm-927-935": {
+    "photo": "miele/miele-apwm-091-accessoires-pwm-927-935",
+    "source": "https://www.miele-professional.fr/p/apwm-091-inox-12751020-pp"
+  },
+  "miele-pwm-907-ses-lave-linge-libre-service": {
+    "photo": "miele/miele-pwm-907-ses-lave-linge-libre-service",
+    "source": "https://www.miele-professional.fr/p/pwm-907-self-service-el-dp-1-blanc-lotus-poudre-2n-400v-50hz-16-a-11734930-pp"
+  },
+  "miele-pwm-511-ses-lave-linge-libre-service": {
+    "photo": "miele/miele-pwm-511-ses-lave-linge-libre-service",
+    "source": "https://www.miele-professional.fr/p/pwm-511-self-service-el-dv-poudre-gris-fer-3n-ac-400v-5060hz-16-a-11926540-pp"
+  },
+  "miele-pwm-514-520-ses-lave-linge-libre-service": {
+    "photo": "miele/miele-pwm-514-520-ses-lave-linge-libre-service",
+    "source": "https://www.miele-professional.fr/p/pwm-514-self-service-el-dv-poudre-gris-fer-3n-ac-400v-50hz-16-a-11580330-pp"
+  },
+  "miele-pdw-909-colonne-lave-linge-seche-linge": {
+    "photo": "miele/miele-pdw-909-colonne-lave-linge-seche-linge",
+    "source": "https://www.miele-professional.fr/p/pdw-909-el-dp-dd-poudre-gris-fer-3n-ac-400v-50hz-11969160-pp"
+  },
+  "miele-pdr-914-seche-linge-14-kg": {
+    "photo": "miele/miele-pdr-914-seche-linge-14-kg",
+    "source": "https://www.miele-professional.fr/p/pdr-914-el-poudre-gris-fer-3n-ac-400v-5060hz-25-a-11717830-pp"
+  },
+  "miele-pdr-918-seche-linge-18-kg": {
+    "photo": "miele/miele-pdr-918-seche-linge-18-kg",
+    "source": "https://www.miele-professional.fr/p/pdr-918-el-poudre-gris-fer-3n-ac-400v-5060hz-35-a-11717870-pp"
+  },
+  "miele-pdr-922-seche-linge-22-kg": {
+    "photo": "miele/miele-pdr-922-seche-linge-22-kg",
+    "source": "https://www.miele-professional.fr/p/pdr-922-el-poudre-gris-fer-3n-ac-400v-5060hz-50-a-11718320-pp"
+  },
+  "miele-pdr-928-seche-linge-28-kg": {
+    "photo": "miele/miele-pdr-928-seche-linge-28-kg",
+    "source": "https://www.miele-professional.fr/p/pdr-928-el-poudre-gris-fer-3n-ac-400v-5060hz-50-a-11718330-pp"
+  },
+  "miele-pdr-944-seche-linge-44-kg": {
+    "photo": "miele/miele-pdr-944-seche-linge-44-kg",
+    "source": "https://www.miele-professional.fr/p/pdr-944-el-poudre-gris-fer-3n-ac-400v-5060hz-63-a-11718380-pp"
+  },
+  "miele-pdr-528-seche-linge-28-kg": {
+    "photo": "miele/miele-pdr-528-seche-linge-28-kg",
+    "source": "https://www.miele-professional.fr/p/pdr-528-rop-el-poudre-gris-fer-3n-ac-400v-5060hz-50-a-11718340-pp"
+  },
+  "miele-pdr-544-seche-linge-44-kg": {
+    "photo": "miele/miele-pdr-544-seche-linge-44-kg",
+    "source": "https://www.miele-professional.fr/p/pdr-544-rop-el-poudre-gris-fer-3n-ac-400v-5060hz-63-a-11718350-pp"
+  },
+  "miele-pdr-511-slimline-seche-linge-pompe-a-chaleur": {
+    "photo": "miele/miele-pdr-511-slimline-seche-linge-pompe-a-chaleur",
+    "source": "https://www.miele-professional.fr/p/pdr-511-sl-cop-hp-el-igs-poudre-gris-fer-3n-ac-400v-50hz-16-a-12295760-pp"
+  },
+  "miele-pdr-516-slimline-seche-linge-16-kg": {
+    "photo": "miele/miele-pdr-516-slimline-seche-linge-16-kg",
+    "source": "https://www.miele-professional.fr/p/pdr-516-sl-top-el-gs-poudre-gris-fer-3n-ac-400v-5060hz-25-a-12260240-pp"
+  },
+  "miele-socles-lave-linge-seche-linge": {
+    "photo": "miele/miele-socles-lave-linge-seche-linge",
+    "source": "https://www.miele-professional.fr/p/apcl-084-gris-fer-11776560-pp"
+  },
+  "miele-pompes-doseuses-lessive": {
+    "photo": "miele/miele-pompes-doseuses-lessive",
+    "source": "https://www.miele-professional.fr/p/dos-p2-05573160-pp"
+  },
+  "miele-jetons-monnayeur-c-4060": {
+    "photo": "miele/miele-jetons-monnayeur-c-4060",
+    "source": "https://www.miele-professional.fr/p/apcl-050-01738940-pp"
   }
 };

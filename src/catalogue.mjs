@@ -289,6 +289,9 @@ export const SCRIPT_TRI = `
     if (!window.sodilameCatalogue) window.sodilameCatalogue = { recalculer: appliquer };
   }
   menuOrdre.addEventListener('change', trier);
+  // panier.js met à jour les prix des cartes depuis l'administration, puis
+  // demande un nouveau tri.
+  window.sodilameTri = { trier: trier };
   appliquer();
   barre.hidden = false;
 })();

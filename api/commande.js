@@ -18,6 +18,7 @@ import { lireSession } from '../lib/auth.mjs';
 import { json, corpsRequete } from '../lib/vue.mjs';
 import { envoyer, gabarit, echapper, baseUrl, DESTINATION, TEL } from '../lib/mail.mjs';
 import { produits } from '../data/produits.mjs';
+import { POSES_GROUPEES, remisePose } from '../data/pose-groupee.mjs';
 import { zones } from '../data/zones.mjs';
 
 const normaliser = (s = '') =>
@@ -162,6 +163,7 @@ export default async function handler(req, res) {
   const brut = Array.isArray(corps.lignes) ? corps.lignes.slice(0, 60) : [];
   const lignes = [];
   const refusees = [];
+  const machinesPosees = []; // { ref, qte, forfaitPrix } — pour la pose groupée
 
   for (const l of brut) {
     const cle = `${nettoyer(l?.ref, 40)}__${nettoyer(l?.cond, 80)}`;
@@ -184,7 +186,22 @@ export default async function handler(req, res) {
     const f = officiel.forfait && FORFAITS.get(officiel.forfait);
     if (f) {
       const tf = tarifs.get(`${f.ref}__${f.cond}`);
-      lignes.push({ ...f, qte, prix: tf && tf.prix !== null ? tf.prix : f.prixFichier });
+      const prixF = tf && tf.prix !== null ? tf.prix : f.prixFichier;
+      lignes.push({ ...f, qte, prix: prixF });
+      machinesPosees.push({ ref: officiel.ref, qte, forfaitPrix: prixF });
+    }
+  }
+
+  // Pose groupée (data/pose-groupee.mjs) : un lave-verres et son traitement
+  // d'eau posés ensemble sont facturés au forfait du pack, par une remise.
+  for (const regle of POSES_GROUPEES) {
+    const fp = produits.find((p) => p.ref === regle.forfaitDe)?.forfait;
+    const f = fp && FORFAITS.get(fp);
+    if (!f) continue;
+    const tf = tarifs.get(`${f.ref}__${f.cond}`);
+    const remise = remisePose(regle, machinesPosees, tf && tf.prix !== null ? tf.prix : f.prixFichier);
+    if (remise > 0) {
+      lignes.push({ ref: `POSE-${regle.id.toUpperCase()}`, nom: regle.libelle, marque: 'SODILAME', cond: 'Remise sur les forfaits', qte: 1, prix: -remise, estForfait: true });
     }
   }
   const avecMachine = lignes.some((l) => l.forfait);

@@ -21,8 +21,10 @@
 //     signale, et la fiche doit alors être retirée d'ici.
 //
 // ⚠️  HORS SÉLECTION, sur décision de la direction : lave-verres (PTD 701) et
-//     machines à capot (PTD 901). Le reste du tarif (514 références) reste
-//     disponible sur devis.
+//     machines à capot (PTD 901) ; puis, le 03/12/2026, tous les lave-vaisselle
+//     Miele (PTD 702, PTD 703, PFD 101, PFD 404, PFD 407) : la laverie de la
+//     boutique est Winterhalter, Miele y garde ses paniers et ses produits.
+//     Le reste du tarif (514 références) reste disponible sur devis.
 //
 // Chaque fiche regroupe les VERSIONS d'un même modèle (vidange, carrosserie,
 // options). Une version = un « conditionnement » au sens du panier : son
@@ -873,6 +875,311 @@ const fiches = [
     versions: [v('Universal 61-6kg', 'seau de 6 kg')],
     label: (x) => `ProCare Universal 61 · ${x.court}`,
   },
+  // =========================================================================
+  // AJOUTS DU 03/12/2026 (décision de la direction) : grosses laveuses,
+  // libre-service, colonne, sèche-linge de 14 à 44 kg et SlimLine, socles,
+  // pompes doseuses et jetons.
+  // =========================================================================
+  {
+    slug: 'miele-pwm-927-lave-linge-27-kg',
+    type: 'machine',
+    machines: ['lave-linge'],
+    ref: 'PWM 927',
+    categorie: 'lave-linge-professionnels',
+    nom: 'Lave-linge professionnel 27 kg PWM 927',
+    resume: 'La laveuse 27 kg inox, tambour de 240 litres, pour les blanchisseries intégrées.',
+    description:
+      "Lave-linge professionnel de 27 kg en inox, tambour de 240 litres, essorage à 1 100 tr/min. C'est la machine des blanchisseries intégrées d'hôtel, d'EHPAD ou de village de vacances qui lavent leurs draps sur place. Elle existe en chauffage électrique (dont une version à puissance de chauffe réduite, quand l'abonnement électrique est limité), en chauffage vapeur direct ou indirect pour les sites équipés d'une chaudière, avec robinet de prélèvement, socle de pesée automatique ou tambour spécial salissures.",
+    usages: ['Blanchisseries d’hôtel', 'EHPAD et établissements de santé', 'Villages de vacances et campings', 'Blanchisseries de collectivité'],
+    caracteristiques: [
+      'Tambour 240 L, essorage 1 100 tr/min (facteur G 541)',
+      '1 090 x 1 226 x 1 646 mm, 643 kg',
+      'Chauffage électrique 24 kW en 400 V triphasé, ou vapeur',
+    ],
+    attention:
+      "Une laveuse de plus de 600 kg se prépare comme un chantier : accès jusqu'au local, dalle, scellement, évacuation, alimentation triphasée de forte puissance ou vapeur. Nous faisons le relevé avec vous avant la commande.",
+    versions: [
+      v('PWM927 EL', 'chauffage électrique'),
+      v('PWM927 RH', 'électrique, puissance de chauffe réduite'),
+      v('PWM927 EL ST', 'électrique, robinet de prélèvement'),
+      v('PWM927 EL HS', 'électrique, tambour spécial salissures'),
+      v('PWM927 EL WP', 'électrique, socle de pesée automatique'),
+      v('PWM927 SI', 'chauffage par vapeur indirecte'),
+      v('PWM927 SD', 'chauffage par vapeur directe'),
+    ],
+  },
+  {
+    slug: 'miele-pwm-935-lave-linge-35-kg',
+    type: 'machine',
+    machines: ['lave-linge'],
+    ref: 'PWM 935',
+    categorie: 'lave-linge-professionnels',
+    nom: 'Lave-linge professionnel 35 kg PWM 935',
+    resume: 'Le plus grand lave-linge Miele de la boutique : 35 kg, tambour de 320 litres.',
+    description:
+      "Lave-linge professionnel de 35 kg en inox, tambour de 320 litres : la même construction que le PWM 927, avec un tambour plus profond. Mêmes versions de chauffage (électrique, électrique à puissance réduite, vapeur directe ou indirecte) et mêmes options : robinet de prélèvement, socle de pesée automatique, tambour spécial salissures.",
+    usages: ['Blanchisseries de grande capacité', 'EHPAD et établissements de santé', 'Villages de vacances'],
+    caracteristiques: [
+      'Tambour 320 L, essorage 1 060 tr/min (facteur G 502)',
+      '1 090 x 1 275 x 1 646 mm, 658 kg',
+      'Chauffage électrique 30 kW en 400 V triphasé, ou vapeur',
+    ],
+    attention:
+      "Une laveuse de plus de 600 kg se prépare comme un chantier : accès jusqu'au local, dalle, scellement, évacuation, alimentation triphasée de forte puissance ou vapeur. Nous faisons le relevé avec vous avant la commande.",
+    versions: [
+      v('PWM935 EL', 'chauffage électrique'),
+      v('PWM935 RH', 'électrique, puissance de chauffe réduite'),
+      v('PWM935 EL ST', 'électrique, robinet de prélèvement'),
+      v('PWM935 EL HS', 'électrique, tambour spécial salissures'),
+      v('PWM935 EL WP', 'électrique, socle de pesée automatique'),
+      v('PWM935 SI', 'chauffage par vapeur indirecte'),
+      v('PWM935 SD', 'chauffage par vapeur directe'),
+    ],
+  },
+  {
+    slug: 'miele-apwm-091-accessoires-pwm-927-935',
+    machines: ['lave-linge'],
+    ref: 'Accessoires PWM 927 / 935',
+    categorie: 'accessoires-blanchisserie',
+    nom: 'Socles et accessoires pour lave-linge PWM 927 et PWM 935',
+    resume: 'Socle inox, socle de pesée, robinet de prélèvement et kit eau dure des laveuses 27 et 35 kg.',
+    description:
+      "Les accessoires des lave-linge de 27 et 35 kg. Le socle inox rehausse la machine de 10 cm ; le socle de pesée (6 cm) pèse la charge pour ajuster l'eau et la lessive ; le robinet de prélèvement permet de contrôler l'eau de lavage ; le kit de raccordement est prévu pour les eaux dures, fréquentes dans notre région.",
+    usages: ['Lave-linge PWM 927 et PWM 935'],
+    versions: [
+      v('APWM091', 'socle inox, H 10 cm'),
+      v('APWM092', 'socle de pesée, H 6 cm'),
+      v('APWM090', 'robinet de prélèvement'),
+      v('APWM093', 'kit de raccordement pour eau dure'),
+    ],
+  },
+  {
+    slug: 'miele-pwm-907-ses-lave-linge-libre-service',
+    type: 'machine',
+    machines: ['lave-linge'],
+    ref: 'PWM 907 SeS',
+    categorie: 'lave-linge-professionnels',
+    nom: 'Lave-linge libre-service 7 kg PWM 907 SeS',
+    resume: 'Le 7 kg conçu pour la laverie en libre-service : camping, résidence, laverie.',
+    description:
+      "Lave-linge de 7 kg à commande M Touch Flex dans sa version SeS, réservée par Miele à l'usage en libre-service : programmes simplifiés pour des utilisateurs qui ne connaissent pas la machine, et raccordement d'un système de paiement. Tambour de 64 litres, essorage à 1 600 tr/min, raccordement triphasé ou monophasé. " +
+      VIDANGE,
+    usages: ['Campings — laverie libre-service', 'Résidences et foyers', 'Laveries automatiques'],
+    caracteristiques: ['Tambour 64 L, essorage 1 600 tr/min', '596 x 714 x 850 mm, 101 kg', 'Chauffage 5,3 kW en 400 V (2,65 kW en 230 V)'],
+    attention: ATT_LG + " Le système de paiement (monnayeur ou boîtier) se commande à part.",
+    versions: [
+      v('PWM 907 DP LW SeS', `${DP}, carrosserie blanche`),
+      v('PWM 907 DV LW SeS', `${DV}, carrosserie blanche`),
+      v('PWM 907 DP SST SeS', `${DP}, carrosserie inox`),
+      v('PWM 907 DV SST SeS', `${DV}, carrosserie inox`),
+    ],
+  },
+  {
+    slug: 'miele-pwm-511-ses-lave-linge-libre-service',
+    type: 'machine',
+    machines: ['lave-linge'],
+    ref: 'PWM 511 SES',
+    categorie: 'lave-linge-professionnels',
+    nom: 'Lave-linge libre-service 11 kg PWM 511 SES',
+    resume: 'Le 11 kg de la laverie libre-service, pour les couettes et les grosses charges.',
+    description:
+      "Lave-linge de 11 kg, carrosserie gris acier, en version SES réservée au libre-service. Son tambour de 100 litres prend les couettes et les grosses charges que les clients d'un camping ou d'une laverie ne peuvent pas laver dans un 7 kg. Il existe en version chauffée et en version sans chauffage, alimentée en eau chaude.",
+    usages: ['Campings — laverie libre-service', 'Laveries automatiques', 'Résidences'],
+    caracteristiques: ['Tambour 100 L, essorage 1 100 tr/min', '700 x 818 x 1 020 mm, 148 kg', 'Vidange par clapet (siphon de sol)'],
+    attention: ATT_LG + " Le système de paiement (monnayeur ou boîtier) se commande à part.",
+    versions: [
+      v('PWM 511 SES EL DV IG', 'chauffage électrique 7,95 kW, clapet de vidange'),
+      v('PWM 511 SES EH DV IG', 'sans chauffage (eau chaude), clapet de vidange'),
+    ],
+  },
+  {
+    slug: 'miele-pwm-514-520-ses-lave-linge-libre-service',
+    type: 'machine',
+    machines: ['lave-linge'],
+    ref: 'PWM 514 / 520 SeS',
+    categorie: 'lave-linge-professionnels',
+    nom: 'Lave-linge libre-service 14 et 20 kg PWM 514 SeS / PWM 520 SeS',
+    resume: 'Les grands lave-linge de laverie libre-service, en 14 et 20 kg.',
+    description:
+      "Les lave-linge de 14 et 20 kg de la gamme Benchmark Performance, commande M Touch Pro, en version SeS pour le libre-service, sans boîte à produits. Ce sont les machines des laveries qui veulent proposer un grand format à côté de leurs 7 ou 11 kg.",
+    usages: ['Laveries automatiques', 'Campings', 'Résidences'],
+    caracteristiques: [
+      'PWM 514 SeS : tambour 130 L, 799 x 995 x 1 350 mm, 276 kg, chauffage 9 kW',
+      'PWM 520 SeS : tambour 180 L, 924 x 935 x 1 450 mm, 389 kg, chauffage 15 kW',
+      'Électrique, 400 V triphasé',
+    ],
+    attention: ATT_GROS + " Le système de paiement se commande à part.",
+    versions: [v('PWM 514 SeS', '14 kg, tambour 130 L'), v('PWM 520 SeS', '20 kg, tambour 180 L')],
+  },
+  {
+    slug: 'miele-pdw-909-colonne-lave-linge-seche-linge',
+    type: 'machine',
+    machines: ['lave-linge', 'seche-linge'],
+    ref: 'PDW 909 + PDR 909',
+    categorie: 'lave-linge-professionnels',
+    nom: 'Colonne lave-linge et sèche-linge 9 kg PDW 909',
+    resume: 'Un lave-linge et un sèche-linge de 9 kg superposés, sur 70 cm de large.',
+    description:
+      "Colonne Benchmark Performance Plus : un lave-linge de 9 kg (tambour de 80 litres, boîte à produits) en partie basse et un sèche-linge de 9 kg (tambour de 180 litres) en partie haute, sur moins d'un mètre carré au sol. C'est la solution des buanderies étroites qui ont besoin de laver et de sécher sur place. Le prix comprend les deux machines.",
+    usages: ['Petits hôtels et chambres d’hôtes', 'EHPAD — buanderie d’étage', 'Restaurants', 'Instituts et salons'],
+    caracteristiques: [
+      '692 x 761 x 1 940 mm, 208 kg',
+      'Lave-linge 9 kg (80 L), pompe de vidange, boîte à produits',
+      'Sèche-linge 9 kg (180 L)',
+      'Électrique, 400 V triphasé',
+    ],
+    attention: ATT_LG + ' ' + ATT_SL_EVAC,
+    versions: [
+      { ref: 'PDW 909 EL DP DD IG', court: 'colonne gris acier', avec: '+ PDR 909 EL CP IG' },
+      { ref: 'PDW 909 EL DP DD SST', court: 'colonne inox', avec: '+ PDR909 EL CP SST' },
+    ],
+  },
+
+  // ---- Sèche-linge ---------------------------------------------------------
+  ...[
+    [914, 14, 250, '906 x 852 x 1 400 mm, 160 kg', '13,5 kW', ['PDR 914 EL IG', 'PDR 914 EL SST', 'PDR 914 G IG']],
+    [918, 18, 325, '906 x 1 035 x 1 400 mm, 174 kg', '18 kW', ['PDR 918 EL IG', 'PDR 918 EL SST', 'PDR 918 G IG']],
+    [922, 22, 400, '906 x 1 162 x 1 400 mm, 199 kg', '22,5 kW', ['PDR 922 EL IG', 'PDR 922 EL SST', 'PDR 922 G IG']],
+    [928, 28, 500, '1 206 x 1 019 x 1 640 mm, 243 kg', '27 kW', ['PDR 928 EL IG', 'PDR 928 EL SST', 'PDR 928 G IG']],
+    [944, 44, 800, '1 206 x 1 385 x 1 640 mm, 294 kg', '36 kW', ['PDR 944 EL IG', 'PDR 944 G IG']],
+  ].map(([n, kg, l, dims, kw, refs]) => ({
+    slug: `miele-pdr-${n}-seche-linge-${kg}-kg`,
+    type: 'machine',
+    machines: ['seche-linge'],
+    ref: `PDR ${n}`,
+    categorie: 'seche-linge-professionnels',
+    nom: `Sèche-linge professionnel ${kg} kg PDR ${n}`,
+    resume: `Le séchoir ${kg} kg Performance Plus, tambour de ${l} litres, commande tactile M Touch Pro.`,
+    description:
+      `Sèche-linge professionnel de ${kg} kg, tambour de ${l} litres, gamme Performance Plus à commande tactile M Touch Pro : on y enregistre les programmes de l'établissement, et la sonde d'humidité arrête le séchage quand le linge est sec. Chauffage électrique ou gaz, carrosserie gris acier${refs.some((r) => r.includes('SST')) ? ' ou inox' : ''}.`,
+    usages: kg >= 28 ? ['Blanchisseries d’hôtel', 'EHPAD', 'Villages de vacances'] : ['Hôtels', 'EHPAD et résidences', 'Campings'],
+    caracteristiques: [`Tambour ${l} L`, dims, `Chauffage électrique ${kw} en 400 V triphasé, ou gaz`],
+    attention: ATT_SL_EVAC + ' ' + ATT_GROS,
+    versions: refs.map((r) => v(r, `${r.includes(' G ') ? 'gaz' : 'électrique'}, ${r.endsWith('SST') ? 'inox' : 'gris acier'}`)),
+  })),
+  ...[
+    [528, 28, 500, '1 206 x 1 019 x 1 640 mm, 243 kg', '27 kW', ['PDR 528ROP EL IG', 'PDR 528ROP G IG']],
+    [544, 44, 800, '1 206 x 1 385 x 1 640 mm, 294 kg', '36 kW', ['PDR 544ROP EL IG', 'PDR 544ROP G IG']],
+  ].map(([n, kg, l, dims, kw, refs]) => ({
+    slug: `miele-pdr-${n}-seche-linge-${kg}-kg`,
+    type: 'machine',
+    machines: ['seche-linge'],
+    ref: `PDR ${n}`,
+    categorie: 'seche-linge-professionnels',
+    nom: `Sèche-linge professionnel ${kg} kg PDR ${n}`,
+    resume: `Le séchoir ${kg} kg à commande M Select et sonde d’humidité, tambour de ${l} litres.`,
+    description:
+      `Sèche-linge professionnel de ${kg} kg, tambour de ${l} litres, gamme Performance à commande M Select ROP : le séchage s'arrête sur la sonde d'humidité, sans dépendre d'une minuterie réglée à l'œil. Chauffage électrique ou gaz, carrosserie gris acier. Il s'associe aux lave-linge de 27 et 35 kg.`,
+    usages: ['Blanchisseries d’hôtel', 'EHPAD', 'Villages de vacances'],
+    caracteristiques: [`Tambour ${l} L`, dims, `Chauffage électrique ${kw} en 400 V triphasé, ou gaz`],
+    attention: ATT_SL_EVAC + ' ' + ATT_GROS,
+    versions: refs.map((r) => v(r, `${r.includes(' G ') ? 'gaz' : 'électrique'}, sonde d’humidité, gris acier`)),
+  })),
+  {
+    slug: 'miele-pdr-511-slimline-seche-linge-pompe-a-chaleur',
+    type: 'machine',
+    machines: ['seche-linge'],
+    ref: 'PDR 511 SlimLine',
+    categorie: 'seche-linge-professionnels',
+    nom: 'Sèche-linge étroit 11 kg à pompe à chaleur PDR 511 SlimLine',
+    resume: 'Le séchoir 11 kg de 71 cm de large, à pompe à chaleur : sans gaine d’évacuation.',
+    description:
+      "Sèche-linge SlimLine de 11 kg, 71 cm de large, à pompe à chaleur intégrée : il n'a pas besoin d'évacuation vers l'extérieur, et il consomme nettement moins qu'un séchoir électrique classique. C'est le séchoir des buanderies étroites ou enterrées, où l'on ne peut pas percer de gaine. Commande M Select en version COP (libre-service) ou ROP (sonde d'humidité), en 400 V ou en 230 V.",
+    usages: ['Hôtels et résidences', 'EHPAD', 'Campings — laverie libre-service (COP)'],
+    caracteristiques: ['Tambour 200 L', '711 x 1 075 x 1 800 mm, 193 kg', 'Pompe à chaleur, sans évacuation extérieure'],
+    attention: ATT_GROS,
+    versions: [
+      v('PDR 511 COP SL HP', 'COP libre-service, 400 V'),
+      v('PDR 511 COP SL HP 230 V', 'COP libre-service, 230 V'),
+      v('PDR 511 ROP SL HP', 'ROP sonde d’humidité, 400 V'),
+      v('PDR 511 ROP SL HP 230 V', 'ROP sonde d’humidité, 230 V'),
+    ],
+  },
+  {
+    slug: 'miele-pdr-516-slimline-seche-linge-16-kg',
+    type: 'machine',
+    machines: ['seche-linge'],
+    ref: 'PDR 516 SlimLine',
+    categorie: 'seche-linge-professionnels',
+    nom: 'Sèche-linge étroit 16 kg PDR 516 SlimLine',
+    resume: 'Un séchoir de 16 kg sur 71 cm de large, électrique ou gaz.',
+    description:
+      "Sèche-linge SlimLine de 16 kg, tambour de 300 litres, sur 71 cm de large seulement : il passe là où un séchoir de cette capacité ne tient pas d'habitude. Commande M Select en version TOP (minuterie), COP (libre-service) ou ROP (sonde d'humidité), chauffage électrique ou gaz, façade gris acier avec côtés galvanisés ou gris acier.",
+    usages: ['Hôtels et résidences', 'Campings — laverie libre-service', 'EHPAD'],
+    caracteristiques: ['Tambour 300 L', '711 x 1 089 x 1 800 mm, 146 kg', 'Électrique 13,5 kW (400 V) ou gaz'],
+    attention: ATT_SL_EVAC + ' ' + ATT_GROS,
+    versions: [
+      v('PDR 516 TOP SL EL IG-GS', 'électrique, TOP minuterie, côtés galvanisés'),
+      v('PDR 516 COP SL EL IG-GS', 'électrique, COP libre-service, côtés galvanisés'),
+      v('PDR 516 COP SL EL IG-IG', 'électrique, COP libre-service, gris acier'),
+      v('PDR 516 ROP SL EL IG-GS', 'électrique, ROP sonde d’humidité, côtés galvanisés'),
+      v('PDR 516 ROP SL EL IG-IG', 'électrique, ROP sonde d’humidité, gris acier'),
+      v('PDR 516 COP SL G IG-GS', 'gaz, COP libre-service, côtés galvanisés'),
+      v('PDR 516 COP SL G IG-IG', 'gaz, COP libre-service, gris acier'),
+      v('PDR 516 ROP SL G IG-GS', 'gaz, ROP sonde d’humidité, côtés galvanisés'),
+      v('PDR 516 ROP SL G IG-IG', 'gaz, ROP sonde d’humidité, gris acier'),
+    ],
+  },
+
+  // ---- Accessoires -----------------------------------------------------------
+  {
+    slug: 'miele-socles-lave-linge-seche-linge',
+    machines: ['lave-linge', 'seche-linge'],
+    ref: 'Socles Miele',
+    categorie: 'accessoires-blanchisserie',
+    nom: 'Socles pour lave-linge et sèche-linge Miele',
+    resume: 'Socles ouverts gris acier de 15 à 75 cm, et socles fermés inox, pour mettre le hublot à hauteur.',
+    description:
+      "Un socle remonte le hublot à hauteur de travail : on charge et on décharge sans se baisser, plusieurs fois par jour. Socles ouverts gris acier de 15, 30, 47 ou 75 cm (le 75 cm permet de glisser un panier dessous), socles fermés inox de 30 ou 47 cm, et socles pour lave-linge de 11 kg.",
+    usages: ['Lave-linge et sèche-linge professionnels Miele'],
+    attention: "Chaque socle correspond à une famille de machines : donnez-nous la référence de la vôtre, nous vérifions la compatibilité avant de commander.",
+    versions: [
+      v('APCL 084-1', 'ouvert gris acier, H 15 cm'),
+      v('APCL 085-1', 'ouvert gris acier, H 30 cm'),
+      v('APCL 087-1', 'ouvert gris acier, H 47 cm'),
+      v('APCL 088', 'ouvert gris acier, H 75 cm'),
+      v('APCL 005', 'fermé inox, H 30 cm'),
+      v('APCL 011', 'fermé inox, H 47 cm'),
+      v('APWM 038', 'ouvert gris acier pour PWM 11 kg, H 30 cm'),
+      v('APWM 037', 'fermé gris acier pour PWM 11 kg, H 30 cm'),
+    ],
+  },
+  {
+    slug: 'miele-pompes-doseuses-lessive',
+    machines: ['lave-linge'],
+    ref: 'Pompes doseuses',
+    categorie: 'accessoires-blanchisserie',
+    nom: 'Pompes doseuses de lessive pour lave-linge Miele',
+    resume: 'La lessive dosée par la machine : moins de produit, un linge régulier.',
+    description:
+      "Une pompe doseuse puise la lessive liquide directement dans le bidon et l'injecte au bon moment du programme : plus de dose versée à l'œil, et une consommation de produit maîtrisée. Pompes Saier pour les lave-linge de 8 à 11 kg (à l'unité ou en boîtier de trois), kits Brightwell de 2, 4 ou 6 produits pour les lave-linge de 8 à 35 kg.",
+    usages: ['Lave-linge professionnels Miele de 8 à 35 kg', 'Lessives liquides ProCare Tex'],
+    attention: "Le réglage des doses se fait à la mise en service, selon la dureté de l'eau et le linge lavé : nous le faisons avec vous.",
+    versions: [
+      v('DOS P2', 'pompe Saier, 8 à 11 kg'),
+      v('DOS-GP3', 'boîtier de 3 pompes Saier, 8 à 11 kg'),
+      v('APMW 050', 'kit Brightwell 2 produits, 8 à 35 kg'),
+      v('APMW 051', 'kit Brightwell 4 produits, 8 à 35 kg'),
+      v('APMW 052', 'kit Brightwell 6 produits, 8 à 35 kg'),
+    ],
+  },
+  {
+    slug: 'miele-jetons-monnayeur-c-4060',
+    machines: ['lave-linge', 'seche-linge'],
+    ref: 'Jetons C 4060',
+    categorie: 'accessoires-blanchisserie',
+    nom: 'Jetons et console murale pour monnayeur C 4060',
+    resume: 'Les jetons du monnayeur C 4060, par lots de 50, et sa console murale.',
+    description:
+      "Les jetons du monnayeur à jetons C 4060, par lots de 50, en modèle WM 2, WM 8 ou WM 9 : prenez le modèle de votre monnayeur. La console murale fixe le monnayeur au mur, à côté de la machine.",
+    usages: ['Monnayeur à jetons C 4060', 'Laveries libre-service'],
+    versions: [
+      v('APCL 050', 'lot de 50 jetons WM 2'),
+      v('APCL 051', 'lot de 50 jetons WM 8'),
+      v('APCL 052', 'lot de 50 jetons WM 9'),
+      v('APCL 049', 'console murale pour C 4060'),
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -886,13 +1193,18 @@ const lignesTechniques = (desc = '') =>
     .filter((l) => l && !/^Famille\s*:/.test(l) && !/accessoires professionnels ne sont pas compatibles/i.test(l))
     .map((l) => l.replace(/^Gamme\s*:\s*/, 'Gamme Miele : ').replace(/"/g, ''));
 
+// Lave-vaisselle retirés de la boutique le 03/12/2026 (fiches gardées ci-dessus
+// pour mémoire ; leurs adresses redirigent vers la collection, vercel.json).
+const RETIRES = new Set(['PTD 702', 'PTD 703', 'PFD 101', 'PFD 404', 'PFD 407']);
+const enVente = fiches.filter((f) => !RETIRES.has(f.ref));
+
 /** Toutes les références du tarif utilisées ici — lu par le générateur. */
-export const refsMiele = fiches.flatMap((f) => f.versions.map((x) => x.ref));
+export const refsMiele = enVente.flatMap((f) => f.versions.flatMap((x) => (x.avec ? [x.ref, x.avec] : [x.ref])));
 
 /** Les références introuvables dans le tarif généré (doit rester vide). */
 export const refsMieleManquantes = refsMiele.filter((r) => !tarifMiele[r]);
 
-export const produitsMiele = fiches.map((f) => {
+export const produitsMiele = enVente.map((f) => {
   const { versions, label, caracteristiques, ...reste } = f;
   const t0 = tarifMiele[versions[0].ref] || {};
   return {
@@ -908,11 +1220,15 @@ export const produitsMiele = fiches.map((f) => {
     caracteristiques: caracteristiques || lignesTechniques(t0.description),
     conditionnements: versions.map((x) => {
       const t = tarifMiele[x.ref] || {};
+      // `avec` : seconde référence vendue avec la première (colonne lave-linge
+      // + sèche-linge) ; le prix est la somme des deux prix du tarif.
+      const t2 = x.avec ? tarifMiele[x.avec] || {} : null;
+      const prix = typeof t.prix === 'number' && (!t2 || typeof t2.prix === 'number') ? t.prix + (t2 ? t2.prix : 0) : null;
       return {
-        label: label ? label(x) : `${x.ref} · ${x.court}`,
-        refMiele: x.ref,
-        prix: typeof t.prix === 'number' ? t.prix : null,
-        ...(t.ean ? { ean: t.ean } : {}),
+        label: label ? label(x) : `${x.ref}${x.avec ? ' ' + x.avec : ''} · ${x.court}`,
+        refMiele: x.avec ? `${x.ref} ${x.avec}` : x.ref,
+        prix,
+        ...(t.ean && !x.avec ? { ean: t.ean } : {}),
         ...(t.fiche ? { ficheMiele: t.fiche } : {}),
       };
     }),

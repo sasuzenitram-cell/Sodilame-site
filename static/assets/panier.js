@@ -209,8 +209,6 @@
 
         masquerProduits(horsCatalogue(d.tarifs));
 
-        majNotices(carte);
-
         boutons.forEach(function (b) {
           var t = carte[b.dataset.ref + '__' + b.dataset.cond];
           if (!t) return;
@@ -239,6 +237,29 @@
             if (cible) { cible.className = 'prix-nc'; cible.textContent = 'Prix sur demande'; }
           }
         });
+
+        // Cartes des listes (rayons, collections, catalogue) : même prix que
+        // la fiche, et prix de tri à jour. Le plus petit prix en vente de la
+        // référence ; une référence sans ligne en base garde le prix du build.
+        var mini = {};
+        d.tarifs.forEach(function (t) {
+          if (t.dispo === false || typeof t.prix !== 'number') return;
+          if (!(t.ref in mini) || t.prix < mini[t.ref]) mini[t.ref] = t.prix;
+        });
+        var cartesModifiees = false;
+        Array.prototype.forEach.call(cartes, function (c) {
+          var p = mini[c.dataset.ref];
+          if (typeof p !== 'number' || c.dataset.prix === String(p)) return;
+          c.dataset.prix = String(p);
+          var b = c.querySelector('.prix-carte');
+          if (b) b.textContent = euros2(p);
+          else {
+            var cond = c.querySelector('.prod-bas .cond');
+            if (cond) cond.innerHTML = (cond.dataset.plusieurs ? 'dès ' : '') + '<b class="prix-carte">' + euros2(p) + '</b>';
+          }
+          cartesModifiees = true;
+        });
+        if (cartesModifiees && window.sodilameTri) window.sodilameTri.trier();
 
         // Forfaits : le prix affiché sous la machine, et celui que le bouton
         // transmettra au panier. Un forfait n'est jamais « hors vente » : une
@@ -271,27 +292,35 @@
       .catch(function () { /* l'affichage du build reste valable */ });
   }
 
-  // ---- Bandeau d'explication des prix ----------------------------------------
-  // Le build livre la liste des articles sans prix dans son fichier catalogue.
-  // Un article cesse d'être « sur demande » dès que l'administration lui donne
-  // un prix. Le bandeau disparaît quand il n'en reste plus aucun ; tant qu'il
-  // en reste, il passe au texte du catalogue mixte. Il ne disparaît JAMAIS
-  // simplement parce qu'un premier prix est arrivé.
-  var NOTICE_MIXTE = '<b>Tous les tarifs ne sont pas encore en ligne.</b> Les articles affich\u00e9s \u00ab\u00a0Prix sur demande\u00a0\u00bb se commandent exactement comme les autres\u00a0: nous vous confirmons le montant par retour de mail, avant toute exp\u00e9dition et avant toute facturation.';
-  function majNotices(carte) {
-    document.querySelectorAll('.notice-prix[data-sans-prix]').forEach(function (n) {
-      var liste;
-      try { liste = JSON.parse(n.dataset.sansPrix); } catch (e) { return; }
-      if (!Array.isArray(liste)) return;
-      var total = parseInt(n.dataset.total, 10) || 0;
-      var reste = liste.filter(function (cle) {
-        var t = carte[cle];
-        if (t && t.dispo === false) return false; // retiré de la vente : n'est plus affiché
-        return !(t && typeof t.prix === 'number');
-      });
-      if (!reste.length) n.remove();
-      else if (reste.length < total) n.innerHTML = NOTICE_MIXTE;
+  // ---- Pose groupée (data/pose-groupee.mjs) ----------------------------------
+  // Même calcul que le serveur, qui fait foi : un lave-verres et son traitement
+  // d'eau posés ensemble sont facturés au forfait du pack. Configuration
+  // transmise par le build dans l'attribut data-poses du tableau.
+  function remisesPose(lignes, corps) {
+    var regles;
+    try { regles = JSON.parse(corps.dataset.poses || '[]'); } catch (e) { return []; }
+    var machines = lignes.filter(function (l) { return !l.pour && l.forfait; }).map(function (l) {
+      var f = lignes.find(function (x) { return x.pour === l.k; });
+      return { ref: l.ref, qte: l.qte, forfaitPrix: f && typeof f.prix === 'number' ? f.prix : null };
     });
+    return regles.map(function (r) {
+      if (typeof r.prix !== 'number') return null;
+      function unites(refs) {
+        var u = [];
+        machines.forEach(function (m) {
+          if (refs.indexOf(m.ref) === -1 || typeof m.forfaitPrix !== 'number') return;
+          for (var i = 0; i < m.qte; i++) u.push(m.forfaitPrix);
+        });
+        return u.sort(function (a, b) { return b - a; });
+      }
+      var m = unites(r.machines), t = unites(r.traitements);
+      var k = Math.min(t.length, r.parMachine * m.length);
+      if (!k) return null;
+      var g = Math.ceil(k / r.parMachine);
+      function somme(l, n) { return l.slice(0, n).reduce(function (s, x) { return s + x; }, 0); }
+      var remise = Math.round((somme(t, k) + somme(m, g) - g * r.prix) * 100) / 100;
+      return remise > 0 ? { libelle: r.libelle, remise: remise, groupes: g } : null;
+    }).filter(Boolean);
   }
 
   // ---- Page « panier » -------------------------------------------------------
@@ -341,6 +370,18 @@
       })
       .join('');
 
+    var remises = remisesPose(lignes, corps);
+    corps.innerHTML += remises.map(function (r) {
+      return '<tr class="ligne-forfait ligne-remise">' +
+        '<td><b>' + r.libelle + '</b>' +
+        '<span class="pl-meta">Lave-verres et traitement de l’eau posés ensemble : ' +
+        (r.groupes > 1 ? r.groupes + ' poses groupées' : 'une seule pose') + '</span></td>' +
+        '<td class="num"></td>' +
+        '<td class="num">−\u00a0' + euros(r.remise) + '</td>' +
+        '<td class="num"></td>' +
+        '</tr>';
+    }).join('');
+
     corps.querySelectorAll('button[data-d]').forEach(function (b) {
       b.addEventListener('click', function () {
         var l = lire();
@@ -364,7 +405,7 @@
     });
     var total = connus.reduce(function (s, l) {
       return s + l.prix * l.qte;
-    }, 0);
+    }, 0) - remises.reduce(function (s, r) { return s + r.remise; }, 0);
     document.getElementById('panier-total').textContent = connus.length ? euros(total) + ' HT' : 'à confirmer';
 
     var nm = document.getElementById('note-machines');

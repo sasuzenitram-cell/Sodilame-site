@@ -523,7 +523,7 @@ export const marques = [
     // marque plutôt que vers une seule collection.
     boutique: 'lave-linge-professionnels',
     boutiqueTitre: 'Miele Professional en boutique',
-    boutiqueTexte: 'Lave-linge, sèche-linge, repasseuses et lave-vaisselle Miele Professional au prix public, livrés, installés et mis en service par nos techniciens — avec les accessoires et les produits ProCare',
+    boutiqueTexte: 'Lave-linge, sèche-linge et repasseuses Miele Professional au prix public, livrés, installés et mis en service par nos techniciens — avec les accessoires et les produits ProCare',
     boutiqueUrl: '/eshop/catalogue?marque=Miele+Professional#catalogue',
   },
   {

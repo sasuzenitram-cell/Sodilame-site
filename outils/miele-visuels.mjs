@@ -2,6 +2,10 @@
 // Intègre les visuels Miele relevés sur miele-professional.fr.
 //
 //   node outils/miele-visuels.mjs chemin/vers/miele-visuels.json
+//   node outils/miele-visuels.mjs --ajout chemin/vers/nouvelles-fiches.json
+//
+// Avec --ajout, les fiches du JSON s'ajoutent à data/miele-visuels.mjs (ou y
+// remplacent la leur) ; les autres restent telles quelles.
 //
 // Le JSON est produit dans le navigateur, sur le site Miele Professional : pour
 // chaque fiche, l'image principale du produit (recadrée en 800 x 800 sur fond
@@ -17,7 +21,8 @@
 // ---------------------------------------------------------------------------
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const fichier = process.argv[2];
+const ajout = process.argv[2] === '--ajout';
+const fichier = process.argv[ajout ? 3 : 2];
 if (!fichier) {
   console.error('Usage : node outils/miele-visuels.mjs <miele-visuels.json>');
   process.exit(1);
@@ -28,7 +33,7 @@ mkdirSync(dossier, { recursive: true });
 
 const seulementMiele = (u) => (typeof u === 'string' && /^https:\/\/media\.miele(-professional)?\.com\/[\w./-]+$/.test(u) ? u : null);
 
-const visuels = {};
+const visuels = ajout ? { ...(await import('../data/miele-visuels.mjs')).visuelsMiele } : {};
 let photos = 0;
 let vues = 0;
 for (const [slug, v] of Object.entries(brut)) {
@@ -48,7 +53,8 @@ for (const [slug, v] of Object.entries(brut)) {
     if (seulementMiele(v.usdz)) e.usdz = v.usdz;
     vues++;
   }
-  if (typeof v.page === 'string' && v.page.startsWith('https://www.miele-professional.fr/')) e.source = v.page;
+  const page = v.page || v.source;
+  if (typeof page === 'string' && page.startsWith('https://www.miele-professional.fr/')) e.source = page;
   if (Object.keys(e).length) visuels[slug] = e;
 }
 

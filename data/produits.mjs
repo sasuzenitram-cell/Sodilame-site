@@ -227,11 +227,11 @@ export const categoriesProduits = [
     nom: 'Lave-vaisselle professionnels',
     nomCourt: 'Lave-vaisselle',
     icone: 'laverie',
-    titreSeo: 'Lave-verres et lave-vaisselle professionnels Winterhalter et Miele — vente et installation',
+    titreSeo: 'Lave-verres et lave-vaisselle professionnels Winterhalter — vente et installation',
     description:
-      "Lave-verres et lave-vaisselle frontaux Winterhalter UC, lave-vaisselle à capot PT, lave-vaisselle Miele à surchauffeur et à eau renouvelée, livrés, installés et mis en service par nos techniciens dans les Bouches-du-Rhône, le Gard et le Vaucluse.",
+      "Lave-verres et lave-vaisselle frontaux Winterhalter UC, lave-verres à osmoseur intégré et lave-vaisselle à capot PT, livrés, installés et mis en service par nos techniciens dans les Bouches-du-Rhône, le Gard et le Vaucluse.",
     intro:
-      "Le frontal se glisse sous un comptoir : c'est le lave-verres du bar et le lave-vaisselle de la petite restauration. Le lave-vaisselle à capot prend le relais dès que la plonge enchaîne les paniers, entre une table d'entrée et une table de sortie. Et pour les crèches, les EHPAD et les établissements de santé, le lave-vaisselle à eau renouvelée change son eau à chaque cycle.",
+      "Le frontal se glisse sous un comptoir : c'est le lave-verres du bar et le lave-vaisselle de la petite restauration. Le lave-vaisselle à capot prend le relais dès que la plonge enchaîne les paniers, entre une table d'entrée et une table de sortie.",
     conseil:
       "Chaque machine de cette famille est vendue avec son forfait de livraison, d'installation et de mise en service : nous la recevons à l'atelier, la préparons, la livrons, la raccordons et la réglons sur votre eau, puis nous montrons son fonctionnement à votre équipe. Sur l'eau de notre région, c'est ce réglage qui décide de l'aspect de votre vaisselle pendant les dix ans qui suivent.",
   },
@@ -1044,17 +1044,16 @@ export const produits = [
     nom: 'Pastilles d’autonettoyage A15MC',
     resume: 'Une pastille dans la cuve, le programme d’autonettoyage fait le reste.',
     description:
-      "Pastille destinée au programme d'autonettoyage des lave-vaisselle et lave-verres Winterhalter. Elle élimine le calcaire, le film graisseux et les odeurs que le cycle de lavage ordinaire ne traite pas. Elle ne contient ni chlore ni phosphate, et son intérêt pratique est la manipulation : le personnel n'a aucun contact avec le produit, contrairement à un détartrant liquide qu'il faut verser et doser. C'est le geste d'entretien le plus rentable d'une laverie — sur nos eaux calcaires, il conditionne la durée de vie du surchauffeur.",
+      "Pastille destinée au programme d'autonettoyage des lave-vaisselle et lave-verres Winterhalter. Elle élimine le calcaire, le film graisseux et les odeurs que le cycle de lavage ordinaire ne traite pas. Elle ne contient pas de chlore, et son intérêt pratique est la manipulation : le personnel n'a aucun contact avec le produit, contrairement à un détartrant liquide qu'il faut verser et doser. C'est le geste d'entretien le plus rentable d'une laverie — sur nos eaux calcaires, il conditionne la durée de vie du surchauffeur.",
     usages: ['Programme d’autonettoyage', 'Détartrage de la cuve', 'Élimination des odeurs'],
-    caracteristiques: ['Pastilles de 8 g', 'Sans chlore ni phosphate', 'Aucun contact avec le produit', 'pH 9,5'],
+    caracteristiques: ['Pastilles de 8 g, boîte de 25', 'Sans chlore', 'Aucun contact avec le produit', 'pH 9,5'],
     // Dosage constructeur, repris de la fiche technique : il dépend du modèle.
     dosage: 'UC : 1 pastille · PT : 2 pastilles · UF : 2 à 3 pastilles · CTR/MTR/MTF : 1 pastille par cuve',
     attention:
       "Ne convient pas à l'argent, à l'aluminium — même anodisé — ni aux alliages métalliques. Retirer le film protecteur avant usage, et le filtre et le tamis en cas de nettoyage manuel.",
-    conditionnements: [
-      { label: 'Carton de 20 sachets de 0,05 kg', prix: null },
-      { label: 'Carton de 10 sachets de 0,2 kg', prix: null },
-    ],
+    // Conditionnement du tarif Winterhalter 2026 (03/12/2026) : boîte de 25
+    // pastilles, réf. 20006217, prix public 20 € HT.
+    conditionnements: [{ label: 'Boîte de 25 pastilles de 8 g', prix: 20, refFabricant: '20006217' }],
   },
 
   // ---- Entretien fours Rational -------------------------------------------
@@ -1400,10 +1399,8 @@ appliquerTarifLessiviels(produits);
 //   fours mixtes 6 et 10 niveaux (1/1 et 2/1) ...... 550 €
 //   fours mixtes 20 niveaux ......................... 850 €
 //   sauteuses multifonctions iVario ................. 750 €
-// L'iCombi Pro XS (6-2/3) est un four 6 niveaux : rangé à 550 €.
-// Les machines de 10 kg (sèche-linge PDR 510 et PDR 910) sont rangées à 350 € :
-// « en dessous de 10 kg » / « entre 11 et 25 », 10 kg tombe dans la première
-// tranche. À confirmer par la direction.
+// iCombi Pro XS (6-2/3) : 350 € (direction, 03/12/2026).
+// Sèche-linge de 10 kg (PDR 510 et PDR 910) : 350 €, confirmé le 03/12/2026.
 const PRIX_FORFAITS = {
   'PWM 906': 350,
   'PWM 507': 350,
@@ -1428,13 +1425,27 @@ const PRIX_FORFAITS = {
   'PDR 522': 550,
   'HM 16-83': 850,
   'PRI 210': 850,
-  'PTD 702': null,
-  'PTD 703': null,
-  'PFD 101': null,
-  'PFD 404': null,
-  'PFD 407': null,
   // RATIONAL : grille de la direction du 30/10/2026.
-  'iCombi Pro XS 6-2/3': 550,
+  'iCombi Pro XS 6-2/3': 350,
+  // Miele, ajouts du 03/12/2026 : lave-linge 27 et 35 kg et sèche-linge de 28
+  // à 44 kg 850 € (direction) ; le reste suit la grille du 29/10 (jusqu'à
+  // 10 kg 350 €, 11 à 25 kg 550 €). Colonne lave-linge + sèche-linge 9 kg :
+  // deux machines posées ensemble, rangée à 550 € — à confirmer.
+  'PWM 927': 850,
+  'PWM 935': 850,
+  'PDR 928': 850,
+  'PDR 944': 850,
+  'PDR 528': 850,
+  'PDR 544': 850,
+  'PWM 907 SeS': 350,
+  'PWM 511 SES': 550,
+  'PWM 514 / 520 SeS': 550,
+  'PDW 909 + PDR 909': 550,
+  'PDR 914': 550,
+  'PDR 918': 550,
+  'PDR 922': 550,
+  'PDR 511 SlimLine': 550,
+  'PDR 516 SlimLine': 550,
   'iCombi Pro 6-1/1': 550,
   'iCombi Pro 10-1/1': 550,
   'iCombi Pro 6-2/1': 550,

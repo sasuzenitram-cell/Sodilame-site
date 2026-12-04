@@ -20,6 +20,8 @@ import {
 } from './data/produits.mjs';
 import { pageQr, pagePanne, pageAudit } from './src/qr.mjs';
 import { SCRIPT_FILTRES, SCRIPT_TRI, barreTri, groupeFiltres } from './src/catalogue.mjs';
+import { POSES_GROUPEES } from './data/pose-groupee.mjs';
+import { complements } from './data/complements.mjs';
 import {
   page, ariane, schemaAriane, schemaLocalBusiness, schemaFaq, blocFaq, blocSecteurs,
   blocEtapes, blocFormules, blocMySodilame, blocCtaFinal, blocContact, blocLivraison, formulaire,
@@ -2214,7 +2216,7 @@ function carteProduit(p) {
     : estMachine(p)
     ? '<span class="cond">Livrée, installée, mise en service</span>'
     : p.conditionnements.length > 1
-      ? `<span class="cond">${p.conditionnements.length} conditionnements</span>`
+      ? `<span class="cond" data-plusieurs="1">${p.conditionnements.length} conditionnements</span>`
       : `<span class="cond">${esc(c0.label)}</span>`;
   return `<a class="card prod" href="${urlProduit(p)}"
         data-produit data-ref="${esc(p.ref)}" data-prix="${mini ?? ''}" data-famille="${esc(p.categorie)}" data-marque="${esc(p.marque)}" data-machines="${esc((p.machines || []).join(' '))}" data-texte="${esc([categorieDuProduit(p)?.nom, ...p.conditionnements.map((c) => c.label)].join(' '))}">
@@ -2741,6 +2743,34 @@ ${blocCtaFinal('Un doute sur une référence ?', "Appelez-nous ou envoyez une ph
 // ===========================================================================
 // Encart de renvoi vers une autre fiche de la même marque (champ `encart` :
 // titre, texte, versRef = réf. de la fiche visée, lien = texte du lien).
+// « À commander avec » (data/complements.mjs) : consommables et accessoires
+// proposés sous les caractéristiques d'une machine. Chaque ligne porte
+// data-produit / data-ref : panier.js en met le prix à jour et la masque si
+// la référence est retirée de la vente.
+function blocComplements(p) {
+  const liste = (complements[p.ref] || [])
+    .map((ref) => produitsPublics.find((x) => x.ref === ref))
+    .filter(Boolean)
+    .slice(0, 4);
+  if (!liste.length) return '';
+  return `<h2>À commander avec</h2>
+        <p>Les produits que nous livrons le plus souvent avec cette machine, sans frais de port.</p>
+        <div class="complements">
+          ${liste
+            .map((x) => {
+              const mini = prixMini(x);
+              const prix = mini !== null
+                ? `<span class="cond"${x.conditionnements.length > 1 ? ' data-plusieurs="1"' : ''}>${x.conditionnements.length > 1 ? 'dès ' : ''}<b class="prix-carte">${euros(mini)} HT</b></span>`
+                : `<span class="cond"${x.conditionnements.length > 1 ? ' data-plusieurs="1"' : ''}>Prix sur demande</span>`;
+              return `<a class="compl" href="${urlProduit(x)}" data-produit data-ref="${esc(x.ref)}" data-prix="${mini ?? ''}">
+            ${x.photo ? `<img src="/assets/produits/${x.photo}.jpg" width="64" height="64" alt="" loading="lazy" decoding="async">` : `<span class="compl-vide">${svg('bidon')}</span>`}
+            <span class="compl-txt"><b>${esc(x.nom)}</b><span class="prod-bas">${prix}<span class="more">Voir →</span></span></span>
+          </a>`;
+            })
+            .join('\n          ')}
+        </div>`;
+}
+
 function encartProduit(p) {
   const e = p.encart;
   const cible = e && produitsPublics.find((x) => x.ref === e.versRef && x.marque === p.marque);
@@ -2967,6 +2997,7 @@ ${ariane(fil)}
             : ''
         }
         ${encartProduit(p)}
+        ${blocComplements(p)}
 
         ${blocDocs}
         ${blocFichesFabricant}
@@ -3077,6 +3108,13 @@ ${
 // ===========================================================================
 // E-SHOP — panier /eshop/panier
 // ===========================================================================
+// Configuration de la pose groupée transmise au panier (data/pose-groupee.mjs),
+// avec le prix du forfait du pack au moment du build. Le serveur fait foi.
+const posesPanier = POSES_GROUPEES.map((r) => {
+  const f = forfaitDe(produits.find((p) => p.ref === r.forfaitDe) || {});
+  return { libelle: r.libelle, machines: r.machines, traitements: r.traitements, parMachine: r.parMachine, prix: f?.conditionnements[0].prix ?? null };
+});
+
 function commandePage() {
   const fil = [
     { nom: 'Accueil', url: '/' },
@@ -3107,7 +3145,7 @@ ${ariane(fil)}
         <div id="panier-table" hidden>
           <table class="panier">
             <thead><tr><th>Article</th><th class="num">Qté</th><th class="num">Total</th><th></th></tr></thead>
-            <tbody id="panier-lignes"></tbody>
+            <tbody id="panier-lignes" data-poses="${esc(JSON.stringify(posesPanier))}"></tbody>
           </table>
           <div class="panier-total">
             <span>Total estimé HT</span>

@@ -1,22 +1,70 @@
 // ---------------------------------------------------------------------------
 // FICHIER GÉNÉRÉ — ne pas modifier à la main.
 //   node outils/miele-tarif.mjs <1_Import_Produits_MIELE_….csv>
-// Source : dd4e40cd-1_Import_Produits_MIELE_2026_creation.csv (tarif Miele Professional 07/2026,
-// SmartBiz 01/2026), le 2026-10-28.
+// Source : 1_Import_Produits_MIELE_2026_creation.csv (tarif Miele Professional 07/2026,
+// SmartBiz 01/2026), le 2026-12-03.
 // Prix = prix public conseillé Miele, HT. Aucun prix d'achat ici.
 // ---------------------------------------------------------------------------
 export const tarifMiele = {
+  "+ PDR 909 EL CP IG": {
+    "prix": 5873,
+    "ean": "4002516523581",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11969170_FRF_FR-fr-FR.pdf",
+    "description": "+ Sèche-linge 9 kg EL (Electrique) IG (gris acier) 3NAC 400V 50/60Hz partie haute\nGamme : Colonne Lave-linge / Sèche-linge 9 kg Benchmark Performance Plus\nFamille : Lave-linge professionnels"
+  },
+  "+ PDR909 EL CP SST": {
+    "prix": 6204,
+    "ean": "4002516533436",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11994170_FRF_FR-fr-FR.pdf",
+    "description": "+ Sèche-linge EL (Electrique) SST (inox) 3NAC 400V 50/60Hz partie haute\nGamme : Colonne Lave-linge / Sèche-linge 9 kg Benchmark Performance Plus\nFamille : Lave-linge professionnels"
+  },
   "APCL 001": {
     "prix": 225,
     "ean": "4002516142478",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11167420_FRF_FR-fr-FR.pdf",
     "description": "Cadre de superposition inox pour PWM 50X / 90X et PDR 50X / 90X inox ou blanc\nGamme : Cadre de superposition lave-linge / sèche-linge\nFamille : Lave-linge professionnels"
   },
+  "APCL 005": {
+    "prix": 692,
+    "ean": "4002516228349",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11318800_FRF_FR-fr-FR.pdf",
+    "description": "Socle fermé Inox H 30 cm\nGamme : Socles\nFamille : Lave-linge professionnels"
+  },
+  "APCL 011": {
+    "prix": 878,
+    "ean": "4002516228370",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11318830_FRF_FR-fr-FR.pdf",
+    "description": "Socle fermé Inox H 47 cm\nGamme : Socles\nFamille : Lave-linge professionnels"
+  },
   "APCL 022": {
     "prix": 1031,
     "ean": "4002516305699",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11476830_FRF_FR-fr-FR.pdf",
     "description": "Socle fermé Inox H 30 cm sans fixation au sol pour PWM et PDR Little Giants\nGamme : Socles\nFamille : Lave-linge professionnels"
+  },
+  "APCL 049": {
+    "prix": 223,
+    "ean": "4002516478348",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11908770_FRF_FR-fr-FR.pdf",
+    "description": "Console murale pour C 4060\nGamme : Monnayeurs\nFamille : Accessoires divers pour lave-linge et seche-linge professionnels"
+  },
+  "APCL 050": {
+    "prix": 140,
+    "ean": "4002511098251",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_01738940_FRF_FR-fr-FR.pdf",
+    "description": "Lot de 50 jetons WM2\nGamme : Monnayeurs\nFamille : Accessoires divers pour lave-linge et seche-linge professionnels"
+  },
+  "APCL 051": {
+    "prix": 140,
+    "ean": "4002512515962",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_05374300_FRF_FR-fr-FR.pdf",
+    "description": "Lot de 50 jetons WM8\nGamme : Monnayeurs\nFamille : Accessoires divers pour lave-linge et seche-linge professionnels"
+  },
+  "APCL 052": {
+    "prix": 140,
+    "ean": "4002512515979",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_05374320_FRF_FR-fr-FR.pdf",
+    "description": "Lot de 50 jetons WM9\nGamme : Monnayeurs\nFamille : Accessoires divers pour lave-linge et seche-linge professionnels"
   },
   "APCL 054-1": {
     "prix": 717,
@@ -36,11 +84,89 @@ export const tarifMiele = {
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11748200_FRF_FR-fr-FR.pdf",
     "description": "Chariot de transport aluminium 223 L\nGamme : Chariots de transports\nFamille : Accessoires divers pour lave-linge et seche-linge professionnels"
   },
+  "APCL 084-1": {
+    "prix": 523,
+    "ean": "4002516433590",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11776560_FRF_FR-fr-FR.pdf",
+    "description": "Socle ouvert Gris Acier H 15 cm\nGamme : Socles\nFamille : Lave-linge professionnels"
+  },
+  "APCL 085-1": {
+    "prix": 523,
+    "ean": "4002516433606",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11776570_FRF_FR-fr-FR.pdf",
+    "description": "Socle ouvert Gris Acier H 30 cm\nGamme : Socles\nFamille : Lave-linge professionnels"
+  },
+  "APCL 087-1": {
+    "prix": 704,
+    "ean": "4002516433620",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11776600_FRF_FR-fr-FR.pdf",
+    "description": "Socle ouvert Gris Acier H 47 cm\nGamme : Socles\nFamille : Lave-linge professionnels"
+  },
+  "APCL 088": {
+    "prix": 1051,
+    "ean": "4002516433637",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11776610_FRF_FR-fr-FR.pdf",
+    "description": "Socle ouvert Gris Acier H 75 cm\nGamme : Socles\nFamille : Lave-linge professionnels"
+  },
   "APCL 103": {
     "prix": 152,
     "ean": "4002516635826",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_12194330_FRF_FR-fr-FR.pdf",
     "description": "Boitier XCI paiement externe Little Giants pour relier uniquement des monnayeurs pour PWM/PDR\nGamme : Accessoires Little Giants\nFamille : Lave-linge professionnels"
+  },
+  "APMW 050": {
+    "prix": 1397,
+    "ean": "4002516419365",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11733440_FRF_FR-fr-FR.pdf",
+    "description": "Kit Pompe doseuse péristaltique pour 2 détergents Brightwell\nGamme : Pompes péristaltiques Brightwell (adaptés lave-linge de 8 à 35 kg - débit de 70 à 300 ml/mn)\nFamille : Lave-linge professionnels"
+  },
+  "APMW 051": {
+    "prix": 1858,
+    "ean": "4002516419242",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11733470_FRF_FR-fr-FR.pdf",
+    "description": "Kit Pompe doseuse péristaltique pour 4 détergents Brightwell\nGamme : Pompes péristaltiques Brightwell (adaptés lave-linge de 8 à 35 kg - débit de 70 à 300 ml/mn)\nFamille : Lave-linge professionnels"
+  },
+  "APMW 052": {
+    "prix": 2589,
+    "ean": "4002516419273",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11733500_FRF_FR-fr-FR.pdf",
+    "description": "Kit Pompe doseuse péristaltique pour 6 détergents Brightwell\nGamme : Pompes péristaltiques Brightwell (adaptés lave-linge de 8 à 35 kg - débit de 70 à 300 ml/mn)\nFamille : Lave-linge professionnels"
+  },
+  "APWM 037": {
+    "prix": 822,
+    "ean": "4002516441670",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11792110_FRF_FR-fr-FR.pdf",
+    "description": "Socle fermé pour PWM 11 kg Gris Acier H 30 cm\nGamme : Socles\nFamille : Lave-linge professionnels"
+  },
+  "APWM 038": {
+    "prix": 590,
+    "ean": "4002516441687",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11792140_FRF_FR-fr-FR.pdf",
+    "description": "Socle ouvert pour PWM 11 kg Gris Acier H 30 cm\nGamme : Socles\nFamille : Lave-linge professionnels"
+  },
+  "APWM090": {
+    "prix": 785,
+    "ean": "4002516959441",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12782580_FRF_FR-fr-FR.pdf",
+    "description": "Robinet de prélèvement pour PWM927/935\nGamme : Lave-linge 35 kg Inox\nFamille : Lave-linge professionnels"
+  },
+  "APWM091": {
+    "prix": 1071,
+    "ean": "4002516867104",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12751020_FRF_FR-fr-FR.pdf",
+    "description": "Socle Inox (10 cm) pour PWM927/935\nGamme : Lave-linge 35 kg Inox\nFamille : Lave-linge professionnels"
+  },
+  "APWM092": {
+    "prix": 3427,
+    "ean": "4002516879206",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12784920_FRF_FR-fr-FR.pdf",
+    "description": "Socle de pesée (6 cm) pour PWM927/935\nGamme : Lave-linge 35 kg Inox\nFamille : Lave-linge professionnels"
+  },
+  "APWM093": {
+    "prix": 142,
+    "ean": "4002516931638",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12893840_FRF_FR-fr-FR.pdf",
+    "description": "Kit de raccordement pour eau dure PWM927/935\nGamme : Lave-linge 35 kg Inox\nFamille : Lave-linge professionnels"
   },
   "C 4060-1": {
     "prix": 1053,
@@ -59,6 +185,18 @@ export const tarifMiele = {
     "ean": "4002513260793",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_05709130_FRF_FR-fr-FR.pdf",
     "description": "Monnayeur pour jetons WM 9\nGamme : Monnayeurs\nFamille : Accessoires divers pour lave-linge et seche-linge professionnels"
+  },
+  "DOS P2": {
+    "prix": 459,
+    "ean": "4002512615075",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_05573160_FRF_FR-fr-FR.pdf",
+    "description": "Pompe péristaltique Saier, y compris tuyaux et cannes d'aspiration\nGamme : Pompes péristaltiques Saier (adaptés lave-linge de 8 à 11 kg - débit max 188 ml/mm)\nFamille : Lave-linge professionnels"
+  },
+  "DOS-GP3": {
+    "prix": 1744,
+    "ean": "4002514681634",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_07569230_FRF_FR-fr-FR.pdf",
+    "description": "Boîtier inox de 3 pompes péristaltiques Saier, y compris tuyaux et cannes d'aspiration, prêt à l'emploi\nGamme : Pompes péristaltiques Saier (adaptés lave-linge de 8 à 11 kg - débit max 188 ml/mm)\nFamille : Lave-linge professionnels"
   },
   "HM 16-83": {
     "prix": 3017,
@@ -108,6 +246,30 @@ export const tarifMiele = {
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_12751570_FRF_FR-fr-FR.pdf",
     "description": "Sèche-linge M Select 8 kg Electrique ROP (sonde d'humidité) Evacuation, SST (carrosserie inox)\nTambour 130 L\nDimensions : 596 x 717 x 850 mm (L x P x H) - Poids 49 kg\nChauffage électrique 6,14 kW - 3N 400 V 50/60 Hz\nGamme : Performance / Commande M Select"
   },
+  "PDR 511 COP SL HP": {
+    "prix": 11784,
+    "ean": "4002516681304",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12295760_FRF_FR-fr-FR.pdf",
+    "description": "Electrique COP 200 litres (11kg), HP (pompe à chaleur intégrée) façade et côtés Gris Acier A01X (3 N AC 380-415 / 400 V)\nTambour 200 L\nDimensions : 711 x 1075 x 1800 mm (L x P x H) - Poids 192,7 kg\nPompe à chaleur, puissance de chauffe 6,4 kW - 3N 400 V 50 Hz\nSans évacuation extérieure\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 511 COP SL HP 230 V": {
+    "prix": 11784,
+    "ean": "4002516681298",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12295750_FRF_FR-fr-FR.pdf",
+    "description": "Electrique COP 200 litres (11kg), HP (pompe à chaleur intégrée) façade et côtés Gris Acier E02X (1N AC 220-240 / 230 V)\nTambour 200 L\nDimensions : 711 x 1075 x 1800 mm (L x P x H) - Poids 192,7 kg\nPompe à chaleur, puissance de chauffe 6,4 kW - 3N 400 V 50 Hz\nSans évacuation extérieure\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 511 ROP SL HP": {
+    "prix": 12230,
+    "ean": "4002516659433",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260590_FRF_FR-fr-FR.pdf",
+    "description": "Electrique ROP 200 litres (11kg), HP (pompe à chaleur intégrée) façade et côtés Gris Acier A01X (3 N AC 380-415 / 400 V)\nTambour 200 L\nDimensions : 711 x 1075 x 1800 mm (L x P x H) - Poids 192,7 kg\nPompe à chaleur, puissance de chauffe 6,4 kW - 3N 400 V 50 Hz\nSans évacuation extérieure\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 511 ROP SL HP 230 V": {
+    "prix": 12230,
+    "ean": "4002516659426",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260580_FRF_FR-fr-FR.pdf",
+    "description": "Electrique ROP 200 litres (11kg), HP (pompe à chaleur intégrée) façade et côtés Gris Acier E02X (1N AC 220-240 / 230 V)\nTambour 200 L\nDimensions : 711 x 1075 x 1800 mm (L x P x H) - Poids 192,7 kg\nPompe à chaleur, puissance de chauffe 6,4 kW - 3N 400 V 50 Hz\nSans évacuation extérieure\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
   "PDR 514 COP EL IG": {
     "prix": 8095,
     "ean": "4002516408611",
@@ -125,6 +287,60 @@ export const tarifMiele = {
     "ean": "4002516408598",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11717750_FRF_FR-fr-FR.pdf",
     "description": "Electrique, 250 litres (14 kg),IG (carrosserie gris acier)\nTambour 250 L\nDimensions : 906 x 852 x 1400 mm (L x P x H) - Poids 160,4 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 22 kg Performance avec commande M Select TOP (minuterie)"
+  },
+  "PDR 516 COP SL EL IG-GS": {
+    "prix": 7676,
+    "ean": "4002516659327",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260130_FRF_FR-fr-FR.pdf",
+    "description": "Electrique COP 300 litres (16kg) Façade Gris acier côtés galvanisés A01Z (3N AC 380-415 / 400 V)\nTambour 300 L\nDimensions : 711 x 1089 x 1800 mm (L x P x H) - Poids 145,7 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 516 COP SL EL IG-IG": {
+    "prix": 7975,
+    "ean": "4002516659334",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260190_FRF_FR-fr-FR.pdf",
+    "description": "Electrique COP 300 litres (16kg) Façade et côtés Gris acier A01Z (3N AC 380-415 / 400 V)\nTambour 300 L\nDimensions : 711 x 1089 x 1800 mm (L x P x H) - Poids 145,7 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 516 COP SL G IG-GS": {
+    "prix": 7861,
+    "ean": "4002516659389",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260510_FRF_FR-fr-FR.pdf",
+    "description": "Gaz COP 300 litres (16kg) Façade Gris acier et côtés galvanisés E02Z (1N AC 220-240 / 230 V)\nTambour 300 L\nDimensions : 711 x 1089 x 1800 mm (L x P x H) - Poids 145,7 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 516 COP SL G IG-IG": {
+    "prix": 8168,
+    "ean": "4002516659396",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260550_FRF_FR-fr-FR.pdf",
+    "description": "Gaz COP 300 litres (16kg) Façade et côtés Gris acier E02Z (1N AC 220-240 / 230 V)\nTambour 300 L\nDimensions : 711 x 1089 x 1800 mm (L x P x H) - Poids 145,7 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 516 ROP SL EL IG-GS": {
+    "prix": 8270,
+    "ean": "4002516659310",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260110_FRF_FR-fr-FR.pdf",
+    "description": "Electrique ROP 300 litres (16kg) Façade Gris acier côtés galvanisés A01Z (3N AC 380-415 / 400 V)\nTambour 300 L\nDimensions : 711 x 1089 x 1800 mm (L x P x H) - Poids 145,7 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 516 ROP SL EL IG-IG": {
+    "prix": 8559,
+    "ean": "4002516658207",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260090_FRF_FR-fr-FR.pdf",
+    "description": "Electrique ROP 300 litres (16kg) Façade et côtés Gris acier A01Z (3N AC 380-415 / 400 V)\nTambour 300 L\nDimensions : 711 x 1089 x 1800 mm (L x P x H) - Poids 145,7 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 516 ROP SL G IG-GS": {
+    "prix": 8445,
+    "ean": "4002516659365",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260370_FRF_FR-fr-FR.pdf",
+    "description": "Gaz ROP 300 litres (16kg) Façade Gris acier et côtés galvanisés E02Z (1N AC 220-240 / 230 V)\nTambour 300 L\nDimensions : 711 x 1089 x 1800 mm (L x P x H) - Poids 145,7 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 516 ROP SL G IG-IG": {
+    "prix": 8733,
+    "ean": "4002516659372",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260460_FRF_FR-fr-FR.pdf",
+    "description": "Gaz ROP 300 litres (16kg) Façade et côtés Gris acier E02Z (1N AC 220-240 / 230 V)\nTambour 300 L\nDimensions : 711 x 1089 x 1800 mm (L x P x H) - Poids 145,7 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
+  },
+  "PDR 516 TOP SL EL IG-GS": {
+    "prix": 7512,
+    "ean": "4002516659341",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12260240_FRF_FR-fr-FR.pdf",
+    "description": "Electrique TOP 300 litres (16kg) Façade Gris acier côtés galvanisés A01Z (3N AC 380-415 / 400 V)\nTambour 300 L\nDimensions : 711 x 1089 x 1800 mm (L x P x H) - Poids 145,7 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge étroits SlimLine Performance 11 et 16 kg avec commande M Select"
   },
   "PDR 518 COP EL IG": {
     "prix": 8894,
@@ -149,6 +365,30 @@ export const tarifMiele = {
     "ean": "4002516443476",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11795610_FRF_FR-fr-FR.pdf",
     "description": "Electrique, 400 litres (22 kg), IG (carrosserie gris acier)\nTambour 400 L\nDimensions : 906 x 1162 x 1400 mm (L x P x H) - Poids 198,9 kg\nChauffage électrique 22,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance avec commande M Select ROP (sonde d'humidité)"
+  },
+  "PDR 528ROP EL IG": {
+    "prix": 13002,
+    "ean": "4002516409243",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718340_FRF_FR-fr-FR.pdf",
+    "description": "Electrique, 500 litres (28 kg), IG (carrosserie gris acier)\nTambour 500 L\nDimensions : 1206 x 1019 x 1640 mm (L x P x H) - Poids 243,3 kg\nChauffage électrique 27 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance avec commande M Select ROP (sonde d'humidité)"
+  },
+  "PDR 528ROP G IG": {
+    "prix": 13593,
+    "ean": "4002516409373",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718600_FRF_FR-fr-FR.pdf",
+    "description": "Gaz, 500 litres (28 kg), IG (carrosserie gris acier)\nTambour 500 L\nDimensions : 1206 x 1019 x 1640 mm (L x P x H) - Poids 243,3 kg\nChauffage électrique 27 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance avec commande M Select ROP (sonde d'humidité)"
+  },
+  "PDR 544ROP EL IG": {
+    "prix": 16096,
+    "ean": "4002516409250",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718350_FRF_FR-fr-FR.pdf",
+    "description": "Electrique, 800 litres 44 kg), IG (carrosserie gris acier)\nTambour 800 L\nDimensions : 1206 x 1385 x 1640 mm (L x P x H) - Poids 294,3 kg\nChauffage électrique 36 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance avec commande M Select ROP (sonde d'humidité)"
+  },
+  "PDR 544ROP G IG": {
+    "prix": 16696,
+    "ean": "4002516409328",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718450_FRF_FR-fr-FR.pdf",
+    "description": "Gaz, 800 litres (44 kg), IG (carrosserie gris acier)\nTambour 800 L\nDimensions : 1206 x 1385 x 1640 mm (L x P x H) - Poids 294,3 kg\nChauffage électrique 36 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance avec commande M Select ROP (sonde d'humidité)"
   },
   "PDR 908 HP P LW": {
     "prix": 4542,
@@ -180,6 +420,90 @@ export const tarifMiele = {
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11924420_FRF_FR-fr-FR.pdf",
     "description": "Electrique, 180 litres (10 kg), IG (gris acier) 3NAC 400V 50/60Hz\nTambour 180 L\nDimensions : 700 x 763 x 1020 mm (L x P x H) - Poids 72 kg\nChauffage électrique 7,94 kW - 3N 400 V 50/60 Hz\nGamme : Gamme Performance Plus - Commande M Touch Pro"
   },
+  "PDR 914 EL IG": {
+    "prix": 10040,
+    "ean": "4002516408659",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11717830_FRF_FR-fr-FR.pdf",
+    "description": "Electrique, 250 litres (14 kg), IG (carrosserie gris acier)\nTambour 250 L\nDimensions : 906 x 852 x 1400 mm (L x P x H) - Poids 160,4 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 914 EL SST": {
+    "prix": 10508,
+    "ean": "4002516443254",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11795520_FRF_FR-fr-FR.pdf",
+    "description": "Electrique, 250 litres (14 kg), ED (carrosserie inox)\nTambour 250 L\nDimensions : 906 x 852 x 1400 mm (L x P x H) - Poids 160,4 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 914 G IG": {
+    "prix": 10612,
+    "ean": "4002516408727",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11717900_FRF_FR-fr-FR.pdf",
+    "description": "Gaz, 250 litres (14 kg), IG (carrosserie gris acier)\nTambour 250 L\nDimensions : 906 x 852 x 1400 mm (L x P x H) - Poids 160,4 kg\nChauffage électrique 13,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 918 EL IG": {
+    "prix": 10924,
+    "ean": "4002516408697",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11717870_FRF_FR-fr-FR.pdf",
+    "description": "Electrique, 325 litres (18 kg), IG (carrosserie gris acier)\nTambour 325 L\nDimensions : 906 x 1035 x 1400 mm (L x P x H) - Poids 173,5 kg\nChauffage électrique 18 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 918 EL SST": {
+    "prix": 11340,
+    "ean": "4002516443308",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11795560_FRF_FR-fr-FR.pdf",
+    "description": "Electrique, 325 litres (18 kg), ED (carrosserie inox)\nTambour 325 L\nDimensions : 906 x 1035 x 1400 mm (L x P x H) - Poids 173,5 kg\nChauffage électrique 18 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 918 G IG": {
+    "prix": 11496,
+    "ean": "4002516408765",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11717940_FRF_FR-fr-FR.pdf",
+    "description": "Gaz, 325 litres (18 kg), IG (carrosserie gris acier)\nTambour 325 L\nDimensions : 906 x 1035 x 1400 mm (L x P x H) - Poids 173,5 kg\nChauffage électrique 18 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 922 EL IG": {
+    "prix": 12245,
+    "ean": "4002516409229",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718320_FRF_FR-fr-FR.pdf",
+    "description": "Electrique , 400 litres (22 kg), IG (carrosserie gris acier)\nTambour 400 L\nDimensions : 906 x 1162 x 1400 mm (L x P x H) - Poids 198,9 kg\nChauffage électrique 22,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 922 EL SST": {
+    "prix": 12693,
+    "ean": "4002516443483",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11795620_FRF_FR-fr-FR.pdf",
+    "description": "Electrique, 400 litres (22 kg), ED (carrosserie inox)\nTambour 400 L\nDimensions : 906 x 1162 x 1400 mm (L x P x H) - Poids 198,9 kg\nChauffage électrique 22,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 922 G IG": {
+    "prix": 12849,
+    "ean": "4002516409366",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718590_FRF_FR-fr-FR.pdf",
+    "description": "Gaz, 400 litres (22 kg), IG (carrosserie gris acier)\nTambour 400 L\nDimensions : 906 x 1162 x 1400 mm (L x P x H) - Poids 198,9 kg\nChauffage électrique 22,5 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 928 EL IG": {
+    "prix": 15086,
+    "ean": "4002516409236",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718330_FRF_FR-fr-FR.pdf",
+    "description": "Electrique , 500 litres (28 kg), IG (carrosserie gris acier)\nTambour 500 L\nDimensions : 1206 x 1019 x 1640 mm (L x P x H) - Poids 243,3 kg\nChauffage électrique 27 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 928 EL SST": {
+    "prix": 15606,
+    "ean": "4002516443544",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11795790_FRF_FR-fr-FR.pdf",
+    "description": "Electrique, 500 litres (28 kg), ED (carrosserie inox)\nTambour 500 L\nDimensions : 1206 x 1019 x 1640 mm (L x P x H) - Poids 243,3 kg\nChauffage électrique 27 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 928 G IG": {
+    "prix": 15606,
+    "ean": "4002516409380",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718610_FRF_FR-fr-FR.pdf",
+    "description": "Gaz, 500 litres (28 kg), IG (carrosserie gris acier)\nTambour 500 L\nDimensions : 1206 x 1019 x 1640 mm (L x P x H) - Poids 243,3 kg\nChauffage électrique 27 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 944 EL IG": {
+    "prix": 17999,
+    "ean": "4002516409281",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718380_FRF_FR-fr-FR.pdf",
+    "description": "Electrique, 800 litres (44 kg), IG (carrosserie gris acier)\nTambour 800 L\nDimensions : 1206 x 1385 x 1640 mm (L x P x H) - Poids 294,3 kg\nChauffage électrique 36 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
+  "PDR 944 G IG": {
+    "prix": 18519,
+    "ean": "4002516409335",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11718460_FRF_FR-fr-FR.pdf",
+    "description": "Gaz, 800 litres (44 kg), IG (carrosserie gris acier)\nTambour 800 L\nDimensions : 1206 x 1385 x 1640 mm (L x P x H) - Poids 294,3 kg\nChauffage électrique 36 kW - 3N 400 V 50/60 Hz\nGamme : Sèche-linge 14 à 44 kg Performance Plus avec commande M Touch Pro"
+  },
   "PDR510 COP EL IG": {
     "prix": 5058,
     "ean": "4002516491828",
@@ -204,71 +528,17 @@ export const tarifMiele = {
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11924400_FRF_FR-fr-FR.pdf",
     "description": "Electrique, 180 litres (10 kg), SST (inox) 3NAC 400V 50/60Hz\nTambour 180 L\nDimensions : 700 x 763 x 1020 mm (L x P x H) - Poids 72 kg\nChauffage électrique 7,94 kW - 3N 400 V 50/60 Hz\nGamme : Gamme Performance Plus - Commande M Touch Pro"
   },
-  "PFD 101": {
-    "prix": 3226,
-    "ean": "4002516366195",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11605000_FRF_FR-fr-FR.pdf",
-    "description": "A poser, façade blanche\nProgramme le plus court 17 min, programme ECO 250 min\nDimensions : 598 x 600 x 845 mm (L x P x H) - Poids 56 kg\nRaccordement 7,3 kW - 3N 400 V 50 Hz (2,1 kW en 230 V)\nGamme : Cycle court 17 min (raccordement eau chaude)"
+  "PDW 909 EL DP DD IG": {
+    "prix": 8182,
+    "ean": "4002516523574",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11969160_FRF_FR-fr-FR.pdf",
+    "description": "Lave-linge 9 kg DP (pompe de vidange) DD (boite à produits) IG (gris acier) 3NAC 400V 50Hz partie basse\nTambours 80 L (lavage) et 180 L (séchage)\nDimensions : 692 x 761 x 1940 mm (L x P x H) - Poids 208 kg\nChauffage électrique 7,95 kW au lavage et 7,94 kW au séchage - 3N 400 V 50 Hz\nGamme : Colonne Lave-linge / Sèche-linge 9 kg Benchmark Performance Plus"
   },
-  "PFD 101 U": {
-    "prix": 3292,
-    "ean": "4002516366614",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11605030_FRF_FR-fr-FR.pdf",
-    "description": "A encastrer sous plan, façade blanche\nProgramme le plus court 17 min, programme ECO 250 min\nDimensions : 598 x 600 x 845 mm (L x P x H) - Poids 56 kg\nRaccordement 7,3 kW - 3N 400 V 50 Hz (2,1 kW en 230 V)\nGamme : Cycle court 17 min (raccordement eau chaude)"
-  },
-  "PFD 101 i": {
-    "prix": 3706,
-    "ean": "4002516366201",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11605020_FRF_FR-fr-FR.pdf",
-    "description": "Intégrable inox avec commande en façade, hauteur sous plan 805 mm\nProgramme le plus court 17 min, programme ECO 250 min\nDimensions : 598 x 600 x 845 mm (L x P x H) - Poids 56 kg\nRaccordement 7,3 kW - 3N 400 V 50 Hz (2,1 kW en 230 V)\nGamme : Cycle court 17 min (raccordement eau chaude)"
-  },
-  "PFD 404 LW DOS WB": {
-    "prix": 6336,
-    "ean": "4002516576211",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12065760_FRF_FR-fr-FR.pdf",
-    "description": "Carrosserie blanche avec paniers / pompe doseuse intégrée / pose libre\nJusqu'à 24 paniers/h ou 456 assiettes/h - cycle le plus court 5 min\nDimensions : 598 x 598 x 820 mm (L x P x H) - Poids 78 kg\nRaccordement 8,9 kW - 3N 400 V 50 Hz (3,4 kW en 230 V)\nGamme : \"HYGIENE\" Température de rinçage final 85 °C POSE LIBRE"
-  },
-  "PFD 404 LW WB": {
-    "prix": 6003,
-    "ean": "4002516576204",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12065750_FRF_FR-fr-FR.pdf",
-    "description": "Carrosserie blanche avec paniers / pose libre\nJusqu'à 24 paniers/h ou 456 assiettes/h - cycle le plus court 5 min\nDimensions : 598 x 598 x 820 mm (L x P x H) - Poids 78 kg\nRaccordement 8,9 kW - 3N 400 V 50 Hz (3,4 kW en 230 V)\nGamme : \"HYGIENE\" Température de rinçage final 85 °C POSE LIBRE"
-  },
-  "PFD 404 SST DOS WB": {
-    "prix": 6638,
-    "ean": "4002516576181",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12065730_FRF_FR-fr-FR.pdf",
-    "description": "Carrosserie inox avec paniers / pompe doseuse intégrée / pose libre\nJusqu'à 24 paniers/h ou 456 assiettes/h - cycle le plus court 5 min\nDimensions : 598 x 598 x 820 mm (L x P x H) - Poids 78 kg\nRaccordement 8,9 kW - 3N 400 V 50 Hz (3,4 kW en 230 V)\nGamme : \"HYGIENE\" Température de rinçage final 85 °C POSE LIBRE"
-  },
-  "PFD 404 SST WB": {
-    "prix": 6305,
-    "ean": "4002516576174",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12065720_FRF_FR-fr-FR.pdf",
-    "description": "Carrosserie inox avec paniers / pose libre\nJusqu'à 24 paniers/h ou 456 assiettes/h - cycle le plus court 5 min\nDimensions : 598 x 598 x 820 mm (L x P x H) - Poids 78 kg\nRaccordement 8,9 kW - 3N 400 V 50 Hz (3,4 kW en 230 V)\nGamme : \"HYGIENE\" Température de rinçage final 85 °C POSE LIBRE"
-  },
-  "PFD 407 LW DOS WB": {
-    "prix": 6846,
-    "ean": "4002516576426",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12065870_FRF_FR-fr-FR.pdf",
-    "description": "Carrosserie blanche avec paniers / pompe doseuse intégrée / pose libre\nJusqu'à 24 paniers/h ou 456 assiettes/h - cycle le plus court 5 min\nDimensions : 598 x 598 x 820 mm (L x P x H) - Poids 78 kg\nRaccordement 8,9 kW - 3N 400 V 50 Hz\nGamme : \"HYGIENE PLUS\" Thermodésinfection 93°C - 5 min POSE LIBRE"
-  },
-  "PFD 407 LW WB": {
-    "prix": 6513,
-    "ean": "4002516576419",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12065860_FRF_FR-fr-FR.pdf",
-    "description": "Carrosserie blanche avec paniers / pose libre\nJusqu'à 24 paniers/h ou 456 assiettes/h - cycle le plus court 5 min\nDimensions : 598 x 598 x 820 mm (L x P x H) - Poids 78 kg\nRaccordement 8,9 kW - 3N 400 V 50 Hz\nGamme : \"HYGIENE PLUS\" Thermodésinfection 93°C - 5 min POSE LIBRE"
-  },
-  "PFD 407 SST DOS WB": {
-    "prix": 7147,
-    "ean": "4002516576280",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12065830_FRF_FR-fr-FR.pdf",
-    "description": "Carrosserie inox avec paniers / pompe doseuse intégrée / pose libre\nJusqu'à 24 paniers/h ou 456 assiettes/h - cycle le plus court 5 min\nDimensions : 598 x 598 x 820 mm (L x P x H) - Poids 78 kg\nRaccordement 8,9 kW - 3N 400 V 50 Hz\nGamme : \"HYGIENE PLUS\" Thermodésinfection 93°C - 5 min POSE LIBRE"
-  },
-  "PFD 407 SST WB": {
-    "prix": 6815,
-    "ean": "4002516576273",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12065820_FRF_FR-fr-FR.pdf",
-    "description": "Carrosserie inox avec paniers / pose libre\nJusqu'à 24 paniers/h ou 456 assiettes/h - cycle le plus court 5 min\nDimensions : 598 x 598 x 820 mm (L x P x H) - Poids 78 kg\nRaccordement 8,9 kW - 3N 400 V 50 Hz\nGamme : \"HYGIENE PLUS\" Thermodésinfection 93°C - 5 min POSE LIBRE"
+  "PDW 909 EL DP DD SST": {
+    "prix": 8559,
+    "ean": "4002516532484",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11994110_FRF_FR-fr-FR.pdf",
+    "description": "Lave-linge 9 kg DP (pompe de vidange) DD (boite à produits) SST (inox) 3NAC 400V 50Hz partie basse\nTambours 80 L (lavage) et 180 L (séchage)\nDimensions : 692 x 761 x 1940 mm (L x P x H) - Poids 208 kg\nChauffage électrique 7,95 kW au lavage et 7,94 kW au séchage - 3N 400 V 50 Hz\nGamme : Colonne Lave-linge / Sèche-linge 9 kg Benchmark Performance Plus"
   },
   "PIB 100": {
     "prix": 3706,
@@ -299,42 +569,6 @@ export const tarifMiele = {
     "ean": "4002516801313",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_12581660_FRF_FR-fr-FR.pdf",
     "description": "Lessive PRO UltraPhase 2 1,4 l\nGamme : Les accessoires professionnels ne sont pas compatibles avec la gamme SmartBiz\nFamille : Lave-linge seche-linge semi-professionnels smartbiz"
-  },
-  "PTD 702 AE": {
-    "prix": 7150,
-    "ean": "4002516104247",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11097640_FRF_FR-fr-FR.pdf",
-    "description": "Lave-vaisselle bistrot Inox / 2 pompes doseuses intégrées avec cannes pour bidons externes\nJusqu'à 66 paniers/h, 3207 verres/h ou 882 assiettes/h\nDimensions : 600 x 617 x 725 mm (L x P x H) - Poids 64 kg\nÉcran tactile, 2 L d'eau par rinçage en programme ECO\nRaccordement 7,9 kW - 3N 380-415 V 50 Hz\nGamme : \"UNIVERSAL Compact\" - largeur 60 cm / hauteur 72,5 cm - paniers 500 x 500 mm"
-  },
-  "PTD 702 AE DOS": {
-    "prix": 7150,
-    "ean": "4002516104261",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11097660_FRF_FR-fr-FR.pdf",
-    "description": "Lave-vaisselle bistrot Inox / 2 pompes et réservoirs de détergents intégrés\nJusqu'à 66 paniers/h, 3207 verres/h ou 882 assiettes/h\nDimensions : 600 x 617 x 725 mm (L x P x H) - Poids 64 kg\nÉcran tactile, 2 L d'eau par rinçage en programme ECO\nRaccordement 7,9 kW - 3N 380-415 V 50 Hz\nGamme : \"UNIVERSAL Compact\" - largeur 60 cm / hauteur 72,5 cm - paniers 500 x 500 mm"
-  },
-  "PTD 702 AE RO DOS": {
-    "prix": 9982,
-    "ean": "4002516104278",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11097670_FRF_FR-fr-FR.pdf",
-    "description": "Lave-vaisselle bistrot Inox / Osmoseur intégré / 2 pompes et réservoirs de détergents intégrés\nJusqu'à 66 paniers/h, 3207 verres/h ou 882 assiettes/h\nDimensions : 600 x 617 x 725 mm (L x P x H) - Poids 64 kg\nÉcran tactile, 2 L d'eau par rinçage en programme ECO\nRaccordement 7,9 kW - 3N 380-415 V 50 Hz\nGamme : \"UNIVERSAL Compact\" - largeur 60 cm / hauteur 72,5 cm - paniers 500 x 500 mm"
-  },
-  "PTD 703 AE": {
-    "prix": 7788,
-    "ean": "4002516104285",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11097680_FRF_FR-fr-FR.pdf",
-    "description": "Lave-vaisselle Inox / 2 pompes doseuses intégrées avec cannes pour bidons externes\nJusqu'à 66 paniers/h ou 1170 assiettes/h\nDimensions : 600 x 617 x 820 mm (L x P x H) - Poids 69 kg\nCommande à écran tactile, cycles courts\nRaccordement 7,9 kW - 3N 380-415 V 50 Hz\nGamme : \"UNIVERSAL\" - largeur 60 cm / hauteur 82 cm - paniers 500 x 500 mm"
-  },
-  "PTD 703 AE DOS": {
-    "prix": 7788,
-    "ean": "4002516104346",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11097740_FRF_FR-fr-FR.pdf",
-    "description": "Lave-vaisselle Inox / 2 pompes et réservoirs de détergents intégrés\nJusqu'à 66 paniers/h ou 1170 assiettes/h\nDimensions : 600 x 617 x 820 mm (L x P x H) - Poids 69 kg\nCommande à écran tactile, cycles courts\nRaccordement 7,9 kW - 3N 380-415 V 50 Hz\nGamme : \"UNIVERSAL\" - largeur 60 cm / hauteur 82 cm - paniers 500 x 500 mm"
-  },
-  "PTD 703 AE WES DOS": {
-    "prix": 9157,
-    "ean": "4002516104353",
-    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11097750_FRF_FR-fr-FR.pdf",
-    "description": "Lave-vaisselle Inox / Adoucisseur intégré / 2 pompes et réservoirs de détergents intégrés\nJusqu'à 66 paniers/h ou 1170 assiettes/h\nDimensions : 600 x 617 x 820 mm (L x P x H) - Poids 69 kg\nCommande à écran tactile, cycles courts\nRaccordement 7,9 kW - 3N 380-415 V 50 Hz\nGamme : \"UNIVERSAL\" - largeur 60 cm / hauteur 82 cm - paniers 500 x 500 mm"
   },
   "PWM 1108": {
     "prix": 2377,
@@ -420,17 +654,41 @@ export const tarifMiele = {
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11776100_FRF_FR-fr-FR.pdf",
     "description": "Lave-linge électrique 11 kg DV (clapet de vidange) DD (boîte à produits) IG (gris acier) 3NAC 400V 50/60Hz\nTambour 100 L\nDimensions : 700 x 818 x 1020 mm (L x P x H) - Poids 148 kg\nEssorage 1100 tr/min, facteur G 370\nChauffage électrique 7,95 kW - 3N 400 V 50 Hz\nGamme : Gamme Performance - Commande M Touch Pro - Nouvelle génération"
   },
+  "PWM 511 SES EH DV IG": {
+    "prix": 10505,
+    "ean": "4002516491798",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11926520_FRF_FR-fr-FR.pdf",
+    "description": "Lave-linge électrique 11 kg DV (clapet de vidange) IG (gris acier)n Sans chauffage Sans arrêt d'urgence 3NAC 400V 50/60Hz\nTambour 100 L\nDimensions : 700 x 818 x 1020 mm (L x P x H) - Poids 148 kg\nEssorage 1100 tr/min, facteur G 370\nChauffage électrique 7,95 kW - 3N 400 V 50 Hz\nGamme : Lave-linge SES - usage exclusif en libre-service"
+  },
+  "PWM 511 SES EL DV IG": {
+    "prix": 10505,
+    "ean": "4002516492214",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11926540_FRF_FR-fr-FR.pdf",
+    "description": "Lave-linge électrique 11 kg DV (clapet de vidange) IG (gris acier) Sans arrêt d'urgence 3NAC 400V 50/60Hz\nTambour 100 L\nDimensions : 700 x 818 x 1020 mm (L x P x H) - Poids 148 kg\nEssorage 1100 tr/min, facteur G 370\nChauffage électrique 7,95 kW - 3N 400 V 50 Hz\nGamme : Lave-linge SES - usage exclusif en libre-service"
+  },
   "PWM 514": {
     "prix": 13277,
     "ean": "4002516327509",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11512020_FRF_FR-fr-FR.pdf",
     "description": "Electrique 3N AC 380-415V 50-60 Hz avec boîte à produits\nTambour 130 L\nDimensions : 799 x 995 x 1350 mm (L x P x H) - Poids 276 kg\nEssorage 1025 tr/min, facteur G 364\nChauffage électrique 9 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 14kg Gris Acier"
   },
+  "PWM 514 SeS": {
+    "prix": 13277,
+    "ean": "4002516358244",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11580330_FRF_FR-fr-FR.pdf",
+    "description": "Electrique 3N AC 380-415V 50-60 Hz sans boîte à produits sans arrêt d'urgence\nTambour 130 L\nDimensions : 799 x 995 x 1350 mm (L x P x H) - Poids 276 kg\nEssorage 1025 tr/min, facteur G 364\nChauffage électrique 9 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 14 kg Gris Acier avec commande M Touch Pro - Gamme Benchmark Performance"
+  },
   "PWM 520": {
     "prix": 18472,
     "ean": "4002516328018",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11512030_FRF_FR-fr-FR.pdf",
     "description": "Electrique 3N AC 380-415V 50-60 Hz avec boîte à produits\nTambour 180 L\nDimensions : 924 x 935 x 1450 mm (L x P x H) - Poids 389 kg\nEssorage 950 tr/min, facteur G 361\nChauffage électrique 15 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 20 kg Gris Acier"
+  },
+  "PWM 520 SeS": {
+    "prix": 18472,
+    "ean": "4002516358275",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11580370_FRF_FR-fr-FR.pdf",
+    "description": "Electrique 3N AC 380-415V 50-60 Hz sans boîte à produits sans arrêt d'urgence\nTambour 180 L\nDimensions : 924 x 935 x 1450 mm (L x P x H) - Poids 389 kg\nEssorage 950 tr/min, facteur G 361\nChauffage électrique 15 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 20 kg Gris Acier avec commande M Touch Pro - Gamme Benchmark Performance"
   },
   "PWM 906 DP LW": {
     "prix": 5024,
@@ -455,6 +713,30 @@ export const tarifMiele = {
     "ean": "4002516121787",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11094090_FRF_FR-fr-FR.pdf",
     "description": "Lave-linge M Touch Flex 6 kg DV (clapet de vidange), SST (carrosserie inox)\nTambour 57 L\nDimensions : 596 x 714 x 850 mm (L x P x H) - Poids 99 kg\nEssorage 1600 tr/min, facteur G 704\nChauffage électrique 5,3 kW - 2N 400 V 50 Hz (2,65 kW en 230 V)\nGamme : Performance Plus / Commande M Touch Flex"
+  },
+  "PWM 907 DP LW SeS": {
+    "prix": 4888,
+    "ean": "4002516445463",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11734930_FRF_FR-fr-FR.pdf",
+    "description": "Lave-linge M Touch Flex SeS 7 kg DP (pompe de vidange), LW (carrosserie blanche)\nTambour 64 L\nDimensions : 596 x 714 x 850 mm (L x P x H) - Poids 101 kg\nEssorage 1600 tr/min, facteur G 704\nChauffage électrique 5,3 kW - 2N 400 V 50 Hz (2,65 kW en 230 V)\nGamme : Lave-linge SeS - Usage exclusif en libre service"
+  },
+  "PWM 907 DP SST SeS": {
+    "prix": 5152,
+    "ean": "4002516445821",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11734910_FRF_FR-fr-FR.pdf",
+    "description": "Lave-linge M Touch Flex SeS 7 kg DP (pompe de vidange), SST (carrosserie inox)\nTambour 64 L\nDimensions : 596 x 714 x 850 mm (L x P x H) - Poids 101 kg\nEssorage 1600 tr/min, facteur G 704\nChauffage électrique 5,3 kW - 2N 400 V 50 Hz (2,65 kW en 230 V)\nGamme : Lave-linge SeS - Usage exclusif en libre service"
+  },
+  "PWM 907 DV LW SeS": {
+    "prix": 4888,
+    "ean": "4002516445951",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11734940_FRF_FR-fr-FR.pdf",
+    "description": "Lave-linge M Touch Flex SeS 7 kg DV (clapet de vidange), LW (carrosserie blanche)\nTambour 64 L\nDimensions : 596 x 714 x 850 mm (L x P x H) - Poids 101 kg\nEssorage 1600 tr/min, facteur G 704\nChauffage électrique 5,3 kW - 2N 400 V 50 Hz (2,65 kW en 230 V)\nGamme : Lave-linge SeS - Usage exclusif en libre service"
+  },
+  "PWM 907 DV SST SeS": {
+    "prix": 5152,
+    "ean": "4002516445456",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_11734920_FRF_FR-fr-FR.pdf",
+    "description": "Lave-linge M Touch Flex SeS 7 kg DV (clapet de vidange), SST (carrosserie inox)\nTambour 64 L\nDimensions : 596 x 714 x 850 mm (L x P x H) - Poids 101 kg\nEssorage 1600 tr/min, facteur G 704\nChauffage électrique 5,3 kW - 2N 400 V 50 Hz (2,65 kW en 230 V)\nGamme : Lave-linge SeS - Usage exclusif en libre service"
   },
   "PWM 908 DP LW": {
     "prix": 6772,
@@ -539,6 +821,90 @@ export const tarifMiele = {
     "ean": "4002516433439",
     "fiche": "https://media.miele.com/downloads/r-/fr/FS_11776200_FRF_FR-fr-FR.pdf",
     "description": "Electrique 3N AC 380-415V 50-60 Hz avec socle de pesée automatique intégré\nTambour 140 L\nDimensions : 924 x 835 x 1450 mm (L x P x H) - Poids 337 kg\nEssorage 1075 tr/min, facteur G 502\nChauffage électrique 14 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 16 kg Inox"
+  },
+  "PWM927 EL": {
+    "prix": 26900,
+    "ean": "4002516926405",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886660_FRF_FR-fr-FR.pdf",
+    "description": "Electrique\nTambour 240 L\nDimensions : 1090 x 1226 x 1646 mm (L x P x H) - Poids 643 kg\nEssorage 1100 tr/min, facteur G 541\nChauffage électrique 24 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 27 kg Inox"
+  },
+  "PWM927 EL HS": {
+    "prix": 27900,
+    "ean": "4002516927761",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886750_FRF_FR-fr-FR.pdf",
+    "description": "Electrique avec tambour spécial salissures\nTambour 240 L\nDimensions : 1090 x 1226 x 1646 mm (L x P x H) - Poids 643 kg\nEssorage 1100 tr/min, facteur G 541\nChauffage électrique 24 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 27 kg Inox"
+  },
+  "PWM927 EL ST": {
+    "prix": 27600,
+    "ean": "4002516927716",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886670_FRF_FR-fr-FR.pdf",
+    "description": "Electrique avec robinet de prélèvement\nTambour 240 L\nDimensions : 1090 x 1226 x 1646 mm (L x P x H) - Poids 643 kg\nEssorage 1100 tr/min, facteur G 541\nChauffage électrique 24 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 27 kg Inox"
+  },
+  "PWM927 EL WP": {
+    "prix": 29850,
+    "ean": "4002516927723",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886680_FRF_FR-fr-FR.pdf",
+    "description": "Electrique avec socle de pesée automatique\nTambour 240 L\nDimensions : 1090 x 1226 x 1646 mm (L x P x H) - Poids 643 kg\nEssorage 1100 tr/min, facteur G 541\nChauffage électrique 24 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 27 kg Inox"
+  },
+  "PWM927 RH": {
+    "prix": 26900,
+    "ean": "4002516927808",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886790_FRF_FR-fr-FR.pdf",
+    "description": "Electrique avec puissance de chauffe réduite\nTambour 240 L\nDimensions : 1090 x 1226 x 1646 mm (L x P x H) - Poids 643 kg\nEssorage 1100 tr/min, facteur G 541\nChauffage électrique 24 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 27 kg Inox"
+  },
+  "PWM927 SD": {
+    "prix": 28800,
+    "ean": "4002516927785",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886770_FRF_FR-fr-FR.pdf",
+    "description": "Chauffage par vapeur directe\nTambour 240 L\nDimensions : 1090 x 1226 x 1646 mm (L x P x H) - Poids 643 kg\nEssorage 1100 tr/min, facteur G 541\nChauffage électrique 24 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 27 kg Inox"
+  },
+  "PWM927 SI": {
+    "prix": 28800,
+    "ean": "4002516927778",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886760_FRF_FR-fr-FR.pdf",
+    "description": "Chauffage par vapeur indirecte\nTambour 240 L\nDimensions : 1090 x 1226 x 1646 mm (L x P x H) - Poids 643 kg\nEssorage 1100 tr/min, facteur G 541\nChauffage électrique 24 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 27 kg Inox"
+  },
+  "PWM935 EL": {
+    "prix": 31200,
+    "ean": "4002516927815",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886800_FRF_FR-fr-FR.pdf",
+    "description": "Electrique\nTambour 320 L\nDimensions : 1090 x 1275 x 1646 mm (L x P x H) - Poids 658 kg\nEssorage 1060 tr/min, facteur G 502\nChauffage électrique 30 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 35 kg Inox"
+  },
+  "PWM935 EL HS": {
+    "prix": 32100,
+    "ean": "4002516927846",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886830_FRF_FR-fr-FR.pdf",
+    "description": "Electrique avec tambour spécial salissures\nTambour 320 L\nDimensions : 1090 x 1275 x 1646 mm (L x P x H) - Poids 658 kg\nEssorage 1060 tr/min, facteur G 502\nChauffage électrique 30 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 35 kg Inox"
+  },
+  "PWM935 EL ST": {
+    "prix": 31700,
+    "ean": "4002516927822",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886810_FRF_FR-fr-FR.pdf",
+    "description": "Electrique avec robinet de prélèvement\nTambour 320 L\nDimensions : 1090 x 1275 x 1646 mm (L x P x H) - Poids 658 kg\nEssorage 1060 tr/min, facteur G 502\nChauffage électrique 30 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 35 kg Inox"
+  },
+  "PWM935 EL WP": {
+    "prix": 33954,
+    "ean": "4002516927839",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886820_FRF_FR-fr-FR.pdf",
+    "description": "Electrique avec socle de pesée automatique\nTambour 320 L\nDimensions : 1090 x 1275 x 1646 mm (L x P x H) - Poids 658 kg\nEssorage 1060 tr/min, facteur G 502\nChauffage électrique 30 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 35 kg Inox"
+  },
+  "PWM935 RH": {
+    "prix": 31200,
+    "ean": "4002516927884",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886870_FRF_FR-fr-FR.pdf",
+    "description": "Electrique avec puissance de chauffe réduite\nTambour 320 L\nDimensions : 1090 x 1275 x 1646 mm (L x P x H) - Poids 658 kg\nEssorage 1060 tr/min, facteur G 502\nChauffage électrique 30 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 35 kg Inox"
+  },
+  "PWM935 SD": {
+    "prix": 33000,
+    "ean": "4002516927860",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886850_FRF_FR-fr-FR.pdf",
+    "description": "Chauffage par vapeur directe\nTambour 320 L\nDimensions : 1090 x 1275 x 1646 mm (L x P x H) - Poids 658 kg\nEssorage 1060 tr/min, facteur G 502\nChauffage électrique 30 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 35 kg Inox"
+  },
+  "PWM935 SI": {
+    "prix": 33000,
+    "ean": "4002516927853",
+    "fiche": "https://media.miele.com/downloads/r-/fr/FS_12886840_FRF_FR-fr-FR.pdf",
+    "description": "Chauffage par vapeur indirecte\nTambour 320 L\nDimensions : 1090 x 1275 x 1646 mm (L x P x H) - Poids 658 kg\nEssorage 1060 tr/min, facteur G 502\nChauffage électrique 30 kW - 3N 400 V 50 Hz\nGamme : Lave-linge 35 kg Inox"
   },
   "ProCare Tex 10 A - 10 l": {
     "prix": 113,

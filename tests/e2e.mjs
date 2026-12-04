@@ -82,7 +82,7 @@ function verifier(nom, condition, detail = '') {
 }
 
 async function appel(qui, chemin, { methode = 'GET', corps = null, form = null, suivre = false } = {}) {
-  const entetes = { 'x-forwarded-for': '203.0.113.' + (qui === 'admin' ? '1' : qui === 'client' ? '2' : '3') };
+  const entetes = { 'x-forwarded-for': '203.0.113.' + (qui === 'admin' ? '1' : qui === 'client' ? '2' : qui === 'pose' ? '4' : '3') };
   if (cookies[qui]) entetes.cookie = cookies[qui];
   let body;
   if (corps) {
@@ -364,6 +364,25 @@ console.log('\n═══ 8. Ce qu\'un client ne doit pas pouvoir faire ═══
   verifier('un forfait ne se commande pas seul', !lm.some((x) => x.ref === fa.ref));
   const mailMachine = mails[mails.length - 2];
   verifier('la notification signale une commande de machine', /\[MACHINE\]/.test(mailMachine?.subject || mailMachine?.sujet || ''), mailMachine?.subject);
+
+  // Pose groupée (03/12/2026) : lave-verres UC + osmoseur + adoucisseur
+  // commandés séparément = un seul forfait, celui du pack.
+  const pf = (ref) => produits.find((x) => x.ref === produits.find((m) => m.ref === ref).forfait).conditionnements[0].prix;
+  const groupe = await appel('pose', '/api/commande', {
+    methode: 'POST',
+    corps: {
+      etablissement: 'Bar des Arènes', nom: 'Léa Roux', telephone: '0490445566', email: 'lea@bar-arenes.fr',
+      adresse: '1 rond-point des Arènes', codePostal: '13200', commune: 'Arles', consentement: true,
+      lignes: ['UC-M', 'AT Excellence', 'MonoMatik 3'].map((ref) => ({ ref, cond: produits.find((x) => x.ref === ref).conditionnements[0].label, qte: 1 })),
+    },
+  });
+  const jg = JSON.parse(groupe.texte);
+  const lg = jg.reference
+    ? await q(`SELECT l.ref, l.prix_ht FROM commande_lignes l JOIN commandes c ON c.id = l.commande_id WHERE c.reference=$1 ORDER BY l.id`, [jg.reference])
+    : [];
+  const forfaits = lg.filter((x) => /-INST$|^POSE-/.test(x.ref)).reduce((s, x) => s + Number(x.prix_ht), 0);
+  verifier(`UC-M + osmoseur + adoucisseur : forfaits ramenés à celui du pack (${forfaits} €)`,
+    lg.some((x) => x.ref === 'POSE-CARSAT') && forfaits === pf('Pack CARSAT'), lg.map((x) => `${x.ref} ${x.prix_ht}`).join(' | ') || groupe.texte);
 }
 
 console.log('\n═══ 9. Traitement de la commande côté SODILAME ═══');
