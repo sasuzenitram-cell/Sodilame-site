@@ -988,10 +988,14 @@ console.log('\n═══ Pages frigoriste (07/12/2026) ═══');
   const dep = page('/services/depannage-chambre-froide');
   verifier('page frigoriste : titre, habilitation, climatisation et commerces',
     /<title>Frigoriste professionnel/.test(fr) && fr.includes('attestation de capacité') && /climatisation/i.test(fr) && /boucheries/i.test(fr));
-  verifier('formulaires préremplis au bon sujet (frigoriste / dépannage froid)',
-    fr.includes('href="/contact?sujet=frigoriste"') && dep.includes('href="/contact?sujet=froid"')
-    && fr.includes('<option selected>Froid ou climatisation (installation, contrôle F-Gas)</option>')
-    && dep.includes('<option selected>Dépannage — froid</option>'));
+  // 07/12/2026 : l'objectif de ces pages est l'appel (dépannage et vente de
+  // matériel froid) — ni bouton de devis ni formulaire.
+  const corpsDe = (h) => h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+  verifier('pages froid : appel en premier, sans bouton de devis ni formulaire',
+    [fr, dep].every((h) => !/Demander un devis/.test(corpsDe(h)) && !corpsDe(h).includes('id="form-devis"')
+      && (corpsDe(h).match(/href="tel:\+33490939888"/g) || []).length >= 4 && h.includes('class="page-appel"')));
+  verifier('page frigoriste : la vente de matériel froid passe en premier', fr.indexOf('Vente et installation de matériel froid') > 0
+    && fr.indexOf('Vente et installation de matériel froid') < fr.indexOf('Dépannage : quand le froid lâche') && fr.includes('href="/eshop/froid"'));
   verifier('aucune promesse d’astreinte ni de délai chiffré', ![fr, dep].some((h) => /24\s?h\/24|7\s?j\/7|astreinte|sous \d+ ?h(eures)? d'intervention|en moins de \d/i.test(h.replace(/n'assurons pas d'astreinte/g, ''))));
   verifier('pages hors grille : absentes du menu et de la grille d’accueil, mais reliées',
     !page('').includes('<h3>Frigoriste</h3>') && page('').includes('href="/services/frigoriste-professionnel"')

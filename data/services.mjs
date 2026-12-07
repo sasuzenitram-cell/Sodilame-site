@@ -615,25 +615,31 @@ export const pagesFroid = [
     slug: 'frigoriste-professionnel',
     horsListe: true,
     nomCourt: 'Frigoriste',
-    nom: 'Frigoriste professionnel : froid commercial, chambres froides et climatisation',
+    nom: 'Frigoriste professionnel : vente, installation et dépannage de froid commercial',
     icone: 'froid',
-    titreSeo: 'Frigoriste professionnel en Provence (13, 30, 84) | SODILAME',
+    titreSeo: 'Frigoriste professionnel : vente et dépannage froid | SODILAME',
     description:
-      "Frigoristes habilités aux fluides frigorigènes : dépannage et installation de chambres froides, vitrines, climatisation, contrôles F-Gas. Restaurants et commerces.",
+      "Frigoristes habilités : vente, installation et dépannage de chambres froides, vitrines, armoires et climatisation. Restaurants et commerces, 13, 30, 84.",
     resume:
       'Chambres froides, vitrines, armoires et climatisation : dépannage, installation et contrôles F-Gas par nos frigoristes habilités.',
     intro:
-      "On nous connaît pour les cuisines professionnelles. Nous sommes aussi frigoristes : nos techniciens sont titulaires de l'attestation d'aptitude aux fluides frigorigènes, et SODILAME détient l'attestation de capacité. Ils installent, dépannent et contrôlent votre froid et votre climatisation, au restaurant comme en boutique.",
-    sujetFormulaire: 'Froid ou climatisation (installation, contrôle F-Gas)',
-    sujetUrl: 'frigoriste',
+      "On nous connaît pour les cuisines professionnelles. Nous sommes aussi frigoristes : nos techniciens sont titulaires de l'attestation d'aptitude aux fluides frigorigènes, et SODILAME détient l'attestation de capacité. Ils vendent, installent, dépannent et contrôlent votre froid et votre climatisation, au restaurant comme en boutique. Pour un prix ou une panne, un appel suffit.",
+    appel: true,
     points: [
+      'Vente de matériel froid : chambres froides, vitrines, armoires, tables',
+      'Installation et mise en service par nos techniciens',
       'Dépannage de chambres froides, vitrines, armoires et tables réfrigérées',
-      'Installation de chambres froides positives et négatives, vitrines et meubles froids',
       'Climatisation des salles, cuisines et boutiques : pose, entretien, dépannage',
       'Contrôles d’étanchéité F-Gas, registre et attestations',
       'Pièces d’usure courantes en stock à Saint-Martin-de-Crau',
     ],
     sections: [
+      {
+        h2: 'Vente et installation de matériel froid',
+        html: `<p>Chambre froide, vitrine, armoire, table réfrigérée, cellule de refroidissement, machine à glaçons : nous vendons le matériel froid et nous le posons. Nos techniciens prennent les cotes, dimensionnent sur votre usage réel (volume à stocker, fréquence d'ouverture, température du local), puis montent, raccordent et mettent en service.</p>
+<p>Nous distribuons notamment <a href="/marques/infrico">Infrico</a>, <a href="/marques/foster">Foster</a>, <a href="/marques/gamko">Gamko</a>, <a href="/marques/atosa">Atosa</a> et <a href="/marques/itv">ITV</a>. Une partie du matériel est présentée avec ses prix, pose comprise, dans notre <a href="/eshop/froid">boutique en ligne</a>.</p>
+<div class="callout"><p><b>Un prix, un conseil sur le bon modèle ?</b> Appelez le <a href="tel:+33490939888">04 90 93 98 88</a>. Nous vous orientons au téléphone, puis nous passons voir le local quand l'installation le demande.</p></div>`,
+      },
       {
         h2: 'Un frigoriste pour les métiers de bouche',
         html: `<p>Nous travaillons pour ceux dont le froid est l'outil de travail, pas un confort :</p>
@@ -658,9 +664,8 @@ export const pagesFroid = [
 <p>Nous intervenons aux horaires d'ouverture : du lundi au jeudi de 8 h à 12 h et de 14 h à 17 h 15, le vendredi de 8 h à 12 h et de 14 h à 16 h. Les bons réflexes en attendant le technicien, et les pannes les plus courantes, sont sur notre page <a href="/services/depannage-chambre-froide">dépannage de chambre froide</a>.</p>`,
       },
       {
-        h2: 'Installation : chambre froide, vitrines, climatisation',
-        html: `<p>Un équipement frigorifique se choisit sur votre usage réel : volume à stocker, fréquence d'ouverture, température du local, place disponible pour le groupe. Nous prenons les cotes sur place, nous dimensionnons, puis nous montons, raccordons et mettons en service.</p>
-<p>Pour une chambre froide, la question du groupe logé ou à distance change le confort de travail et la consommation : nous l'expliquons sur notre page <a href="/services/froid-professionnel">froid professionnel</a>. Le matériel que nous installons est en partie présenté avec ses prix dans notre <a href="/eshop/froid">boutique en ligne</a>, pose comprise.</p>`,
+        h2: 'Chambre froide : groupe logé ou à distance',
+        html: `<p>Pour une chambre froide, le choix du groupe change le confort de travail et la consommation. Logé, il est plus simple et moins cher à poser, mais il rejette sa chaleur et son bruit dans le local. À distance, en toiture ou en local technique, il soulage la cuisine ou la boutique. Nous en parlons plus en détail sur notre page <a href="/services/froid-professionnel">froid professionnel</a>.</p>`,
       },
       {
         h2: 'Contrôles F-Gas : une obligation de l’exploitant',
@@ -682,6 +687,10 @@ export const pagesFroid = [
       {
         q: 'Intervenez-vous pour les commerces, pas seulement les restaurants ?',
         r: "<p>Oui : boulangeries, pâtisseries, boucheries, traiteurs, fromageries, épiceries. Vitrines, comptoirs réfrigérés, chambres froides et climatisation de la boutique.</p>",
+      },
+      {
+        q: 'Vendez-vous le matériel froid, ou seulement le dépannage ?',
+        r: "<p>Les deux. Nous vendons et installons chambres froides, vitrines, armoires, tables réfrigérées et machines à glaçons, et nous en assurons ensuite l'entretien et le dépannage. Appelez-nous pour un prix.</p>",
       },
       {
         q: 'Faites-vous la climatisation ?',
@@ -709,8 +718,7 @@ export const pagesFroid = [
     resume: 'Chambre froide, vitrine, armoire en panne : nos frigoristes interviennent, pièces d’usure en stock.',
     intro:
       "Chambre froide qui ne descend plus, groupe qui tourne sans s'arrêter, évaporateur pris en glace, vitrine qui remonte en température : appelez le 04 90 93 98 88. Nos frigoristes dépannent les chambres froides et le froid commercial des restaurants et des commerces, toutes marques.",
-    sujetFormulaire: 'Dépannage — froid',
-    sujetUrl: 'froid',
+    appel: true,
     points: [
       'Chambres froides positives et négatives, groupes logés ou à distance',
       'Vitrines, comptoirs, armoires et tables réfrigérées',

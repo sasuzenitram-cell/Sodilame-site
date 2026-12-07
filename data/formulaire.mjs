@@ -17,7 +17,6 @@ export const sujets = [
   "Achat / remplacement d'un équipement",
   'Lave-verres subventionné (pack osmoseur)',
   'Dépannage — froid',
-  'Froid ou climatisation (installation, contrôle F-Gas)',
   'Dépannage — cuisson ou laverie',
   "Contrat d'entretien / audit gratuit",
   'Autre demande',

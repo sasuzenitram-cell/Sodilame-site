@@ -505,9 +505,11 @@ function servicePage(s) {
     <h1>${esc(s.nom)}</h1>
     <p>${esc(s.intro)}</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="/contact${s.sujetUrl ? `?sujet=${s.sujetUrl}` : ''}">Demander un devis</a>
-      <a class="btn btn-ghost" href="tel:${site.telephoneE164}">${svg('tel')}${site.telephone}</a>
-    </div>
+      ${s.appel
+        ? `<a class="btn btn-primary" href="tel:${site.telephoneE164}">${svg('tel')}Appeler le ${site.telephone}</a>`
+        : `<a class="btn btn-primary" href="/contact">Demander un devis</a>
+      <a class="btn btn-ghost" href="tel:${site.telephoneE164}">${svg('tel')}${site.telephone}</a>`}
+    </div>${s.appel ? `\n    <p class="hero-note">${esc(site.horaires.court)}</p>` : ''}
   </div>
 </div>
 ${ariane(fil)}
@@ -529,9 +531,11 @@ ${ariane(fil)}
           <h2 style="font-size:1.1rem">Ce que comprend la prestation</h2>
           <ul class="ul-check">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
           <div class="btn-row" style="margin-top:1.4rem">
-            <a class="btn btn-primary btn-sm" href="/contact${s.sujetUrl ? `?sujet=${s.sujetUrl}` : ''}" style="width:100%;justify-content:center">Demander un devis gratuit</a>
+            ${s.appel
+              ? `<a class="btn btn-primary btn-sm" href="tel:${site.telephoneE164}" style="width:100%;justify-content:center">${svg('tel')}Appeler le ${site.telephone}</a>`
+              : `<a class="btn btn-primary btn-sm" href="/contact" style="width:100%;justify-content:center">Demander un devis gratuit</a>`}
           </div>
-          <p style="font-size:.83rem;color:var(--muted);margin:1rem 0 0;text-align:center">ou appelez le <a href="tel:${site.telephoneE164}"><b>${site.telephone}</b></a></p>
+          <p style="font-size:.83rem;color:var(--muted);margin:1rem 0 0;text-align:center">${s.appel ? esc(site.horaires.court) : `ou appelez le <a href="tel:${site.telephoneE164}"><b>${site.telephone}</b></a>`}</p>
         </div>
       </aside>
     </div>
@@ -572,7 +576,7 @@ ${blocFaq(s.faq, `Questions fréquentes — ${s.nomCourt.toLowerCase()}`)}
 </section>
 
 ${blocLectures(ARTICLES_PAR_SERVICE[s.slug])}
-${blocContact({ titre: s.horsListe ? 'Une question de froid ou de climatisation ?' : `Un projet de ${s.nomCourt.toLowerCase()} ?`, texte: "Décrivez-nous votre besoin en quelques lignes. Nous revenons vers vous sous 24 heures ouvrées avec des questions précises, et un rendez-vous si le projet le justifie.", sujetDefaut: s.sujetFormulaire || '' })}`;
+${s.appel ? blocAppel() : blocContact({ titre: `Un projet de ${s.nomCourt.toLowerCase()} ?`, texte: "Décrivez-nous votre besoin en quelques lignes. Nous revenons vers vous sous 24 heures ouvrées avec des questions précises, et un rendez-vous si le projet le justifie." })}`;
 
   return page(
     {
@@ -602,6 +606,26 @@ ${blocContact({ titre: s.horsListe ? 'Une question de froid ou de climatisation 
     corps,
     nav
   );
+}
+
+/**
+ * Pages froid (pages d'arrivée des annonces « frigoriste ») : l'objectif est
+ * l'appel, pour un dépannage ou pour la vente de matériel froid. Pas de
+ * formulaire de devis : un bloc d'appel ; sur mobile, la barre du bas devient
+ * un seul bouton d'appel (classe page-appel, voir style.css).
+ */
+function blocAppel() {
+  return `<section class="navy">
+  <div class="wrap center" style="max-width:760px">
+    <h2>Un frigoriste au bout du fil</h2>
+    <p class="lead" style="color:#C3D0DF">Une panne, un prix pour une chambre froide ou une vitrine, un contrôle F-Gas : appelez-nous, nous qualifions votre demande au téléphone.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-primary" href="tel:${site.telephoneE164}">${svg('tel')}Appeler le ${site.telephone}</a>
+    </div>
+    <p style="color:#C3D0DF;margin-top:1rem;font-size:.9rem">${esc(site.horaires.court)}</p>
+  </div>
+</section>
+<span class="page-appel" hidden></span>`;
 }
 
 function blocFormulesInline() {
