@@ -5,7 +5,7 @@
 import { mkdir, writeFile, cp, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { site, formules, secteurs } from './data/site.mjs';
-import { services, servicesNav } from './data/services.mjs';
+import { services, servicesNav, servicesTous } from './data/services.mjs';
 import { villes, villesNav } from './data/villes.mjs';
 import { zones, zoneDeLaVille, totalCommunes } from './data/zones.mjs';
 import { articles } from './data/articles.mjs';
@@ -89,7 +89,7 @@ function accueil() {
     <div>
       <p class="eyebrow on-dark">${A.ville} · Provence · Depuis ${site.anneeCreation}</p>
       <h1>Votre cuisine professionnelle,<br><em>conçue, installée et dépannée</em> par la même équipe.</h1>
-      <p class="lead">${site.nom} équipe les restaurants, hôtels, collectivités, écoles et établissements de santé des Bouches-du-Rhône, du Gard et du Vaucluse. Froid, cuisson, laverie, extraction : un seul interlocuteur, du plan 2D au contrat d'entretien.</p>
+      <p class="lead">${site.nom} équipe les restaurants, hôtels, collectivités, écoles et établissements de santé des Bouches-du-Rhône, du Gard et du Vaucluse. Froid, cuisson, laverie, extraction : un seul interlocuteur, du plan 2D au contrat d'entretien. Nos <a href="/services/frigoriste-professionnel" style="color:inherit;text-decoration:underline">frigoristes</a> interviennent aussi dans les commerces de bouche.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/contact">Demander un devis gratuit</a>
         <a class="btn btn-ghost" href="tel:${site.telephoneE164}">${svg('tel')}${site.telephone}</a>
@@ -99,7 +99,7 @@ function accueil() {
     <div class="hero-card">
       <h2>Pourquoi les professionnels nous choisissent</h2>
       <div class="hc-row"><span class="chk">✓</span><span><b>${site.ansExperience} ans de savoir-faire technique</b><span>Une équipe de techniciens salariés, formés aux marques que nous installons.</span></span></div>
-      <div class="hc-row"><span class="chk">✓</span><span><b>Frigoristes habilités aux fluides frigorigènes</b><span>Interventions sur froid professionnel en conformité avec la réglementation F-Gas.</span></span></div>
+      <div class="hc-row"><span class="chk">✓</span><span><b><a href="/services/frigoriste-professionnel" style="color:inherit">Frigoristes habilités aux fluides frigorigènes</a></b><span>Chambres froides, vitrines, climatisation et contrôles F-Gas, pour les restaurants comme pour les commerces.</span></span></div>
       <div class="hc-row"><span class="chk">✓</span><span><b>Un seul interlocuteur, de A à Z</b><span>Étude, plan 2D, fourniture, installation, mise en service, SAV et entretien.</span></span></div>
       <div class="hc-row"><span class="chk">✓</span><span><b>Pièces détachées en stock</b><span>Un magasin sur place à ${A.ville} pour limiter vos arrêts d'exploitation.</span></span></div>
     </div>
@@ -228,7 +228,7 @@ ${blocContact()}`;
 
   return page(
     {
-      titre: `Cuisine professionnelle en Provence (13, 30, 84) | ${site.nom}`,
+      titre: `Cuisine pro et frigoriste en Provence (13, 30, 84) | ${site.nom}`,
       description: `Depuis ${site.anneeCreation}, ${site.nom} conçoit, installe et dépanne les cuisines professionnelles en Provence : froid, cuisson, laverie, entretien. Devis gratuit.`,
       chemin: '/',
       schemas: [
@@ -301,6 +301,16 @@ function photoPlaceholder(texte) {
 // Google en déduit qu'ils ne comptent pas.
 // ---------------------------------------------------------------------------
 const ARTICLES_PAR_SERVICE = {
+  'frigoriste-professionnel': [
+    'controle-etancheite-f-gas-cuisine-professionnelle',
+    'eviter-panne-chambre-froide-ete',
+    'dimensionner-cellule-refroidissement-rapide',
+  ],
+  'depannage-chambre-froide': [
+    'eviter-panne-chambre-froide-ete',
+    'controle-etancheite-f-gas-cuisine-professionnelle',
+    'temperatures-haccp-restauration',
+  ],
   'conception-cuisine-professionnelle': [
     'aides-financieres-equipement-cuisine-professionnelle',
     'choisir-four-mixte-restaurant',
@@ -495,7 +505,7 @@ function servicePage(s) {
     <h1>${esc(s.nom)}</h1>
     <p>${esc(s.intro)}</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="/contact">Demander un devis</a>
+      <a class="btn btn-primary" href="/contact${s.sujetUrl ? `?sujet=${s.sujetUrl}` : ''}">Demander un devis</a>
       <a class="btn btn-ghost" href="tel:${site.telephoneE164}">${svg('tel')}${site.telephone}</a>
     </div>
   </div>
@@ -519,7 +529,7 @@ ${ariane(fil)}
           <h2 style="font-size:1.1rem">Ce que comprend la prestation</h2>
           <ul class="ul-check">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
           <div class="btn-row" style="margin-top:1.4rem">
-            <a class="btn btn-primary btn-sm" href="/contact" style="width:100%;justify-content:center">Demander un devis gratuit</a>
+            <a class="btn btn-primary btn-sm" href="/contact${s.sujetUrl ? `?sujet=${s.sujetUrl}` : ''}" style="width:100%;justify-content:center">Demander un devis gratuit</a>
           </div>
           <p style="font-size:.83rem;color:var(--muted);margin:1rem 0 0;text-align:center">ou appelez le <a href="tel:${site.telephoneE164}"><b>${site.telephone}</b></a></p>
         </div>
@@ -562,7 +572,7 @@ ${blocFaq(s.faq, `Questions fréquentes — ${s.nomCourt.toLowerCase()}`)}
 </section>
 
 ${blocLectures(ARTICLES_PAR_SERVICE[s.slug])}
-${blocContact({ titre: `Un projet de ${s.nomCourt.toLowerCase()} ?`, texte: "Décrivez-nous votre besoin en quelques lignes. Nous revenons vers vous sous 24 heures ouvrées avec des questions précises, et un rendez-vous si le projet le justifie." })}`;
+${blocContact({ titre: s.horsListe ? 'Une question de froid ou de climatisation ?' : `Un projet de ${s.nomCourt.toLowerCase()} ?`, texte: "Décrivez-nous votre besoin en quelques lignes. Nous revenons vers vous sous 24 heures ouvrées avec des questions précises, et un rendez-vous si le projet le justifie.", sujetDefaut: s.sujetFormulaire || '' })}`;
 
   return page(
     {
@@ -841,7 +851,7 @@ function villePage(v) {
     // celui du métier. Elles alimentent aussi le bloc FAQ structuré.
     {
       q: `Dépannez-vous les chambres froides et les groupes frigorifiques à ${v.nom} ?`,
-      r: `<p>Oui. Nos frigoristes sont habilités à la manipulation des fluides frigorigènes et interviennent sur les chambres froides, groupes, vitrines réfrigérées, cellules de refroidissement rapide et armoires. Nous assurons également le contrôle d'étanchéité réglementaire, avec délivrance de l'attestation et tenue du registre.</p>`,
+      r: `<p>Oui. Nos frigoristes sont habilités à la manipulation des fluides frigorigènes et interviennent sur les chambres froides, groupes, vitrines réfrigérées, cellules de refroidissement rapide et armoires. Nous assurons également le contrôle d'étanchéité réglementaire, avec délivrance de l'attestation et tenue du registre. Les bons réflexes et les pannes courantes sont sur notre page <a href="/services/depannage-chambre-froide">dépannage de chambre froide</a>.</p>`,
     },
     {
       q: `Intervenez-vous sur du matériel que vous n'avez pas vendu ?`,
@@ -888,6 +898,7 @@ ${ariane(fil)}
         <div class="card" style="position:sticky;top:110px">
           <h2 style="font-size:1.1rem">Nos prestations à ${esc(v.nom)}</h2>
           <ul class="ul-check">
+            <li><a href="/services/frigoriste-professionnel" style="text-decoration:none">Frigoriste et climatisation</a></li>
             ${services.map((s) => `<li><a href="/services/${s.slug}" style="text-decoration:none">${esc(s.nomCourt)}</a></li>`).join('\n            ')}
           </ul>
           <div class="btn-row" style="margin-top:1.4rem">
@@ -990,7 +1001,7 @@ function articlePage(a) {
       headline: a.titre,
       description: a.description,
       datePublished: a.date,
-      dateModified: a.date,
+      dateModified: a.maj || a.date,
       inLanguage: 'fr-FR',
       articleSection: a.categorie,
       mainEntityOfPage: url(`/conseils/${a.slug}`),
@@ -1015,17 +1026,17 @@ ${ariane(fil)}
   <div class="wrap">
     <div class="grid-art">
       <article class="prose">
-        <p class="postmeta">Publié le ${esc(a.dateAffichee)} · ${esc(a.categorie)} · par l'équipe ${site.nom}</p>
+        <p class="postmeta">Publié le ${esc(a.dateAffichee)}${a.majAffichee ? ` · mis à jour le ${esc(a.majAffichee)}` : ''} · ${esc(a.categorie)} · par l'équipe ${site.nom}</p>
         ${a.corps}
         ${a.faq ? `<h2>Questions fréquentes</h2>${a.faq.map((f) => `<h3>${esc(f.q)}</h3>${f.r}`).join('\n')}` : ''}
       </article>
       <aside>
         ${photo(a.photo)}
         <div class="card" style="position:sticky;top:110px">
-          <h2 style="font-size:1.1rem">Besoin d'un avis sur votre parc ?</h2>
-          <p style="font-size:.94rem;color:var(--muted)">Un technicien passe dans votre établissement, recense vos équipements et vous remet un rapport avec les priorités. Gratuit et sans engagement.</p>
+          <h2 style="font-size:1.1rem">${esc(a.cta?.titre || "Besoin d'un avis sur votre parc ?")}</h2>
+          <p style="font-size:.94rem;color:var(--muted)">${esc(a.cta?.texte || 'Un technicien passe dans votre établissement, recense vos équipements et vous remet un rapport avec les priorités. Gratuit et sans engagement.')}</p>
           <div class="btn-row">
-            <a class="btn btn-primary btn-sm" href="/contact?sujet=audit" style="width:100%;justify-content:center">Demander l'audit gratuit</a>
+            <a class="btn btn-primary btn-sm" href="${a.cta?.href || '/contact?sujet=audit'}" style="width:100%;justify-content:center">${esc(a.cta?.bouton || "Demander l'audit gratuit")}</a>
           </div>
           <p style="font-size:.83rem;color:var(--muted);margin:1rem 0 0;text-align:center">ou appelez le <a href="tel:${site.telephoneE164}"><b>${site.telephone}</b></a></p>
         </div>
@@ -3245,7 +3256,7 @@ await cp('static', OUT, { recursive: true });
 
 await ecrire('/', accueil(), { priorite: 1.0 });
 await ecrire('/services', servicesHub(), { priorite: 0.9 });
-for (const s of services) await ecrire(`/services/${s.slug}`, servicePage(s), { priorite: 0.9 });
+for (const s of servicesTous) await ecrire(`/services/${s.slug}`, servicePage(s), { priorite: 0.9 });
 await ecrire('/zone-intervention', zoneHub(), { priorite: 0.9 });
 for (const z of zones) await ecrire(`/zone-intervention/${z.slug}`, zonePage(z), { priorite: 0.8 });
 for (const v of villes) await ecrire(`/zone-intervention/${v.slug}`, villePage(v), { priorite: 0.8 });

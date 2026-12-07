@@ -141,7 +141,7 @@ export const services = [
     nomCourt: 'Froid professionnel',
     nom: 'Froid professionnel : chambres froides, armoires et vitrines',
     icone: 'froid',
-    titreSeo: 'Froid professionnel & chambre froide en Provence | SODILAME',
+    titreSeo: 'Chambre froide et froid professionnel : frigoriste | SODILAME',
     description:
       "Installation et dépannage de froid professionnel dans le 13, 30 et 84 : chambres froides, armoires réfrigérées, vitrines. Frigoristes habilités F-Gas.",
     resume:
@@ -186,7 +186,8 @@ export const services = [
 <li><b>Ne rouvrez plus la porte.</b> Une chambre froide fermée tient plusieurs heures ; ouverte toutes les dix minutes, elle monte en flèche.</li>
 <li><b>Transférez le plus sensible</b> vers un autre équipement ou une solution de dépannage, en priorisant les produits les plus périssables.</li>
 </ol>
-<p>Appelez ensuite le <a href="tel:+33490939888">04 90 93 98 88</a>. Nous qualifions la panne au téléphone : dans un cas sur deux, la description du symptôme (givre anormal, groupe qui ne démarre pas, ventilateur bruyant) nous permet de partir avec la bonne pièce dès le premier déplacement.</p>`,
+<p>Appelez ensuite le <a href="tel:+33490939888">04 90 93 98 88</a>. Nous qualifions la panne au téléphone : dans un cas sur deux, la description du symptôme (givre anormal, groupe qui ne démarre pas, ventilateur bruyant) nous permet de partir avec la bonne pièce dès le premier déplacement.</p>
+<div class="callout"><p>Les pannes les plus courantes et le déroulement d'une intervention sont sur notre page <a href="/services/depannage-chambre-froide">dépannage de chambre froide</a>. Toutes nos prestations de frigoriste, climatisation et commerces de bouche compris : <a href="/services/frigoriste-professionnel">frigoriste professionnel</a>.</p></div>`,
       },
     ],
     faq: [
@@ -495,7 +496,8 @@ export const services = [
       {
         h2: 'Pourquoi le stock de pièces change tout',
         html: `<p>Sur un dépannage de cuisine professionnelle, le délai n'est presque jamais lié à la disponibilité d'un technicien : il est lié à la disponibilité de la pièce. Un thermostat, un pressostat, une résistance, un ventilateur d'évaporateur, une pompe de vidange, un doseur — ce sont toujours les mêmes composants qui lâchent.</p>
-<p>C'est pourquoi nous maintenons un stock physique sur place plutôt que de tout commander à la demande. C'est un investissement en fonds de roulement, mais c'est ce qui fait la différence entre « on passe demain » et « on passe la semaine prochaine ».</p>`,
+<p>C'est pourquoi nous maintenons un stock physique sur place plutôt que de tout commander à la demande. C'est un investissement en fonds de roulement, mais c'est ce qui fait la différence entre « on passe demain » et « on passe la semaine prochaine ».</p>
+<div class="callout"><p><b>Une panne de froid ?</b> Les réflexes de la première heure et les pannes les plus courantes sont détaillés sur notre page <a href="/services/depannage-chambre-froide">dépannage de chambre froide</a>.</p></div>`,
       },
       {
         h2: 'Réparer ou remplacer : notre position',
@@ -597,6 +599,187 @@ export const services = [
     ],
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Pages froid hors grille (07/12/2026). Générées comme les autres services,
+// mais absentes des grilles, du menu et du pied de page : elles sont reliées
+// depuis l'accueil, la page Froid, la page Dépannage et les pages ville, et
+// servent de pages d'arrivée aux annonces Google « frigoriste ».
+// Décisions de la direction (07/12/2026) : attestation de capacité au nom de
+// SODILAME et techniciens titulaires de l'attestation d'aptitude ; périmètre
+// restauration, hôtellerie, commerces de bouche, climatisation, contrôles F-Gas ;
+// pas d'astreinte, interventions aux horaires d'ouverture.
+// ---------------------------------------------------------------------------
+export const pagesFroid = [
+  {
+    slug: 'frigoriste-professionnel',
+    horsListe: true,
+    nomCourt: 'Frigoriste',
+    nom: 'Frigoriste professionnel : froid commercial, chambres froides et climatisation',
+    icone: 'froid',
+    titreSeo: 'Frigoriste professionnel en Provence (13, 30, 84) | SODILAME',
+    description:
+      "Frigoristes habilités aux fluides frigorigènes : dépannage et installation de chambres froides, vitrines, climatisation, contrôles F-Gas. Restaurants et commerces.",
+    resume:
+      'Chambres froides, vitrines, armoires et climatisation : dépannage, installation et contrôles F-Gas par nos frigoristes habilités.',
+    intro:
+      "On nous connaît pour les cuisines professionnelles. Nous sommes aussi frigoristes : nos techniciens sont titulaires de l'attestation d'aptitude aux fluides frigorigènes, et SODILAME détient l'attestation de capacité. Ils installent, dépannent et contrôlent votre froid et votre climatisation, au restaurant comme en boutique.",
+    sujetFormulaire: 'Froid ou climatisation (installation, contrôle F-Gas)',
+    sujetUrl: 'frigoriste',
+    points: [
+      'Dépannage de chambres froides, vitrines, armoires et tables réfrigérées',
+      'Installation de chambres froides positives et négatives, vitrines et meubles froids',
+      'Climatisation des salles, cuisines et boutiques : pose, entretien, dépannage',
+      'Contrôles d’étanchéité F-Gas, registre et attestations',
+      'Pièces d’usure courantes en stock à Saint-Martin-de-Crau',
+    ],
+    sections: [
+      {
+        h2: 'Un frigoriste pour les métiers de bouche',
+        html: `<p>Nous travaillons pour ceux dont le froid est l'outil de travail, pas un confort :</p>
+<table>
+<tr><th>Établissement</th><th>Ce que nous installons et dépannons</th></tr>
+<tr><td>Restaurants, brasseries, hôtels</td><td>Chambres froides, armoires et tables réfrigérées, cellules de refroidissement, arrière-bars, machines à glaçons</td></tr>
+<tr><td>Collectivités, cuisines centrales, EHPAD</td><td>Chambres froides positives et négatives, cellules de refroidissement, armoires</td></tr>
+<tr><td>Boulangeries et pâtisseries</td><td>Vitrines pâtissières, armoires et chambres froides, tables réfrigérées</td></tr>
+<tr><td>Boucheries, charcuteries, traiteurs, fromageries</td><td>Vitrines et comptoirs réfrigérés, chambres froides, meubles froids de laboratoire</td></tr>
+<tr><td>Épiceries et commerces alimentaires</td><td>Vitrines, meubles froids, chambres froides de réserve</td></tr>
+</table>
+<p>Et pour tous, la <b>climatisation</b> de la salle, de la cuisine ou de la boutique : en été provençal, c'est aussi ce qui protège vos groupes froids, qui travaillent mieux dans un local tempéré.</p>`,
+      },
+      {
+        h2: 'Dépannage : quand le froid lâche',
+        html: `<p>Une panne de froid se traite en priorité : ce n'est pas la réparation qui coûte cher, c'est la marchandise perdue. Quand vous appelez le <a href="tel:+33490939888">04 90 93 98 88</a> :</p>
+<ol>
+<li><b>Nous qualifions la panne au téléphone</b> : symptôme, marque et modèle, code d'erreur, photo de la plaque signalétique.</li>
+<li><b>Nous vérifions la pièce dans notre stock</b> de Saint-Martin-de-Crau, pour partir avec la bonne dès le premier déplacement.</li>
+<li><b>Nous vous annonçons un créneau réaliste</b>, plutôt qu'une promesse. Les clients sous contrat passent en priorité.</li>
+</ol>
+<p>Nous intervenons aux horaires d'ouverture : du lundi au jeudi de 8 h à 12 h et de 14 h à 17 h 15, le vendredi de 8 h à 12 h et de 14 h à 16 h. Les bons réflexes en attendant le technicien, et les pannes les plus courantes, sont sur notre page <a href="/services/depannage-chambre-froide">dépannage de chambre froide</a>.</p>`,
+      },
+      {
+        h2: 'Installation : chambre froide, vitrines, climatisation',
+        html: `<p>Un équipement frigorifique se choisit sur votre usage réel : volume à stocker, fréquence d'ouverture, température du local, place disponible pour le groupe. Nous prenons les cotes sur place, nous dimensionnons, puis nous montons, raccordons et mettons en service.</p>
+<p>Pour une chambre froide, la question du groupe logé ou à distance change le confort de travail et la consommation : nous l'expliquons sur notre page <a href="/services/froid-professionnel">froid professionnel</a>. Le matériel que nous installons est en partie présenté avec ses prix dans notre <a href="/eshop/froid">boutique en ligne</a>, pose comprise.</p>`,
+      },
+      {
+        h2: 'Contrôles F-Gas : une obligation de l’exploitant',
+        html: `<p>Les équipements qui contiennent des fluides frigorigènes fluorés sont soumis à la réglementation européenne F-Gas. Selon la charge de fluide, l'exploitant doit faire contrôler leur étanchéité à intervalles réguliers et tenir un registre des interventions.</p>
+<p>Ces contrôles ne peuvent être faits que par une entreprise détentrice de l'attestation de capacité, par du personnel titulaire de l'attestation d'aptitude. C'est notre cas : nous réalisons les contrôles, nous tenons le registre et nous vous remettons les attestations.</p>
+<div class="callout"><p>Qui est concerné, à quelle fréquence, quels documents garder : tout est détaillé dans notre article sur le <a href="/conseils/controle-etancheite-f-gas-cuisine-professionnelle">contrôle d'étanchéité F-Gas</a>. Les contrôles sont inclus dans nos <a href="/services/contrat-entretien-cuisine-professionnelle">contrats d'entretien</a>.</p></div>`,
+      },
+      {
+        h2: 'Un frigoriste qui connaît aussi votre cuisine',
+        html: `<p>Dans une cuisine, le froid ne vit pas seul. Une chambre froide collée au bloc cuisson, un groupe qui étouffe dans un local sans ventilation, une machine à glaçons sans traitement d'eau : les pannes viennent souvent de l'environnement de l'appareil.</p>
+<p>Nos techniciens sont salariés de SODILAME et travaillent aussi sur la cuisson, la laverie et l'extraction. Ils voient l'ensemble, et vous n'avez qu'un interlocuteur pour tout votre parc.</p>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'Êtes-vous habilités à manipuler les fluides frigorigènes ?',
+        r: "<p>Oui. SODILAME détient l'attestation de capacité et nos frigoristes sont titulaires de l'attestation d'aptitude. C'est ce qui nous permet de charger, récupérer et contrôler les fluides, et de vous remettre les documents réglementaires après intervention.</p>",
+      },
+      {
+        q: 'Intervenez-vous pour les commerces, pas seulement les restaurants ?',
+        r: "<p>Oui : boulangeries, pâtisseries, boucheries, traiteurs, fromageries, épiceries. Vitrines, comptoirs réfrigérés, chambres froides et climatisation de la boutique.</p>",
+      },
+      {
+        q: 'Faites-vous la climatisation ?',
+        r: "<p>Oui, pour les salles, cuisines et boutiques de nos clients professionnels : pose, entretien et dépannage. Nous passons voir le local avant de chiffrer.</p>",
+      },
+      {
+        q: 'Intervenez-vous le soir ou le week-end ?',
+        r: "<p>Non : nous intervenons aux horaires d'ouverture, du lundi au vendredi. En dehors, notre page sur le <a href=\"/services/depannage-chambre-froide\">dépannage de chambre froide</a> donne les réflexes qui limitent les pertes jusqu'à notre passage.</p>",
+      },
+      {
+        q: 'Où intervenez-vous ?',
+        r: "<p>Dans les Bouches-du-Rhône, le Gard et le Vaucluse, depuis notre atelier de Saint-Martin-de-Crau : Arles, Salon-de-Provence, Istres, Aix-en-Provence, Marseille, Avignon, Nîmes et leurs alentours.</p>",
+      },
+    ],
+  },
+  {
+    slug: 'depannage-chambre-froide',
+    horsListe: true,
+    nomCourt: 'Dépannage chambre froide',
+    nom: 'Dépannage de chambre froide et de froid commercial',
+    icone: 'froid',
+    titreSeo: 'Dépannage chambre froide (13, 30, 84) : frigoriste | SODILAME',
+    description:
+      "Chambre froide en panne, vitrine qui ne tient plus le froid ? Nos frigoristes dépannent dans le 13, 30 et 84, pièces d'usure en stock. Appelez le 04 90 93 98 88.",
+    resume: 'Chambre froide, vitrine, armoire en panne : nos frigoristes interviennent, pièces d’usure en stock.',
+    intro:
+      "Chambre froide qui ne descend plus, groupe qui tourne sans s'arrêter, évaporateur pris en glace, vitrine qui remonte en température : appelez le 04 90 93 98 88. Nos frigoristes dépannent les chambres froides et le froid commercial des restaurants et des commerces, toutes marques.",
+    sujetFormulaire: 'Dépannage — froid',
+    sujetUrl: 'froid',
+    points: [
+      'Chambres froides positives et négatives, groupes logés ou à distance',
+      'Vitrines, comptoirs, armoires et tables réfrigérées',
+      'Diagnostic au téléphone pour partir avec la bonne pièce',
+      'Recherche de fuite, réparation, charge de fluide et registre',
+      'Interventions du lundi au vendredi, aux horaires d’ouverture',
+    ],
+    sections: [
+      {
+        h2: 'En attendant le technicien : trois réflexes',
+        html: `<ol>
+<li><b>Notez la température et l'heure.</b> C'est ce relevé qui vous dira ce que vous pouvez garder ou non.</li>
+<li><b>Gardez la porte fermée.</b> Une chambre froide fermée tient plusieurs heures ; ouverte toutes les dix minutes, elle remonte très vite.</li>
+<li><b>Déplacez le plus fragile</b> vers un autre équipement froid, en commençant par les produits les plus périssables.</li>
+</ol>
+<p>Puis appelez le <a href="tel:+33490939888">04 90 93 98 88</a>, avec si possible une photo de la plaque signalétique du groupe et de l'afficheur.</p>`,
+      },
+      {
+        h2: 'Les pannes que nous voyons le plus',
+        html: `<p>Ce que vous constatez oriente le diagnostic. Voici les cas les plus fréquents et ce que nous vérifions en premier :</p>
+<table>
+<tr><th>Ce que vous voyez</th><th>Ce que nous vérifions</th></tr>
+<tr><td>L'évaporateur est pris en glace</td><td>Dégivrage, ventilateurs, joint et fermeture de porte</td></tr>
+<tr><td>Le groupe tourne sans arrêt et la température ne descend pas</td><td>Condenseur encrassé, local trop chaud, manque de fluide dû à une fuite</td></tr>
+<tr><td>Le groupe ne démarre plus</td><td>Alimentation électrique, sécurités haute et basse pression, compresseur</td></tr>
+<tr><td>De l'eau au sol</td><td>Évacuation des condensats bouchée ou résistance de dégivrage</td></tr>
+<tr><td>La température varie sans raison</td><td>Sonde, régulateur, ouverture de porte trop fréquente</td></tr>
+</table>
+<p>Une recharge de fluide sans chercher la fuite ne règle rien : le froid revient quelques semaines, puis la panne aussi. La réglementation impose d'ailleurs de réparer la fuite. Nous la cherchons, nous la réparons, puis nous chargeons et nous inscrivons l'intervention au registre.</p>`,
+      },
+      {
+        h2: 'Comment se passe l’intervention',
+        html: `<ol>
+<li><b>Au téléphone</b> : nous qualifions la panne et vérifions la pièce dans notre stock de Saint-Martin-de-Crau.</li>
+<li><b>Le créneau</b> : nous vous annonçons un créneau réaliste. Les clients sous contrat d'entretien passent en priorité.</li>
+<li><b>Sur place</b> : diagnostic, réparation quand la pièce est disponible, ou devis si elle doit être commandée.</li>
+<li><b>Après</b> : fiche d'intervention et, si le circuit de fluide a été ouvert, inscription au registre de l'équipement.</li>
+</ol>
+<p>Si la réparation n'est plus raisonnable au regard de l'âge de l'équipement, nous vous le disons et nous chiffrons le remplacement.</p>`,
+      },
+      {
+        h2: 'Éviter la prochaine panne',
+        html: `<p>La moitié de nos dépannages froid tombent en juillet et en août, et beaucoup étaient évitables : condenseur encrassé, local surchauffé, joint de porte usé. Nos <a href="/conseils/eviter-panne-chambre-froide-ete">sept gestes avant l'été</a> en évitent une bonne part.</p>
+<p>Un <a href="/services/contrat-entretien-cuisine-professionnelle">contrat d'entretien</a> fait le reste : visites planifiées, contrôles d'étanchéité F-Gas inclus, priorité de passage en cas de panne. Toutes nos prestations de frigoriste sont sur la page <a href="/services/frigoriste-professionnel">frigoriste professionnel</a>.</p>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'Dans quel délai intervenez-vous ?',
+        r: "<p>Les pannes de froid passent en priorité dans notre planning. Le délai dépend de votre localisation, de la charge du jour et de la disponibilité de la pièce : nous vous annonçons un créneau réaliste au téléphone. Les clients sous contrat sont prioritaires.</p>",
+      },
+      {
+        q: 'Intervenez-vous le soir ou le week-end ?',
+        r: "<p>Non. Nous intervenons du lundi au jeudi de 8 h à 12 h et de 14 h à 17 h 15, le vendredi de 8 h à 12 h et de 14 h à 16 h. En dehors de ces horaires, appliquez les trois réflexes ci-dessus et appelez-nous dès l'ouverture.</p>",
+      },
+      {
+        q: 'Dépannez-vous du matériel que vous n’avez pas vendu ?',
+        r: "<p>Oui, toutes marques. Donnez-nous la marque et le modèle au téléphone : nous vous disons tout de suite si nous avons la pièce en stock ou s'il faut la commander.</p>",
+      },
+      {
+        q: 'Ma chambre froide est vieille : réparer ou remplacer ?',
+        r: "<p>Nous vous donnons le coût de la réparation et, si elle ne se justifie plus, le prix d'un remplacement. Souvent, seul le groupe est à changer : les panneaux d'une chambre froide durent bien plus longtemps que la mécanique.</p>",
+      },
+    ],
+  },
+];
+
+/** Toutes les pages services à générer : la grille + les pages froid hors grille. */
+export const servicesTous = [...services, ...pagesFroid];
 
 export const servicesNav = services.map((s) => ({
   nomCourt: s.nomCourt,

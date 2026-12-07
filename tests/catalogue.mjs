@@ -960,6 +960,46 @@ console.log('\n═══ Atosa, groupe Furnotel, Angelo Po, Bartscher (04/12/202
   verifier('Elettrobar absent tant que son tarif n’est pas fourni', !tousProduits.some((p) => /elettrobar/i.test(p.marque)));
 }
 
+console.log('\n═══ Article subvention lave-verres (page d’arrivée Ads, 07/12/2026) ═══');
+{
+  const h = readFileSync('public/conseils/subvention-lave-verres-osmoseur/index.html', 'utf8');
+  const { tarifWinterhalter: T } = await import('../data/winterhalter-tarif.mjs');
+  // Le tableau du reste à charge doit suivre le tarif : 70 % du matériel hors
+  // cannes d'aspiration, forfait de pose non subventionné (750 €).
+  const fr = (n) => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
+  const lignes = [['UC-S', '5501178'], ['UC-M', '85000436'], ['UC-L', '85000436']].map(([m, p]) => {
+    const total = T[m] + T['UC-SL_30'] + T['200V0001'] + T['20006716'] + 2 * T[p];
+    const sub = Math.round((total - T['UC-SL_30']) * 0.7);
+    return [total, sub, total + 750 - sub];
+  });
+  const texte = h.replace(/&nbsp;|\u202f|\u00a0/g, ' ');
+  verifier('reste à charge du pack conforme au tarif Winterhalter (3 tailles)',
+    lignes.every((l) => l.every((n) => texte.includes(`${fr(n)} €`))), JSON.stringify(lignes));
+  verifier('appel à l’action « devis » vers le formulaire au bon sujet, et téléphone',
+    h.includes('href="/contact?sujet=subvention"') && h.includes('tel:+33490939888'));
+  verifier('plus de seuil « 1 à 49 salariés » (pas de condition d’effectif)', !/1 à 49 salariés/.test(texte));
+  verifier('date de mise à jour affichée et dans les données structurées', h.includes('mis à jour le 7 décembre 2026') && h.includes('"dateModified":"2026-12-07"'));
+}
+
+console.log('\n═══ Pages frigoriste (07/12/2026) ═══');
+{
+  const page = (c) => readFileSync(`public${c}/index.html`, 'utf8');
+  const fr = page('/services/frigoriste-professionnel');
+  const dep = page('/services/depannage-chambre-froide');
+  verifier('page frigoriste : titre, habilitation, climatisation et commerces',
+    /<title>Frigoriste professionnel/.test(fr) && fr.includes('attestation de capacité') && /climatisation/i.test(fr) && /boucheries/i.test(fr));
+  verifier('formulaires préremplis au bon sujet (frigoriste / dépannage froid)',
+    fr.includes('href="/contact?sujet=frigoriste"') && dep.includes('href="/contact?sujet=froid"')
+    && fr.includes('<option selected>Froid ou climatisation (installation, contrôle F-Gas)</option>')
+    && dep.includes('<option selected>Dépannage — froid</option>'));
+  verifier('aucune promesse d’astreinte ni de délai chiffré', ![fr, dep].some((h) => /24\s?h\/24|7\s?j\/7|astreinte|sous \d+ ?h(eures)? d'intervention|en moins de \d/i.test(h.replace(/n'assurons pas d'astreinte/g, ''))));
+  verifier('pages hors grille : absentes du menu et de la grille d’accueil, mais reliées',
+    !page('').includes('<h3>Frigoriste</h3>') && page('').includes('href="/services/frigoriste-professionnel"')
+    && page('/services/froid-professionnel').includes('href="/services/depannage-chambre-froide"')
+    && page('/zone-intervention/arles').includes('href="/services/frigoriste-professionnel"'));
+  verifier('les deux pages sont dans le sitemap', ['frigoriste-professionnel', 'depannage-chambre-froide'].every((x) => readFileSync('public/sitemap.xml', 'utf8').includes(`/services/${x}`)));
+}
+
 console.log('\n═══ Redirections des anciennes URL ═══');
 {
   const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));

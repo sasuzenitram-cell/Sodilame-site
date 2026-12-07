@@ -162,106 +162,159 @@ export const articles = [
   {
     slug: 'subvention-lave-verres-osmoseur',
     photo: { f: 'lave-verres-winterhalter-uc', w: 1050, h: 1400, alt: "Lave-verres Winterhalter UC Series installé par SODILAME chez un client de Provence" },
-    titre: "Lave-verres avec osmoseur : l'Assurance Maladie finance 70 % de votre équipement",
-    titreSeo: "Subvention lave-verres osmoseur : 70 % financés | SODILAME",
+    titre: "Lave-verres avec osmoseur subventionné à 70 % : le pack Winterhalter et ce qu'il vous reste à payer",
+    titreSeo: 'Subvention lave-verres osmoseur 70 % : pack et prix | SODILAME',
     description:
-      "Coupures à l'essuyage des verres : l'Assurance Maladie finance 70 % d'un lave-verres avec osmoseur pour les entreprises de 1 à 49 salariés. Conditions et démarche.",
+      "L'Assurance Maladie finance 70 % d'un lave-verres avec osmoseur. Pack Winterhalter UC + osmoseur + adoucisseur, reste à charge chiffré, conditions et démarche.",
     date: '2026-08-28',
     dateAffichee: '28 août 2026',
+    maj: '2026-12-07',
+    majAffichee: '7 décembre 2026',
     categorie: 'Aides & subventions',
     resume:
-      "Supprimez la trace sur le verre, vous supprimez l'essuyage. Supprimez l'essuyage, vous supprimez l'accident — et l'Assurance Maladie paie 70 % de l'équipement.",
+      "Un lave-verres Winterhalter, un osmoseur et un adoucisseur posés par nos techniciens : l'Assurance Maladie en finance 70 %. Voici le calcul, les conditions et la marche à suivre.",
+    cta: {
+      titre: 'Votre reste à charge, chiffré',
+      texte: "Un technicien mesure la dureté de votre eau et vous remet un devis conforme au cahier des charges de la subvention. Gratuit et sans engagement.",
+      bouton: 'Demander mon devis',
+      href: '/contact?sujet=subvention',
+    },
     corps: `
-<p>C'est un accident si banal qu'on ne le compte plus : un serveur essuie un verre au torchon, le pied casse, la main serre, et la coupure atteint les tendons. Quelques points de suture dans le meilleur des cas, une chirurgie de la main et plusieurs semaines d'arrêt dans le pire.</p>
-<p>Ce que peu d'exploitants savent, c'est que l'Assurance Maladie – Risques Professionnels finance aujourd'hui <b>70 % du coût d'un lave-verres équipé d'un osmoseur</b>, précisément pour faire disparaître ce geste.</p>
+<p>L'Assurance Maladie – Risques professionnels finance <b>70 % du prix hors taxes d'un lave-verres équipé d'un osmoseur</b>. Le but est de supprimer l'essuyage des verres au torchon, qui envoie chaque année des serveurs et des barmen aux urgences.</p>
+<p>Pour un bar, cela change l'équation. Notre pack Winterhalter (lave-verres UC-S, osmoseur, adoucisseur) coûte 11 820 € HT. Pose et formation comprises, il revient à environ <b>4 300 € HT après subvention</b>.</p>
+<div class="callout">
+<p><b>En bref</b></p>
+<ul>
+<li>70 % du matériel pris en charge, jusqu'à 25 000 € de subvention pour ce type d'équipement</li>
+<li>Pour les entreprises de toutes tailles du régime général, et les indépendants sans salarié affiliés à l'assurance volontaire AT/MP</li>
+<li>Matériel neuf, conforme au cahier des charges de l'Assurance Maladie, facture acquittée dans l'année</li>
+<li>Budget limité, attribué dans l'ordre d'arrivée des demandes</li>
+</ul>
+<p class="btn-row"><a class="btn btn-primary btn-sm" href="/contact?sujet=subvention">Demander mon devis</a> <a class="btn btn-outline btn-sm" href="tel:+33490939888">04 90 93 98 88</a></p>
+</div>
 
-<h2>Pourquoi votre équipe essuie les verres</h2>
-<p>Aucun barman n'essuie les verres par plaisir. Il les essuie parce qu'ils sortent tachés. Et ils sortent tachés à cause de la <b>dureté de l'eau</b>.</p>
-<p>L'eau de Provence est calcaire. En séchant sur le verre, elle laisse un voile blanc de sels minéraux. Aucun réglage de machine, aucun produit de rinçage ne fait disparaître complètement ce voile : les minéraux sont dans l'eau, ils restent sur le verre quand l'eau s'évapore.</p>
-<p>La chaîne est donc mécanique, et elle se lit à l'envers :</p>
+<h2>Le pack que nous installons</h2>
+<p>Nous avons construit le pack à partir de ce que nous posons le plus souvent dans les bars, brasseries et hôtels de la région. Chaque élément a un rôle précis :</p>
+<ul class="ul-check">
+<li><b>Le lave-verres frontal Winterhalter UC</b> (UC-S pour un bar, UC-M ou UC-L pour les plus gros volumes), avec son dosage électronique des produits</li>
+<li><b>L'osmoseur Winterhalter AT Excellence-S</b>, qui déminéralise l'eau de rinçage : c'est lui qui permet aux verres de sécher sans trace</li>
+<li><b>L'adoucisseur BiBloc Compact</b>, qui protège l'osmoseur et la machine du calcaire de notre eau</li>
+<li><b>Deux paniers à verres</b> supplémentaires et <b>deux cannes d'aspiration</b> pour brancher directement les bidons de produits</li>
+<li><b>Offerts</b> : le premier bidon de détergent et le premier bidon de produit de rinçage</li>
+</ul>
+<p>Winterhalter recense les lave-verres UC-S à UC-XL associés à un osmoseur AT parmi ses équipements éligibles à la subvention. Le pack est présenté avec son prix dans notre boutique : <a href="/eshop/lave-vaisselle-professionnel/winterhalter-pack-carsat-lave-verres-osmoseur-adoucisseur">pack lave-verres + osmoseur + adoucisseur</a>.</p>
+
+<h2>Combien il vous reste à payer</h2>
+<p>Voici notre estimation pour les trois tailles du pack, aux prix publics Winterhalter 2026 :</p>
+<table>
+<tr><th>Pack</th><th>Matériel HT</th><th>Pose, mise en service et formation HT</th><th>Subvention estimée</th><th>Reste à charge estimé HT</th></tr>
+<tr><td>UC-S (bar, paniers 40 x 40)</td><td>11 820 €</td><td>750 €</td><td>8 235 €</td><td><b>4 335 €</b></td></tr>
+<tr><td>UC-M (paniers 50 x 50)</td><td>12 395 €</td><td>750 €</td><td>8 637 €</td><td><b>4 508 €</b></td></tr>
+<tr><td>UC-L (paniers 50 x 50, plus haut)</td><td>13 282 €</td><td>750 €</td><td>9 258 €</td><td><b>4 774 €</b></td></tr>
+</table>
+<p>Comment lire ce tableau :</p>
+<ul>
+<li><b>La subvention est calculée sur le matériel.</b> Elle représente 70 % du lave-verres, de l'osmoseur, de l'adoucisseur et des paniers. Le cahier des charges cite l'adoucisseur et les paniers supplémentaires parmi les options finançables. Par prudence, nous n'avons appliqué les 70 % ni à la pose ni aux cannes d'aspiration (56 €).</li>
+<li><b>La subvention est versée après l'achat.</b> Vous réglez la facture, puis vous déposez la demande. L'Assurance Maladie verse ensuite la somme, une fois les pièces vérifiées.</li>
+<li><b>Ce sont des montants hors taxes.</b> La subvention se calcule sur le HT ; la TVA se récupère comme sur tout achat professionnel.</li>
+</ul>
+<div class="callout"><p><b>Une estimation, pas une promesse.</b> Le montant versé dépend de l'acceptation de votre dossier par l'Assurance Maladie et du budget encore disponible au moment de votre demande. Nous ne pouvons pas le garantir à votre place ; nous pouvons en revanche vous remettre un dossier technique complet.</p></div>
+
+<h2>Pourquoi l'Assurance Maladie paie</h2>
+<p>Un serveur essuie un verre au torchon, le pied casse, la main se referme. La coupure peut toucher les tendons ou les nerfs : quelques points de suture dans le meilleur des cas, une chirurgie de la main et des semaines d'arrêt dans le pire.</p>
+<p>Personne n'essuie les verres par plaisir. On les essuie parce qu'ils sortent tachés, et ils sortent tachés parce que l'eau est calcaire. La chaîne se lit à l'envers :</p>
 <ul>
 <li>Eau calcaire → traces sur le verre</li>
-<li>Traces sur le verre → essuyage manuel au torchon</li>
-<li>Essuyage manuel → le verre casse dans la main</li>
-<li>Verre cassé dans la main → coupure profonde, tendons, nerfs, arrêt de travail</li>
+<li>Traces sur le verre → essuyage au torchon</li>
+<li>Essuyage au torchon → verre qui casse dans la main</li>
+<li>Verre qui casse → coupure profonde, arrêt de travail</li>
 </ul>
-<div class="callout"><p><b>Supprimez la trace, vous supprimez l'essuyage. Supprimez l'essuyage, vous supprimez l'accident.</b> C'est toute la logique du dispositif de subvention : l'Assurance Maladie ne finance pas un lave-verres pour vous faire plaisir, elle finance la suppression d'un geste accidentogène.</p></div>
+<p>Supprimez la trace, vous supprimez l'essuyage. Supprimez l'essuyage, vous supprimez l'accident. C'est ce geste que la subvention cherche à faire disparaître.</p>
 
-<h2>Adoucisseur, osmoseur : ce n'est pas la même chose</h2>
-<p>On confond souvent les deux, et c'est ce qui explique bien des déceptions après achat.</p>
-<p><b>L'adoucisseur</b> retire le calcium et le magnésium. Il protège la machine de l'entartrage — la résistance, le surchauffeur, les bras de lavage. C'est indispensable, mais il laisse dans l'eau d'autres sels minéraux qui, eux, continuent de marquer le verre.</p>
-<p><b>L'osmoseur</b> va plus loin : il pousse l'eau à travers une membrane qui retient la quasi-totalité des sels dissous. L'eau de rinçage ressort déminéralisée. En séchant, elle ne laisse rien. Le verre sort brillant sans qu'on y touche.</p>
-<p>C'est pour cette raison que le dispositif de subvention vise nommément le « <b>lave-verres avec osmoseur</b> » et non le lave-verres seul. Sans osmoseur, l'essuyage revient — et l'objectif de prévention n'est pas atteint.</p>
+<h2>Adoucisseur ou osmoseur : il faut les deux</h2>
+<p><b>L'adoucisseur</b> retire le calcium et le magnésium. Il protège la machine du tartre, mais il laisse dans l'eau d'autres sels minéraux, qui continuent de marquer le verre en séchant.</p>
+<p><b>L'osmoseur</b> fait passer l'eau à travers une membrane qui retient la quasi-totalité des sels dissous. L'eau de rinçage ressort déminéralisée et sèche sans laisser de voile. C'est pour cela que la subvention vise le « lave-verres avec osmoseur » et non le lave-verres seul.</p>
+<p>Sur l'eau dure de la Crau, des Alpilles ou du Gard, l'adoucisseur placé avant l'osmoseur prolonge la vie de la membrane. Nous mesurons la dureté sur place avant de valider la configuration.</p>
 
-<h2>Ce que finance l'Assurance Maladie</h2>
-<p>Le dispositif s'appelle la <b>subvention Prévention des risques ergonomiques</b>. Voici ce qu'il prévoyait au moment où nous écrivons ces lignes, en août 2026 :</p>
-<table>
-<tr><th>Élément</th><th>Valeur</th></tr>
-<tr><td>Taux de prise en charge</td><td>70 % du montant HT de l'investissement</td></tr>
-<tr><td>Équipement visé</td><td>« Lave-verres avec osmoseur » (catégorie Équipements spécifiques)</td></tr>
-<tr><td>Entreprises éligibles</td><td>Entreprises de 1 à 49 salariés</td></tr>
-<tr><td>Subvention minimale</td><td>500 € — soit un investissement d'au moins 715 € HT</td></tr>
-<tr><td>Plafond</td><td>75 000 € pour les entreprises de moins de 200 salariés</td></tr>
-<tr><td>Période du dispositif</td><td>2024 – 2027</td></tr>
-</table>
-<div class="callout"><p><b>Vérifiez avant d'engager la dépense.</b> Les montants, les seuils d'effectif et surtout l'enveloppe budgétaire disponible évoluent. Les conditions applicables à votre situation figurent sur <a href="https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements" target="_blank" rel="noopener">la page officielle d'ameli.fr</a>, et votre Carsat régionale reste l'interlocuteur qui tranche. Cet article vous donne des repères, pas une garantie d'attribution.</p></div>
-
-<h2>Les conditions à respecter</h2>
-<p>Quatre points bloquent la plupart des dossiers refusés :</p>
-<ol>
-<li><b>Le matériel doit être neuf.</b> L'occasion et le reconditionné sont exclus.</li>
-<li><b>Il doit être conforme au cahier des charges technique</b> publié par l'Assurance Maladie. Ce n'est pas une formalité : un lave-verres sans osmoseur, ou avec un osmoseur non intégré au dossier, sort du champ.</li>
-<li><b>Vous devez être à jour de vos cotisations</b> — une attestation de vigilance Urssaf de moins de six mois est demandée.</li>
-<li><b>La règle des minimis s'applique</b> : le cumul de vos aides publiques sur trois exercices est plafonné.</li>
-</ol>
-<p>Un cinquième point, qui n'est pas une condition mais un fait : <b>l'enveloppe est limitée et attribuée dans l'ordre d'arrivée des dossiers.</b> Un dossier déposé en début d'année a mécaniquement plus de chances qu'un dossier déposé en novembre.</p>
-
-<h2>Comment déposer la demande</h2>
-<p>La demande se fait en ligne, sur le <b>compte AT/MP de votre entreprise via net-entreprises.fr</b>. Les travailleurs indépendants sans salarié passent directement par leur caisse régionale.</p>
-<p>Concrètement, il vous faut réunir :</p>
+<h2>Ce qu'exige le cahier des charges</h2>
+<p>L'Assurance Maladie publie un cahier des charges technique pour chaque équipement finançable. Pour le lave-verres avec osmoseur, la version d'août 2026 demande :</p>
 <ul>
-<li>Le devis ou la facture acquittée du matériel neuf</li>
-<li>La fiche technique de l'équipement, prouvant la conformité au cahier des charges</li>
-<li>Votre attestation de vigilance Urssaf</li>
-<li>Un RIB</li>
+<li>un équipement neuf, conforme à la directive machines ;</li>
+<li>3 paniers à verres, une ouverture frontale et une porte à fermeture compensée ;</li>
+<li>un niveau sonore de 65 dB(A) au plus en fonctionnement ;</li>
+<li>un rinçage avec pompe et surpresseur, plus un circuit de rinçage indépendant, une vidange avant rinçage ou une triple filtration ;</li>
+<li>un pilotage électronique du dosage des produits et un système d'accélération du séchage.</li>
 </ul>
-<p>C'est la fiche technique qui pose le plus de difficultés aux exploitants, parce qu'il faut savoir quoi y chercher.</p>
+<p>Sont exclus les lave-vaisselle, même équipés d'un osmoseur, et les consommables. La facture doit aussi mentionner <b>une prestation de formation</b> : la nôtre est comprise dans le forfait de pose et apparaît sur la facture.</p>
 
-<h2>Ce que nous faisons chez SODILAME</h2>
-<p>Nous installons des lave-verres et des osmoseurs depuis quarante ans dans les bars, brasseries et hôtels de Provence. Sur ce dispositif, notre rôle est simple :</p>
+<h2>Qui peut en bénéficier</h2>
+<p>Le dispositif s'appelle la <b>subvention Prévention des risques ergonomiques</b>. Il s'adresse aux entreprises du régime général, quelle que soit leur taille, et aux travailleurs indépendants sans salarié affiliés à l'assurance volontaire AT/MP. Les principales conditions :</p>
+<ul>
+<li>avoir un document unique d'évaluation des risques (DUERP) à jour ;</li>
+<li>adhérer à un service de prévention et de santé au travail ;</li>
+<li>être à jour de ses cotisations sociales ;</li>
+<li>ne pas avoir de contrat de prévention en cours, ni clos depuis moins de deux ans ;</li>
+<li>ne pas dépasser le plafond européen des aides publiques (règle dite « de minimis »).</li>
+</ul>
+<p>La subvention minimale est de 500 €, soit 715 € HT d'investissement : un pack la dépasse largement. Le plafond est de 25 000 € par type d'investissement, et de 75 000 € au total pour une entreprise de moins de 200 salariés, sur la période 2024-2027.</p>
+<p>Pour vérifier votre cas, l'Assurance Maladie met en ligne un simulateur d'éligibilité sur <a href="https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements" target="_blank" rel="noopener">la page officielle d'ameli.fr</a>. Votre caisse régionale reste l'interlocutrice qui tranche : Carsat Sud-Est dans les Bouches-du-Rhône et le Vaucluse, Carsat Languedoc-Roussillon dans le Gard.</p>
+
+<h2>La démarche, étape par étape</h2>
+<ol>
+<li><b>Visite et mesure.</b> Nous passons dans votre établissement, nous mesurons la dureté de l'eau et nous relevons les arrivées d'eau, l'évacuation et l'électricité.</li>
+<li><b>Devis.</b> Vous recevez un devis détaillé, ligne par ligne, avec les fiches techniques.</li>
+<li><b>Installation et formation.</b> Nous livrons, raccordons, réglons le dosage et formons votre équipe.</li>
+<li><b>Facture et attestation.</b> Vous réglez la facture. Nous vous remettons la facture acquittée, avec les caractéristiques techniques, la mention de la formation et la date de livraison. Nous remplissons aussi l'<b>attestation fournisseur</b> qui certifie la conformité au cahier des charges.</li>
+<li><b>Demande en ligne.</b> Vous déposez la demande sur net-entreprises.fr, rubrique « Votre entreprise › Demander une subvention ». Un indépendant sans salarié l'envoie par mail à sa caisse régionale.</li>
+<li><b>Versement.</b> L'Assurance Maladie vérifie les pièces et verse la subvention.</li>
+</ol>
+<p>Nous ne déposons pas la demande à votre place, car elle se fait depuis votre compte d'entreprise. En revanche, nous vous remettons toutes les pièces techniques dont elle a besoin.</p>
+
+<h2>Le calendrier compte</h2>
+<p>La demande se dépose avec les factures acquittées de l'année, au plus tard le 31 décembre de cette même année. Le budget est limité et les demandes sont traitées dans l'ordre d'arrivée : l'Assurance Maladie conseille de transmettre la demande rapidement après l'investissement.</p>
+<p>Les plafonds actuels couvrent la période 2024-2027. Rien n'est annoncé à ce jour pour la suite : si le projet est dans vos cartons, 2027 est l'année pour le mener.</p>
+
+<h2>Ce que nous faisons pour vous</h2>
+<p>Nous installons des lave-verres et des osmoseurs depuis quarante ans dans les bars, brasseries et hôtels de Provence, du Gard et du Vaucluse. Sur ce dossier :</p>
 <ul class="ul-check">
-<li>Nous mesurons la dureté réelle de votre eau sur place — c'est elle qui détermine la configuration nécessaire</li>
-<li>Nous vous proposons un ensemble conforme au cahier des charges technique du dispositif</li>
-<li>Nous fournissons le devis détaillé et les fiches techniques dans le format attendu par le dossier</li>
-<li>Nous installons, raccordons, réglons le dosage et formons votre équipe</li>
-<li>Nous assurons ensuite l'entretien et le remplacement des membranes et des cartouches</li>
+<li>Nous mesurons la dureté réelle de votre eau, sur place</li>
+<li>Nous vous proposons un ensemble conforme au cahier des charges technique</li>
+<li>Nous fournissons le devis, les fiches techniques, la facture détaillée et l'attestation fournisseur</li>
+<li>Nous installons, raccordons, réglons et formons votre équipe</li>
+<li>Nos techniciens assurent ensuite l'entretien, le remplacement des cartouches et de la membrane</li>
 </ul>
-<p>Nous ne montons pas le dossier à votre place — c'est une démarche qui vous appartient — mais nous vous remettons tout ce dont il a besoin.</p>
-<p>L'ensemble que nous installons le plus souvent — lave-verres Winterhalter UC, osmoseur AT Excellence et adoucisseur — est présenté avec son prix dans notre boutique : voir le <a href="/eshop/lave-vaisselle-professionnel/winterhalter-pack-carsat-lave-verres-osmoseur-adoucisseur">pack lave-verres + osmoseur</a>.</p>
 
-<h2>Et si vous n'êtes pas éligible ?</h2>
-<p>L'investissement reste rentable sans subvention, pour une raison qui n'a rien à voir avec la sécurité : <b>le temps d'essuyage</b>. Comptez ce que représente, sur une année, une demi-heure d'essuyage par service. Ajoutez la casse évitée, les verres qui restent présentables plus longtemps, et l'absence d'arrêt de travail à gérer un soir de coup de feu.</p>
-<p>La subvention accélère la décision. Elle ne la crée pas.</p>
+<h2>Et sans subvention ?</h2>
+<p>L'investissement se défend aussi sans aide, pour une raison qui n'a rien à voir avec la sécurité : <b>le temps d'essuyage</b>. Comptez une demi-heure par service, sur une année. Ajoutez la casse évitée et des verres qui restent présentables plus longtemps. La subvention accélère la décision ; elle ne la crée pas.</p>
 
-<h2>Faire le point sur votre situation</h2>
-<p>Nous passons dans votre établissement, nous mesurons la dureté de votre eau, nous regardons votre lave-verres actuel et nous vous disons franchement si le remplacement se justifie. C'est gratuit et sans engagement : <a href="tel:+33490939888">04 90 93 98 88</a>.</p>
+<h2>Faire chiffrer votre projet</h2>
+<p>Nous passons dans votre établissement et nous mesurons votre eau. Nous regardons aussi votre lave-verres actuel, et nous vous disons franchement si le remplacement se justifie. C'est gratuit et sans engagement.</p>
+<p class="btn-row"><a class="btn btn-primary" href="/contact?sujet=subvention">Demander mon devis</a> <a class="btn btn-outline" href="tel:+33490939888">Appeler le 04 90 93 98 88</a></p>
 `,
     faq: [
       {
+        q: 'La pose est-elle subventionnée ?',
+        r: "<p>Le cahier des charges décrit le matériel finançable et demande une prestation de formation sur la facture. Il ne dit rien de précis sur la pose. Par prudence, notre estimation n'applique les 70 % qu'au matériel ; c'est votre caisse régionale qui fixe le montant retenu.</p>",
+      },
+      {
         q: 'Un adoucisseur seul suffit-il pour ne plus essuyer les verres ?',
-        r: "<p>Non. L'adoucisseur protège la machine du tartre, mais il laisse dans l'eau des sels minéraux qui marquent le verre en séchant. Seul l'osmoseur permet un séchage réellement sans trace, et c'est bien « lave-verres avec osmoseur » que vise le dispositif de subvention.</p>",
+        r: "<p>Non. L'adoucisseur protège la machine du tartre, mais il laisse dans l'eau des sels minéraux qui marquent le verre en séchant. Seul l'osmoseur permet un séchage sans trace, et c'est bien le « lave-verres avec osmoseur » que vise la subvention.</p>",
       },
       {
-        q: 'La subvention concerne-t-elle aussi les lave-vaisselle ?',
-        r: "<p>Le libellé de l'équipement financé porte sur le lave-verres avec osmoseur. D'autres équipements de cuisine figurent par ailleurs dans la liste, comme les meubles bas réfrigérés pour les métiers de bouche. Vérifiez la liste en vigueur sur ameli.fr avant d'engager la dépense, elle évolue.</p>",
+        q: 'Un lave-vaisselle avec osmoseur est-il aussi financé ?',
+        r: "<p>Non. Le cahier des charges exclut les lave-vaisselle, avec ou sans osmoseur. Le matériel doit être un lave-verres à ouverture frontale, avec 3 paniers à verres.</p>",
       },
       {
-        q: 'Puis-je déposer le dossier après avoir acheté le matériel ?',
-        r: "<p>Le dispositif accepte les factures acquittées, dans les conditions et délais fixés par l'Assurance Maladie. Mais comme l'enveloppe est limitée et attribuée par ordre d'arrivée, il est plus prudent de se renseigner auprès de votre Carsat avant l'achat plutôt qu'après.</p>",
+        q: 'Mon entreprise a plus de 50 salariés : suis-je éligible ?',
+        r: "<p>La taille de l'entreprise ne conditionne pas l'éligibilité ; elle change le plafond. Il est de 75 000 € au total pour une entreprise de moins de 200 salariés, et de 25 000 € au-delà. Les autres conditions (document unique à jour, cotisations à jour…) s'appliquent à tous.</p>",
       },
       {
-        q: 'Combien de temps faut-il pour obtenir la réponse ?',
-        r: "<p>Les délais dépendent de votre caisse régionale et de la période de l'année. C'est une raison de plus pour déposer tôt dans l'exercice, quand l'enveloppe n'est pas encore consommée.</p>",
+        q: 'Faut-il déposer la demande avant d’acheter ?',
+        r: "<p>Non : la demande se fait avec la facture acquittée, donc après l'achat et l'installation. Elle doit être transmise au plus tard le 31 décembre de l'année de la facture. Comme le budget est attribué dans l'ordre d'arrivée, mieux vaut la déposer dès l'installation faite.</p>",
+      },
+      {
+        q: 'Intervenez-vous dans toute la région ?',
+        r: "<p>Nous installons et entretenons dans les Bouches-du-Rhône, le Gard et le Vaucluse, depuis notre atelier de Saint-Martin-de-Crau. Pour une autre zone, appelez-nous : nous vous dirons franchement si nous pouvons assurer le suivi.</p>",
       },
     ],
   },
@@ -286,7 +339,7 @@ export const articles = [
 <h2>Les trois dispositifs à connaître</h2>
 
 <h3>1. La subvention Prévention des risques ergonomiques</h3>
-<p>C'est le dispositif le plus simple à mobiliser. Il prend en charge <b>70 % du montant HT</b> d'équipements figurant sur une liste publiée par l'Assurance Maladie, pour les entreprises de 1 à 49 salariés, sur la période 2024-2027. La subvention minimale est de 500 €, soit un investissement d'au moins 715 € HT, avec un plafond de 75 000 € pour les entreprises de moins de 200 salariés.</p>
+<p>C'est le dispositif le plus simple à mobiliser. Il prend en charge <b>70 % du montant HT</b> d'équipements figurant sur une liste publiée par l'Assurance Maladie, pour les entreprises du régime général quelle que soit leur taille, sur la période 2024-2027. La subvention minimale est de 500 €, soit un investissement d'au moins 715 € HT, avec un plafond de 75 000 € pour les entreprises de moins de 200 salariés.</p>
 <p>La demande se dépose en ligne, depuis le compte AT/MP de l'entreprise sur net-entreprises.fr.</p>
 
 <h3>2. Le contrat de prévention</h3>

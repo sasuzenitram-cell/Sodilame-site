@@ -32,8 +32,10 @@
         contrat: "Contrat d'entretien / audit gratuit",
         depannage: 'Dépannage — froid',
         froid: 'Dépannage — froid',
+        frigoriste: 'Froid ou climatisation (installation, contrôle F-Gas)',
         projet: 'Projet de cuisine complète',
         materiel: "Achat / remplacement d'un équipement",
+        subvention: 'Lave-verres subventionné (pack osmoseur)',
       };
       var cible = map[s] || s;
       for (var i = 0; i < f.sujet.options.length; i++) {
