@@ -570,6 +570,8 @@ export const marques = [
   {
     slug: 'danube',
     nom: 'Danube',
+    // Logo : portail revendeur Danube (Marketing › Logos), 11/12/2026.
+    logo: { fichier: 'danube.png', largeur: 600, hauteur: 96, alt: 'Logo Danube' },
     univers: 'blanchisserie',
     agree: true,
     pays: 'France',
@@ -591,6 +593,10 @@ export const marques = [
     ],
     clients: ['Hôtels et campings', 'EHPAD et hôpitaux', 'Centres équestres', 'Laveries libre-service', 'Salles blanches'],
     services: ['buanderie-professionnelle', 'installation-mise-en-service', 'depannage-sav-cuisine-professionnelle'],
+    boutique: 'lave-linge-professionnels',
+    boutiqueTitre: 'Danube en boutique',
+    boutiqueTexte: 'Lave-linge WPR et WED, séchoirs DPR et DD (électriques, gaz, vapeur, pompe à chaleur), repasseuses, tables à repasser et générateurs de vapeur au prix public Danube, avec la pose ; socles, options et monnayeurs',
+    boutiqueUrl: '/eshop/catalogue?marque=Danube#catalogue',
   },
 
   // =========================================================================

@@ -502,7 +502,7 @@ const LIGNE = { cle: 'ligne', nom: 'Gamme', options: [['700', 'Ligne 700'], ['90
 
 /** Capacité de linge en kg : libellé, nom, puis numéro de modèle (PWM 508 → 8 kg). */
 function kgLinge(p, v) {
-  const m = v.label.match(/(\d+) kg/) || p.nom.match(/(\d+) kg/) || p.nom.match(/P[WD][RMW] ?\d*?(\d\d)\b/);
+  const m = v.label.match(/(\d+)(?: à \d+)? kg/) || p.nom.match(/(\d+)(?: à \d+)? kg/) || p.nom.match(/P[WD][RMW] ?\d*?(\d\d)\b/);
   return m ? Number(m[1]) : undefined;
 }
 
@@ -830,35 +830,35 @@ Object.assign(filtresCollections, {
   'lave-linge-professionnels': {
     nom: ['lave-linge', 'lave-linge'],
     facettes: [
-      { cle: 'kg', nom: 'Capacité', options: [['8', '6 à 8 kg'], ['12', '9 à 12 kg'], ['20', '14 à 20 kg'], ['35', '27 à 35 kg']] },
+      { cle: 'kg', nom: 'Capacité', options: [['8', '6 à 8 kg'], ['12', '9 à 12 kg'], ['20', '14 à 25 kg'], ['35', '27 à 35 kg']] },
       {
         cle: 'usage', nom: 'Usage',
         options: [['pro', 'Professionnel'], ['ses', 'Libre-service'], ['smartbiz', 'Semi-professionnel'], ['colonne', 'Colonne lavage + séchage']],
       },
       { cle: 'chauffage', nom: 'Chauffage', options: [['electrique', 'Électrique'], ['vapeur', 'Vapeur'], ['eau-chaude', 'Eau chaude, sans chauffage']] },
-      { cle: 'vidange', nom: 'Vidange', options: [['pompe', 'Pompe de vidange'], ['clapet', 'Clapet de vidange']] },
+      { cle: 'vidange', nom: 'Vidange', options: [['pompe', 'Pompe de vidange'], ['clapet', 'Clapet ou vanne (gravitaire)']] },
     ],
-    raccourcis: [['kg', '8', '6-8 kg'], ['kg', '12', '9-12 kg'], ['kg', '20', '14-20 kg'], ['kg', '35', '27-35 kg'], ['usage', 'ses', 'Libre-service']],
+    raccourcis: [['kg', '8', '6-8 kg'], ['kg', '12', '9-12 kg'], ['kg', '20', '14-25 kg'], ['kg', '35', '27-35 kg'], ['usage', 'ses', 'Libre-service']],
     attributs(p, v) {
       const kg = kgLinge(p, v);
       const t = txt(p, v);
       const l = lib(v);
       return {
-        kg: kg === undefined ? undefined : kg <= 8 ? '8' : kg <= 12 ? '12' : kg <= 20 ? '20' : '35',
+        kg: kg === undefined ? undefined : kg <= 8 ? '8' : kg <= 12 ? '12' : kg <= 25 ? '20' : '35',
         usage: /colonne/.test(t) ? 'colonne' : /libre-service|\bses\b/.test(t) ? 'ses' : /smartbiz/.test(t) ? 'smartbiz' : 'pro',
         chauffage: /vapeur/.test(l) ? 'vapeur' : /sans chauffage/.test(l) ? 'eau-chaude' : 'electrique',
-        vidange: /pompe de vidange/.test(l) ? 'pompe' : /clapet de vidange/.test(l) ? 'clapet' : undefined,
+        vidange: /pompe de vidange|vidange par pompe/.test(l) ? 'pompe' : /clapet de vidange|vidange par vanne/.test(l) ? 'clapet' : undefined,
       };
     },
   },
   'seche-linge-professionnels': {
     nom: ['sèche-linge', 'sèche-linge'],
     facettes: [
-      { cle: 'energie', nom: 'Énergie', options: [['electrique', 'Électrique'], ['gaz', 'Gaz'], ['pac', 'Pompe à chaleur']] },
-      { cle: 'kg', nom: 'Capacité', options: [['11', '8 à 11 kg'], ['18', '14 à 18 kg'], ['22', '22 kg'], ['44', '28 à 44 kg']] },
+      { cle: 'energie', nom: 'Énergie', options: [['electrique', 'Électrique'], ['gaz', 'Gaz'], ['pac', 'Pompe à chaleur'], ['vapeur', 'Vapeur']] },
+      { cle: 'kg', nom: 'Capacité', options: [['11', '8 à 12 kg'], ['18', '14 à 18 kg'], ['22', '22 à 24 kg'], ['44', '28 à 44 kg']] },
       {
         cle: 'commande', nom: 'Commande',
-        options: [['rop', 'Sonde d’humidité (ROP)'], ['top', 'Minuterie (TOP)'], ['cop', 'Libre-service (COP)']],
+        options: [['rop', 'Sonde d’humidité (ROP)'], ['top', 'Minuterie (TOP)'], ['cop', 'Libre-service (COP)'], ['tactile', 'Écran tactile'], ['em', 'Électromécanique']],
       },
       { cle: 'largeur', nom: 'Encombrement', options: [['etroit', 'Étroit (SlimLine)'], ['standard', 'Standard']] },
     ],
@@ -868,19 +868,19 @@ Object.assign(filtresCollections, {
       const l = lib(v);
       const r = v.label;
       return {
-        energie: /pompe à chaleur|\bHP\b/.test(r + ' ' + p.nom) ? 'pac' : /gaz|\bG\b/.test(r) ? 'gaz' : 'electrique',
-        kg: kg === undefined ? undefined : kg <= 11 ? '11' : kg <= 18 ? '18' : kg <= 22 ? '22' : '44',
-        commande: /\bROP\b/.test(r) || /sonde/.test(l) ? 'rop' : /\bTOP\b/.test(r) ? 'top' : /\bCOP\b/.test(r) ? 'cop' : undefined,
+        energie: /pompe à chaleur|\bHP\b|HPi/.test(r + ' ' + p.nom) ? 'pac' : /vapeur/.test(l) ? 'vapeur' : /gaz|\bG\b/.test(r) ? 'gaz' : 'electrique',
+        kg: kg === undefined ? undefined : kg <= 12 ? '11' : kg <= 18 ? '18' : kg <= 24 ? '22' : '44',
+        commande: /\bROP\b/.test(r) || /sonde/.test(l) ? 'rop' : /\bTOP\b/.test(r) ? 'top' : /\bCOP\b/.test(r) ? 'cop' : /écran tactile|HPi/.test(r) ? 'tactile' : /électromécanique/.test(l) ? 'em' : undefined,
         largeur: /slimline|étroit/i.test(p.nom) ? 'etroit' : 'standard',
       };
     },
   },
   'repassage-finition': {
     nom: ['appareil', 'appareils'],
-    facettes: [{ cle: 'type', nom: 'Type', options: [['cylindre', 'Repasseuse à cylindre'], ['centre', 'Centre de repassage']] }],
+    facettes: [{ cle: 'type', nom: 'Type', options: [['cylindre', 'Repasseuse à cylindre'], ['table', 'Table de repassage'], ['generateur', 'Générateur de vapeur'], ['centre', 'Centre de repassage']] }],
     raccourcis: [],
     attributs(p) {
-      return { type: /centre/.test(p.slug) ? 'centre' : 'cylindre' };
+      return { type: /centre/.test(p.slug) ? 'centre' : /table/.test(p.slug) ? 'table' : /generateur/.test(p.slug) ? 'generateur' : 'cylindre' };
     },
   },
   'accessoires-blanchisserie': {
@@ -888,14 +888,14 @@ Object.assign(filtresCollections, {
     facettes: [
       {
         cle: 'type', nom: 'Type',
-        options: [['socle', 'Socle et superposition'], ['paiement', 'Monnayeur et paiement'], ['chariot', 'Chariot à linge'], ['dosage', 'Dosage de lessive']],
+        options: [['socle', 'Socle et superposition'], ['paiement', 'Monnayeur et paiement'], ['chariot', 'Chariot à linge'], ['dosage', 'Dosage et options'], ['repassage', 'Accessoire de repassage']],
       },
     ],
     raccourcis: [['type', 'socle', 'Socles'], ['type', 'paiement', 'Paiement'], ['type', 'dosage', 'Dosage']],
     attributs(p) {
       const s = p.slug;
       return {
-        type: /monnayeur|paiement|jetons/.test(s) ? 'paiement' : /chariot/.test(s) ? 'chariot' : /pompes|dos/.test(s) ? 'dosage' : 'socle',
+        type: /monnayeur|paiement|jetons/.test(s) ? 'paiement' : /repassage/.test(s) ? 'repassage' : /chariot/.test(s) ? 'chariot' : /pompes|dos/.test(s) ? 'dosage' : 'socle',
       };
     },
   },

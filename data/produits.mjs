@@ -63,6 +63,7 @@ import { produitsAtosa } from './atosa.mjs';
 import { produitsFurnotel } from './furnotel.mjs';
 import { produitsAngeloPo } from './angelo-po.mjs';
 import { produitsBartscher } from './bartscher.mjs';
+import { produitsDanube } from './danube.mjs';
 
 export const categoriesProduits = [
   {
@@ -186,9 +187,9 @@ export const categoriesProduits = [
     nom: 'Lave-linge professionnels',
     nomCourt: 'Lave-linge',
     icone: 'buanderie',
-    titreSeo: 'Lave-linge professionnels Miele — vente et installation',
+    titreSeo: 'Lave-linge professionnels Miele et Danube — vente et installation',
     description:
-      "Lave-linge professionnels de 6 à 20 kg pour hôtels, campings, EHPAD et restaurants, livrés, installés et mis en service par nos techniciens dans les Bouches-du-Rhône, le Gard et le Vaucluse.",
+      "Lave-linge professionnels Miele et Danube de 6 à 35 kg pour hôtels, campings, EHPAD et restaurants, livrés, installés et mis en service par nos techniciens dans les Bouches-du-Rhône, le Gard et le Vaucluse.",
     intro:
       "Une blanchisserie se dimensionne à l'envers : on part du linge à traiter chaque jour et du temps disponible pour le faire, on en déduit la capacité du séchoir, et seulement ensuite celle de la laveuse. C'est l'essorage qui fait le lien entre les deux — une machine qui essore fort laisse moins d'eau au séchoir, et le séchage va plus vite.",
     conseil:
@@ -201,9 +202,9 @@ export const categoriesProduits = [
     nom: 'Sèche-linge professionnels',
     nomCourt: 'Sèche-linge',
     icone: 'buanderie',
-    titreSeo: 'Sèche-linge professionnels Miele — vente et installation',
+    titreSeo: 'Sèche-linge et séchoirs professionnels Miele et Danube',
     description:
-      "Sèche-linge professionnels de 8 à 22 kg, à évacuation ou à pompe à chaleur, en commande libre-service pour les laveries de camping. Livrés, installés et mis en service par nos techniciens.",
+      "Sèche-linge et séchoirs rotatifs Miele et Danube de 8 à 44 kg, électriques, gaz, vapeur ou à pompe à chaleur, en commande libre-service pour les laveries de camping. Livrés, installés et mis en service par nos techniciens.",
     intro:
       "Un séchoir se choisit d'abord sur son local : s'il est possible de sortir une gaine vers l'extérieur, la version à évacuation ; sinon, la pompe à chaleur, qui condense l'humidité et consomme beaucoup moins. Ensuite vient la capacité, qui doit absorber la charge entière de la laveuse — un tambour de séchoir est toujours plus grand que celui du lave-linge qu'il accompagne.",
     conseil:
@@ -216,9 +217,9 @@ export const categoriesProduits = [
     nom: 'Repassage et finition du linge',
     nomCourt: 'Repassage',
     icone: 'buanderie',
-    titreSeo: 'Repasseuses à cylindre et centre de repassage professionnels',
+    titreSeo: 'Repasseuses à cylindre, tables à repasser et générateurs de vapeur professionnels',
     description:
-      "Repasseuses à cylindre pour nappes, serviettes et draps, et centre de repassage vapeur professionnel, livrés et installés par nos techniciens.",
+      "Repasseuses à cylindre Miele et Danube pour nappes, serviettes et draps, tables à repasser aspirantes et générateurs de vapeur, livrés et installés par nos techniciens.",
     intro:
       "Le linge de table repassé à la main, c'est une heure par jour pour une personne. Une repasseuse à cylindre fait le même travail en une fraction du temps, avec un rendu régulier : c'est souvent ce qui permet de rapatrier le linge qu'on confiait à une blanchisserie extérieure.",
     conseil:
@@ -276,13 +277,13 @@ export const categoriesProduits = [
     nom: 'Accessoires de blanchisserie',
     nomCourt: 'Accessoires linge',
     icone: 'outils',
-    titreSeo: 'Accessoires pour lave-linge et sèche-linge professionnels Miele',
+    titreSeo: 'Accessoires pour lave-linge et sèche-linge professionnels Miele et Danube',
     description:
       "Cadres de superposition, socles, monnayeurs et boîtiers de paiement pour laverie libre-service, chariots de linge. Livrés et posés avec votre machine.",
     intro:
       "Les accessoires qui changent la vie d'une buanderie ne sont pas les plus chers : un cadre de superposition qui libère la moitié du sol, un socle qui remonte le hublot à hauteur de bras, un chariot qui évite de porter le linge mouillé.",
     conseil:
-      "Commandez les accessoires avec la machine : ils sont posés le jour de l'installation, et nous vérifions leur compatibilité avant de passer la commande chez Miele.",
+      "Commandez les accessoires avec la machine : ils sont posés le jour de l'installation, et nous vérifions leur compatibilité avant de passer la commande chez le fabricant.",
   },
 
   {
@@ -1496,6 +1497,10 @@ export const produits = [
   ...produitsFurnotel,
   ...produitsAngeloPo,
   ...produitsBartscher,
+  // =========================================================================
+  // DANUBE (blanchisserie, 11/12/2026) — fiches et prix dans data/danube.mjs
+  // =========================================================================
+  ...produitsDanube,
 ];
 
 // Prix publics Winterhalter (tarif 2026) des produits lessiviels ci-dessus.
@@ -1799,6 +1804,30 @@ const PRIX_FORFAITS = {
   'Micro-ondes Bartscher': 150,
   'Bain-marie Bartscher': 150,
   'Four pizza NT': 250,
+  // Danube (direction, 11/12/2026) : grille de la buanderie ; repasseuses
+  // 850 € ; table à repasser et générateur de vapeur 150 €.
+  'WPR-8': 350,
+  'WPR-10': 350,
+  'WED-11': 550,
+  'WED-14': 550,
+  'WED-18': 550,
+  'WED-22': 550,
+  'WED-28': 850,
+  'DPR-8': 350,
+  'DPR-10': 350,
+  'DPR HPi': 350,
+  'DD-11': 550,
+  'DD-14': 550,
+  'DD-18': 550,
+  'DD-22': 550,
+  'DD-28': 850,
+  'DD-35': 850,
+  'DD HPi': 550,
+  R2D18: 850,
+  R2D25: 850,
+  'Table TF Danube': 150,
+  'Table TFC Danube': 150,
+  'Générateur GV Danube': 150,
 };
 
 const LIBELLE_FORFAIT = 'Forfait';

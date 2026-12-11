@@ -894,7 +894,9 @@ console.log('\n═══ Lave-vaisselle Miele retirés (03/12/2026) ═══');
     ['ptd-702', 'ptd-703', 'pfd-101', 'pfd-404', 'pfd-407'].every((m) => vercel.redirects.some((x) => x.source.includes(`miele-${m}`) && x.destination === '/eshop/lave-vaisselle-professionnel')));
 }
 
-console.log('\n═══ Atosa, groupe Furnotel, Angelo Po, Bartscher (04/12/2026) ═══');
+// Fiches Danube sans photo publiée par le fabricant.
+const DANUBE_SANS_PHOTO = ['DPR HPi'];
+console.log('\n═══ Atosa, groupe Furnotel, Angelo Po, Bartscher, Danube ═══');
 {
   const fs = await import('node:fs');
   // Grille des forfaits de pose décidée par la direction, par fiche.
@@ -907,6 +909,9 @@ console.log('\n═══ Atosa, groupe Furnotel, Angelo Po, Bartscher (04/12/202
       forfait: (r) => (/^(Marmite|Sauteuse) /.test(r) ? 550 : 350) },
     { nom: 'Bartscher', mod: 'bartscher', exp: 'Bartscher', fiches: /^https:\/\/bartscher\.com\//, sansPhoto: ['Grill contact'],
       forfait: (r) => (r === 'Four pizza NT' ? 250 : 150) },
+    // Danube (11/12/2026) : grille de la buanderie, tables et générateurs à 150 €.
+    { nom: 'Danube', mod: 'danube', exp: 'Danube', fiches: /^\/assets\/fiches\/danube\/[\w.-]+\.pdf$/, sansPhoto: DANUBE_SANS_PHOTO,
+      forfait: (r) => (/^(WPR|DPR)/.test(r) ? 350 : /^(WED-28|DD-28|DD-35|R2D)/.test(r) ? 850 : /^(Table|Générateur)/.test(r) ? 150 : 550) },
   ];
   for (const l of lots) {
     const m = await import(`../data/${l.mod}.mjs`);
