@@ -1020,7 +1020,8 @@ console.log('\n═══ Filtres par version des collections (décembre 2026) �
         for (const k of cles) if (a[k] === undefined) manques.push(`${slug} · ${v.label} · ${k}`);
         for (const [k, val] of Object.entries(a)) {
           const f = cfg.facettes.find((x) => x.cle === k);
-          if (val !== undefined && (!f || !f.options.some(([o]) => o === val))) manques.push(`${slug} · ${v.label} · ${k}=${val} hors options`);
+          for (const x of [].concat(val ?? []))
+            if (!f || !f.options.some(([o]) => o === x)) manques.push(`${slug} · ${v.label} · ${k}=${x} hors options`);
         }
       }
     }
@@ -1050,6 +1051,32 @@ console.log('\n═══ Filtres par version des collections (décembre 2026) �
   verifier('rayon Froid : 12 collections en vignettes, filtre par catégorie', [...ray.matchAll(/<a class="rt" /g)].length === 12 && ray.includes('data-f="col" data-v="armoires-refrigerees"'));
   const menu = fs.readFileSync('public/eshop/index.html', 'utf8');
   verifier('menu mobile : accordéon des rayons avec leurs collections', menu.includes('class="sn-mob"') && /<details[^>]*>\s*<summary>Froid<span>12<\/span><\/summary>/.test(menu));
+}
+
+console.log('\n═══ Accueil boutique, fiches allégées, filtres des autres rayons (11/12/2026) ═══');
+{
+  const fs = await import('node:fs');
+  const h = fs.readFileSync('public/eshop/index.html', 'utf8');
+  verifier('accueil : « Vous commandez, nos techniciens installent »', h.includes('Vous commandez,<br>nos techniciens installent.'));
+  const lignes = [...h.matchAll(/class="cond-row bx-ligne"/g)].length;
+  verifier(`accueil : commande express de lessiviels, 4 onglets (${lignes} produits)`,
+    ['vaisselle', 'fours', 'linge', 'eau'].every((o) => h.includes(`class="bx-onglet" data-onglet="${o}"`)) && lignes >= 12);
+  verifier('accueil : chaque ligne express a son bouton Ajouter', [...h.matchAll(/class="btn btn-primary btn-sm ajout"/g)].length === lignes);
+  verifier('accueil : la gamme en images, un lien par rayon en ligne', [...h.matchAll(/<a class="rt" href="\/eshop\/[a-z-]+">/g)].length === 6);
+  const f = fs.readFileSync('public/eshop/armoires-refrigerees/infrico-agb-651-armoire-1-porte-gn-2-1/index.html', 'utf8');
+  verifier('fiche : livraison et facturation repliées, contenu conservé',
+    f.includes('<details class="fiche-plus">') && f.includes('Commande et facturation') && f.includes('Fiche technique AGB651BT'));
+  verifier('fiche : produits voisins en cartes avec Ajouter', /fl-grille fiche-voisins[\s\S]*?class="btn btn-primary btn-sm ajout"/.test(f));
+  const pj = fs.readFileSync('static/assets/panier.js', 'utf8');
+  verifier('panier.js : barre Panier et signal sodilame:panier', pj.includes("'sodilame:panier'") && pj.includes('barre-panier'));
+  // Chaque collection de matériel ou de consommables a ses filtres.
+  const { filtresCollections } = await import('../data/filtres.mjs');
+  const sans = categoriesPubliques.filter((c) => !filtresCollections[c.slug] && produitsDeCategorie(c.slug).length > 3).map((c) => c.slug);
+  verifier('toutes les collections de plus de 3 fiches ont leurs filtres', !sans.length, sans.join(', '));
+  const conso = fs.readFileSync('public/eshop/consommables/index.html', 'utf8');
+  verifier('rayon Consommables : filtre « Pour quelle machine » et puces', conso.includes('data-f="machine" data-v="lave-verres"') && conso.includes('class="fl-puce" data-f="col" data-v="traitement-eau"'));
+  const cui = fs.readFileSync('public/eshop/cuisson/index.html', 'utf8');
+  verifier('rayon Cuisson : gaz / électrique et lignes 700 / 900', cui.includes('data-f="energie" data-v="gaz"') && cui.includes('data-f="ligne" data-v="900"'));
 }
 
 console.log('\n═══ Redirections des anciennes URL ═══');

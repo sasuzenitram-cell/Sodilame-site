@@ -21,7 +21,7 @@ import {
 import { pageQr, pagePanne, pageAudit } from './src/qr.mjs';
 import { SCRIPT_FILTRES, SCRIPT_TRI, barreTri, groupeFiltres } from './src/catalogue.mjs';
 import { preparerFiltres, blocListe } from './src/filtres.mjs';
-import { filtresCollections } from './data/filtres.mjs';
+import { filtresCollections, filtresRayons } from './data/filtres.mjs';
 import { POSES_GROUPEES } from './data/pose-groupee.mjs';
 import { complements } from './data/complements.mjs';
 import {
@@ -2275,12 +2275,14 @@ function carteProduit(p) {
  * version au panier, avec le forfait de pose de la machine.
  * `i` : rang du produit dans le bloc JSON de la liste.
  */
-function carteFiltre(p, i) {
+function carteFiltre(p, i, { sansChoix = false } = {}) {
   const ordre = p.conditionnements
     .map((c, k) => ({ c, k }))
     .sort((a, b) => (typeof a.c.prix === 'number' ? a.c.prix : Infinity) - (typeof b.c.prix === 'number' ? b.c.prix : Infinity));
   const { c, k } = ordre[0];
-  const plusieurs = p.conditionnements.length > 1;
+  // sansChoix : carte hors liste filtrable (fiche produit), sans script pour
+  // tenir un menu de versions — elle propose la moins chère, et son libellé.
+  const plusieurs = !sansChoix && p.conditionnements.length > 1;
   const f = estMachine(p) ? forfaitDe(p) : null;
   const pose = f && typeof f.conditionnements[0].prix === 'number' ? f.conditionnements[0].prix : null;
   return `<article class="pc" data-produit data-i="${i}" data-slug="${esc(p.slug)}" data-ref="${esc(p.ref)}" data-marque="${esc(p.marque)}" data-prix="${typeof c.prix === 'number' ? c.prix : ''}">
@@ -2412,69 +2414,174 @@ const faqBoutique = [
 // ===========================================================================
 // E-SHOP — accueil /eshop
 // ===========================================================================
+// Script de la commande express : onglets, et quantités (− 2 +) une fois
+// l'article au panier. « + » rejoue le bouton « Ajouter » (panier.js) ; « − »
+// passe par window.sodilamePanier. panier.js signale chaque changement du
+// panier par l'événement « sodilame:panier ».
+const SCRIPT_EXPRESS = `
+(function () {
+  var bloc = document.getElementById('lessiviels');
+  if (!bloc) return;
+  bloc.classList.add('bx-js');
+  var tout = document.getElementById('bx-tout');
+  var lignes = [].slice.call(bloc.querySelectorAll('.bx-ligne'));
+  function onglet(cle) {
+    [].forEach.call(bloc.querySelectorAll('.bx-onglet'), function (b) {
+      var on = b.dataset.onglet === cle;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on && tout) tout.href = b.dataset.lien;
+    });
+    lignes.forEach(function (l) { l.classList.toggle('on', l.dataset.onglet === cle); });
+  }
+  bloc.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.classList.contains('bx-onglet')) onglet(b.dataset.onglet);
+    else if (b.classList.contains('bx-plus')) b.closest('.bx-ligne').querySelector('.ajout').click();
+    else if (b.classList.contains('bx-moins') && window.sodilamePanier)
+      window.sodilamePanier.retirerUn(b.closest('.bx-ligne').querySelector('.ajout').dataset.k);
+  });
+  function quantites(panier) {
+    var q = {};
+    (panier || []).forEach(function (x) { if (!x.pour) q[x.k] = x.qte; });
+    lignes.forEach(function (l) {
+      var a = l.querySelector('.ajout'), z = l.querySelector('.bx-qte');
+      var n = q[a.dataset.k] || 0;
+      a.hidden = n > 0;
+      z.hidden = n === 0;
+      z.querySelector('span').textContent = n;
+    });
+  }
+  document.addEventListener('sodilame:panier', function (e) { quantites(e.detail.lignes); });
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.sodilamePanier) quantites(window.sodilamePanier.lire());
+  });
+  var premier = bloc.querySelector('.bx-onglet');
+  if (premier) onglet(premier.dataset.onglet);
+})();
+`;
+
+// Commande express de l'accueil (maquette validée le 10/12/2026) : les
+// produits lessiviels les plus commandés, par onglet, ajoutables sans compte.
+const EXPRESS = [
+  {
+    cle: 'vaisselle', nom: 'Lave-vaisselle', machine: 'lave-vaisselle',
+    slugs: [
+      'winterhalter-f420e-detergent-eau-dure', 'winterhalter-b100n-liquide-rincage-universel', 'winterhalter-f300-detergent-universel',
+      'winterhalter-f8500-detergent-ultra-concentre', 'winterhalter-a15mc-pastilles-autonettoyage', 'winterhalter-b2s-liquide-rincage-acide',
+    ],
+  },
+  { cle: 'fours', nom: 'Fours', machine: 'four', categories: ['entretien-four-rational'] },
+  { cle: 'linge', nom: 'Linge', machine: 'lave-linge', categories: ['lessives-blanchisserie'] },
+  { cle: 'eau', nom: 'Sel et eau', machine: 'adoucisseur', categories: ['traitement-eau', 'granules-lave-batterie'] },
+];
+
 function eshopAccueil() {
   const fil = [{ nom: 'Accueil', url: '/' }, { nom: 'Boutique', url: ESHOP }];
   const marquesBoutique = marquesCatalogue.map((nom) => ({ nom, page: pageMarque(nom), n: produitsPublics.filter((p) => p.marque === nom).length }));
   const rayonsEnLigne = rayonsBoutique.filter((r) => collectionsDuRayon(r.slug).length);
   const rayonsADevis = rayonsBoutique.filter((r) => !collectionsDuRayon(r.slug).length);
+  const consommables = rayonsBoutique.find((r) => r.slug === 'consommables');
+  const nbConso = consommables ? collectionsDuRayon('consommables').flatMap((c) => produitsDeCategorie(c.slug)).length : 0;
+
+  // ---- Commande express -----------------------------------------------------
+  const ligneExpress = (o, p, rang) => {
+    const c = p.conditionnements[0];
+    return `<div class="cond-row bx-ligne${rang === 0 && o.cle === EXPRESS[0].cle ? '' : ''}" data-onglet="${o.cle}">
+            <a class="bx-img" href="${urlProduit(p)}" tabindex="-1" aria-hidden="true">${vignetteProduit(p)}</a>
+            <div class="bx-txt">
+              <a href="${urlProduit(p)}">${esc(p.nom)}</a>
+              <span>${esc(p.marque)} · ${esc(c.label.replace(/^[^·]*·\s*/, ''))}</span>
+              ${prixTexte(c)}
+            </div>
+            <div class="bx-act">
+              ${boutonAjout(p, c, 0, 'Ajouter')}
+              <div class="bx-qte" hidden><button type="button" class="bx-moins" aria-label="Retirer un ${esc(p.nom)}">−</button><span>0</span><button type="button" class="bx-plus" aria-label="Ajouter un ${esc(p.nom)}">+</button></div>
+            </div>
+          </div>`;
+  };
+  const onglets = EXPRESS.map((o) => ({
+    ...o,
+    produits: (o.slugs
+      ? o.slugs.map((s) => produitsPublics.find((p) => p.slug === s))
+      : o.categories.flatMap((c) => produitsDeCategorie(c))
+    ).filter(Boolean).slice(0, 6),
+  })).filter((o) => o.produits.length);
+  const express = consommables
+    ? `<div class="bx-express" id="lessiviels">
+        <div class="bx-tete">
+          <p class="eyebrow">Commande express</p>
+          <h2>Vos produits lessiviels</h2>
+          <p>Sans créer de compte · livraison offerte sur notre zone</p>
+        </div>
+        <div class="bx-onglets" role="tablist" aria-label="Produits lessiviels par machine">
+          ${onglets.map((o, k) => `<button type="button" role="tab" class="bx-onglet" data-onglet="${o.cle}" data-lien="${urlRayon('consommables')}?machine=${o.machine}" aria-selected="${k === 0}">${esc(o.nom)}</button>`).join('\n          ')}
+        </div>
+        <div class="bx-liste">
+          ${onglets.flatMap((o) => o.produits.map((p, k) => ligneExpress(o, p, k))).join('\n          ')}
+        </div>
+        <a class="bx-tout" id="bx-tout" href="${urlRayon('consommables')}">Voir les ${nbConso} produits lessiviels →</a>
+        <p class="bx-client">Déjà client ? <a href="/espace">Connectez-vous</a> pour retrouver vos produits habituels.</p>
+      </div>`
+    : '';
+
+  // ---- La gamme en images ---------------------------------------------------
+  const tuileRayon = (r) => {
+    const ps = collectionsDuRayon(r.slug).flatMap((c) => produitsDeCategorie(c.slug));
+    const photo = ps.find((p) => p.photo);
+    return `<a class="rt" href="${urlRayon(r.slug)}">
+        <span class="rt-img">${photo ? `<img src="/assets/produits/${photo.photo}.jpg" width="800" height="800" alt="" loading="lazy" decoding="async">` : svg(r.icone)}</span>
+        <span class="rt-nom">${esc(r.nom)}</span>
+        <span class="rt-info">${pluriel(ps.length, 'référence')}</span>
+      </a>`;
+  };
 
   const corps = `
-<div class="phero">
-  <div class="wrap">
-    <p class="eyebrow on-dark">La boutique ${esc(site.nom)}</p>
-    <h1>Équipez et entretenez votre cuisine, nous livrons et installons</h1>
-    <p>Machines livrées, installées et mises en service par nos techniciens ; produits d'entretien livrés sans frais de port. Pour les professionnels des Bouches-du-Rhône, du Gard et du Vaucluse — <b>aucun paiement en ligne</b>, chaque commande vous est confirmée par mail.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#rayons">Voir les rayons</a>
-      <a class="btn btn-ghost" href="${URL_CATALOGUE}">Tout le catalogue</a>
-    </div>
-  </div>
-</div>
 ${ariane(fil)}
+<section class="bq-haut">
+  <div class="wrap bq-grille">
+    <div class="bq-hero">
+      <p class="eyebrow">Boutique professionnelle</p>
+      <h1>Vous commandez,<br>nos techniciens installent.</h1>
+      <p>Prix publics affichés, forfait de pose calculé au panier, aucun paiement en ligne : nous confirmons par mail.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#gamme">Le matériel</a>
+        ${consommables ? `<a class="btn btn-outline" href="#lessiviels">Produits lessiviels</a>` : ''}
+      </div>
+    </div>
+    ${express}
+  </div>
+</section>
+<script>${SCRIPT_EXPRESS}</script>
 
-<section id="rayons">
+<section class="bq-gamme" id="gamme">
   <div class="wrap">
-    ${rayonsEnLigne
-      .map(
-        (r) => `<div class="univers-bloc" id="rayon-${r.slug}">
-      <div class="sec-head rayon-tete">
-        <div>
-          <p class="eyebrow">${esc(r.nom)}</p>
-          <h2>${esc(r.accroche)}</h2>
-        </div>
-        <a class="more" href="${urlRayon(r.slug)}">Tout le rayon ${esc(r.nom)} →</a>
-      </div>
-      <div class="grid3">
-      ${collectionsDuRayon(r.slug).map(carteCollection).join('\n      ')}
-      </div>
-    </div>`
-      )
-      .join('\n    ')}
+    <div class="rayon-tete">
+      <h2 class="rt-titre">Toute la gamme</h2>
+      <a class="more" href="${URL_CATALOGUE}">Les ${totalProduits} références, avec filtres →</a>
+    </div>
+    <div class="rt-grille bq-rayons">
+      ${rayonsEnLigne.filter((r) => r.slug !== 'consommables').map(tuileRayon).join('\n      ')}
+    </div>
     ${
       rayonsADevis.length
-        ? `<div class="univers-bloc" id="rayons-a-venir">
-      <div class="sec-head">
-        <p class="eyebrow">Bientôt en ligne</p>
-        <h2>Ces rayons arrivent : nous vous les chiffrons dès aujourd'hui</h2>
-      </div>
-      <div class="collec-liens">
-        ${rayonsADevis.map((r) => `<a href="${urlRayon(r.slug)}">${svg(r.icone)}<span>${esc(r.nom)} — sur devis</span></a>`).join('\n        ')}
-      </div>
-    </div>`
+        ? `<p class="bq-devis">Bientôt en ligne, déjà sur devis : ${rayonsADevis.map((r) => `<a href="${urlRayon(r.slug)}">${esc(r.nom)}</a>`).join(', ')}.</p>`
         : ''
     }
-    <p class="lien-catalogue"><a class="btn btn-outline" href="${URL_CATALOGUE}">Parcourir les ${totalProduits} références, avec filtres →</a></p>
+    <div class="bq-garanties">
+      <div><b>Livré, posé, mis en service</b><span>Par nos techniciens salariés, forfait ajouté au panier.</span></div>
+      <div><b>En stock à Saint-Martin-de-Crau</b><span>Produits d’entretien et pièces d’usure courantes.</span></div>
+      <div><b>Sans paiement en ligne</b><span>Commande confirmée par mail, facturée sur votre compte.</span></div>
+      <div><b>Un conseil avant de commander ?</b><span><a href="tel:${site.telephoneE164}">${site.telephone}</a>, du lundi au vendredi.</span></div>
+    </div>
   </div>
 </section>
 
-${blocForfait()}
-
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="sec-head center">
       <p class="eyebrow">Les marques de la boutique</p>
       <h2>Des marques que nous installons et dépannons</h2>
-      <p class="lead">Nous ne vendons que ce que nous savons entretenir. C'est plus court qu'un catalogue de grossiste, et c'est volontaire.</p>
     </div>
     <div class="marques-boutique">
       ${marquesBoutique
@@ -2487,9 +2594,7 @@ ${blocForfait()}
   </div>
 </section>
 
-${etapesCommande}
-${blocFaq(faqBoutique, 'Questions sur la boutique')}
-${blocCtaFinal('Un doute sur une machine ou une référence ?', "Appelez-nous ou envoyez une photo de la plaque signalétique : nous vous orientons avant que vous commandiez.")}`;
+${blocFaq(faqBoutique, 'Questions sur la boutique')}`;
 
   return page(
     {
@@ -2554,7 +2659,7 @@ function rayonPage(r) {
   </div>
 </section>`;
   // Toute la liste du rayon, filtrable par catégorie, marque et prix.
-  const filtres = preparerFiltres(liste, undefined, [
+  const filtres = preparerFiltres(liste, filtresRayons[r.slug], [
     {
       cle: 'col',
       nom: 'Catégorie',
@@ -2960,11 +3065,7 @@ function produitPage(p) {
 
   const blocDocs = p.fiches
     ? `<h2>Documentation</h2>
-        <p>${
-          ficheSodilame(p)
-            ? `La fiche technique SODILAME reprend les données du fabricant sous une forme lisible, sur une page. Le document d'origine ${esc(p.marque)} reste disponible : c'est lui qui fait foi. `
-            : ''
-        }La fiche de données de sécurité doit être conservée et accessible : elle fait partie de votre plan de maîtrise sanitaire, au titre du plan de nettoyage.</p>
+        <p class="fiche-note">La fiche de données de sécurité fait partie de votre plan de maîtrise sanitaire : conservez-la.</p>
         <ul class="fiches-pdf">
           ${
             ficheSodilame(p)
@@ -3016,7 +3117,6 @@ function produitPage(p) {
     .filter((f, i, t) => f && t.findIndex((x) => x?.href === f.href) === i);
   const blocFichesFabricant = fichesFabricant.length
     ? `<h2>Fiche technique ${esc(p.marque)}</h2>
-        <p>Dimensions, raccordements et caractéristiques complètes${fichesFabricant.length > 1 ? ', version par version' : ''}, sur le document officiel du fabricant${p.conditionnements.some((cd) => cd.etiquetteEnergie) ? ', avec l’étiquette énergie de chaque version' : ''}.</p>
         <ul class="fiches-pdf">
           ${fichesFabricant
             .map((f) => `<li><a href="${esc(f.href)}" target="_blank" rel="noopener${f.externe ? ' nofollow' : ''}">${esc(f.titre)}</a> <span>PDF — ${esc(f.source)}</span></li>`)
@@ -3024,20 +3124,22 @@ function produitPage(p) {
         </ul>`
     : '';
 
+  // Allègement des fiches (11/12/2026) : ce texte, commun à toutes les fiches
+  // d'un même type, reste sur la page mais replié.
   const livraison = machine
-    ? `<h2>Livraison, installation et mise en service</h2>
+    ? `<h3>Livraison, installation et mise en service</h3>
         <p>Cette machine est vendue avec son <b>forfait de livraison, d'installation et de mise en service</b>, ajouté automatiquement à votre panier. Il comprend :</p>
         <ul class="ul-check">${etapesForfait.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>
         <p>Avant de commander la machine chez ${esc(p.marque)}, nous vérifions avec vous l'arrivée d'eau, l'évacuation, l'alimentation électrique et le passage jusqu'à l'emplacement. Le délai vous est confirmé à ce moment-là.</p>
-        <h2>Commande et facturation</h2>
+        <h3>Commande et facturation</h3>
         <p>Aucun paiement n'est demandé sur le site : nous vous confirmons le montant exact de la machine et de son forfait par mail, puis nous vous facturons dans les conditions habituelles de votre compte.</p>
         <p>Vous hésitez entre deux modèles ? Appelez le <a href="tel:${site.telephoneE164}"><b>${site.telephone}</b></a> : dites-nous ce que vous lavez, en quelle quantité et avec quelle eau, nous vous dirons laquelle choisir.</p>`
     : p.surCommande
-      ? `<h2>Livraison et facturation</h2>
+      ? `<h3>Livraison et facturation</h3>
         <p>Cet article est commandé chez ${esc(p.marque)} à la validation de votre commande : nous vous confirmons son délai par mail. Il vous est ensuite livré <b>sans frais de port</b> par l'un de nos techniciens, sur l'ensemble de notre zone d'intervention.</p>
         <p>Aucun paiement n'est demandé sur le site : nous vous confirmons votre commande et son montant par mail, puis nous vous facturons dans les conditions habituelles de votre compte.</p>
         <p>Un doute sur la compatibilité avec votre machine ? Appelez le <a href="tel:${site.telephoneE164}"><b>${site.telephone}</b></a> : nous vérifions avant de commander.</p>`
-      : `<h2>Livraison et facturation</h2>
+      : `<h3>Livraison et facturation</h3>
         ${
           // Tout n'est pas en stock. Quand un produit part en commande chez le
           // fabricant, son délai réel doit REMPLACER la promesse de tournée, pas
@@ -3086,14 +3188,14 @@ function produitPage(p) {
             <span>${svg('user')}Aucun paiement en ligne</span>`;
 
   const corps = `
-<div class="phero compact">
+${ariane(fil)}
+<section class="ctete fiche-tete">
   <div class="wrap">
-    <p class="eyebrow on-dark">${esc(p.marque)} · Réf. ${esc(p.ref)}</p>
+    <p class="eyebrow">${esc(p.marque)} · Réf. ${esc(p.ref)}</p>
     <h1>${esc(p.nom)}</h1>
     <p>${esc(p.resume)}</p>
   </div>
-</div>
-${ariane(fil)}
+</section>
 
 <section data-fiche-ref="${esc(p.ref)}">
   <div class="wrap">
@@ -3102,8 +3204,7 @@ ${ariane(fil)}
             <h2>${machine ? 'Cette machine' : 'À quoi sert ce produit'}</h2>
         <p>${esc(p.description)}</p>
 
-        <h2>${machine ? 'Pour quels établissements' : 'Machines et usages concernés'}</h2>
-        <ul class="ul-check">${p.usages.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>
+        <p class="fiche-usages"><b>${machine ? 'Pour' : 'Usages'} :</b> ${p.usages.map((u) => `<span>${esc(u)}</span>`).join('')}</p>
 
         <h2>Caractéristiques</h2>
         <ul>${p.caracteristiques.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -3123,7 +3224,12 @@ ${ariane(fil)}
         ${blocDocs}
         ${blocFichesFabricant}
 
+        <details class="fiche-plus">
+          <summary>${machine ? 'Livraison, installation et facturation' : 'Livraison et facturation'}</summary>
+          <div>
         ${livraison}
+          </div>
+        </details>
         ${
           marque
             ? `<p>${esc(p.marque)} chez ${esc(site.nom)} : gammes, points forts et services associés sur notre <a href="/marques/${marque.slug}">page ${esc(p.marque)}</a>.</p>`
@@ -3160,8 +3266,8 @@ ${
       <p class="eyebrow">${esc(c.nomCourt)}</p>
       <h2>${machine ? 'Les autres machines de la collection' : 'Autres références de la même famille'}</h2>
     </div>
-    <div class="grid3">
-      ${memeFamille.map(carteProduit).join('\n      ')}
+    <div class="fl-grille fiche-voisins">
+      ${memeFamille.map((x, i) => carteFiltre(x, i, { sansChoix: true })).join('\n      ')}
     </div>
     <p class="lien-catalogue"><a class="btn btn-outline btn-sm" href="${urlCollection(c.slug)}">Toute la collection ${esc(c.nomCourt)} →</a></p>
   </div>

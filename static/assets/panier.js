@@ -77,12 +77,55 @@
 
   // ---- Compteur dans l'en-tête ---------------------------------------------
   function majCompteur(lignes) {
+    lignes = lignes || lire();
     var el = document.getElementById('panier-compte');
-    if (!el) return;
-    var n = nbArticles(lignes || lire());
-    el.textContent = String(n);
-    el.hidden = n === 0;
+    var n = nbArticles(lignes);
+    if (el) {
+      el.textContent = String(n);
+      el.hidden = n === 0;
+    }
+    barrePanier(lignes, n);
+    // La commande express de l'accueil (quantités) écoute ce signal.
+    try { document.dispatchEvent(new CustomEvent('sodilame:panier', { detail: { lignes: lignes } })); } catch (e) {}
   }
+
+  // ---- Barre « Panier » en bas d'écran (mobile, boutique) --------------------
+  // Dès qu'un article est au panier, elle remplace la barre d'appel : le client
+  // voit son total et va commander en un geste (maquette validée le 10/12/2026).
+  function barrePanier(lignes, n) {
+    if (!document.body || !document.body.classList.contains('boutique')) return;
+    if (location.pathname.indexOf('/eshop/panier') === 0) return;
+    var b = document.getElementById('barre-panier');
+    if (!n) {
+      if (b) b.hidden = true;
+      document.body.classList.remove('panier-plein');
+      return;
+    }
+    if (!b) {
+      b = document.createElement('a');
+      b.id = 'barre-panier';
+      b.className = 'barre-panier';
+      b.href = '/eshop/panier';
+      document.body.appendChild(b);
+    }
+    var total = lignes.reduce(function (t, l) { return typeof l.prix === 'number' ? t + l.prix * l.qte : t; }, 0);
+    b.innerHTML = '<span>Panier · ' + n + (n > 1 ? ' articles' : ' article') + (total ? ' · ' + euros(total) + ' HT' : '') + '</span><span>Commander →</span>';
+    b.hidden = false;
+    document.body.classList.add('panier-plein');
+  }
+
+  // Pour les scripts des pages (commande express) : lire et retirer une unité.
+  window.sodilamePanier = {
+    lire: lire,
+    retirerUn: function (k) {
+      var l = lire();
+      var i = l.findIndex(function (x) { return x.k === k; });
+      if (i < 0) return;
+      l[i].qte -= 1;
+      if (l[i].qte <= 0) l.splice(i, 1);
+      ecrire(l);
+    },
+  };
 
   // ---- Boutons « Ajouter » --------------------------------------------------
   function brancherAjouts() {

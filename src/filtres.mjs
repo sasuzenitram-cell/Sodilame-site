@@ -32,13 +32,16 @@ export function preparerFiltres(produits, config, extra = []) {
       const a = {};
       for (const f of extra) a[f.cle] = f.valeur(p, c);
       Object.assign(a, config ? config.attributs(p, c) : {});
-      for (const cle of Object.keys(a)) if (a[cle] === undefined) delete a[cle];
+      for (const cle of Object.keys(a)) if (a[cle] === undefined || (Array.isArray(a[cle]) && !a[cle].length)) delete a[cle];
       return [k, c.label, typeof c.prix === 'number' ? c.prix : null, a];
     }),
   }));
 
-  // Nombre de fiches derrière chaque option, sans aucun filtre actif.
-  const compte = (cle, val) => donnees.filter((d) => d.v.some((v) => v[3][cle] === val)).length;
+  // Nombre de fiches derrière chaque option, sans aucun filtre actif. Une
+  // valeur peut être une liste (un liquide de rinçage sert au lave-vaisselle
+  // ET au lave-verres).
+  const a = (x, val) => (Array.isArray(x) ? x.includes(val) : x === val);
+  const compte = (cle, val) => donnees.filter((d) => d.v.some((v) => a(v[3][cle], val))).length;
   const utiles = facettes
     .map((f) => ({ ...f, options: f.options.map(([v, nom]) => ({ v, nom, n: compte(f.cle, v) })).filter((o) => o.n > 0) }))
     // Une facette à une seule option ne trie rien.
@@ -210,6 +213,13 @@ export const SCRIPT_LISTE = `
   }
 
   function actif(cle) { return etat.f[cle] && etat.f[cle].length; }
+  // La valeur de la version (simple ou liste) croise-t-elle les valeurs choisies ?
+  function a(val, choix) {
+    if (val === undefined) return false;
+    if (Object.prototype.toString.call(val) !== '[object Array]') val = [val];
+    for (var i = 0; i < val.length; i++) if (choix.indexOf(val[i]) >= 0) return true;
+    return false;
+  }
   function prixActif() { return etat.pmin > D.pmin || etat.pmax < D.pmax; }
 
   // Une version passe-t-elle les filtres (sauf la facette « sauf ») ?
@@ -218,8 +228,7 @@ export const SCRIPT_LISTE = `
     for (var cle in etat.f) {
       if (cle === sauf || !etat.f[cle].length) continue;
       if (cle === 'marque') { if (etat.f.marque.indexOf(c._p.m) < 0) return false; continue; }
-      var val = v[3][cle];
-      if (val === undefined || etat.f[cle].indexOf(val) < 0) return false;
+      if (!a(v[3][cle], etat.f[cle])) return false;
     }
     if (sauf !== 'prix' && prixActif()) {
       var p = prixV(c, v);
@@ -234,7 +243,7 @@ export const SCRIPT_LISTE = `
   function nbOption(cle, val) {
     var n = 0;
     cartes.forEach(function (c) {
-      var ok = versionsOk(c, cle).some(function (v) { return cle === 'marque' ? c._p.m === val : v[3][cle] === val; });
+      var ok = versionsOk(c, cle).some(function (v) { return cle === 'marque' ? c._p.m === val : a(v[3][cle], [val]); });
       if (ok) n++;
     });
     return n;

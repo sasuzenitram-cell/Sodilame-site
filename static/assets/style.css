@@ -1100,3 +1100,93 @@ section.rt-sec{padding-top:1rem;padding-bottom:2rem}
   .sn-mob-panneau .sn-mob-express{margin:.3rem 1rem .6rem;justify-content:center;border-radius:12px;background:var(--navy);color:#fff;font-weight:800}
 }
 #tout-le-rayon{padding-top:1.6rem}
+
+/* ===========================================================================
+   Accueil de la boutique (maquette validée, 11/12/2026)
+   =========================================================================== */
+section.bq-haut{padding:1.2rem 0 1.6rem}
+.bq-grille{display:grid;gap:1.4rem}
+.bq-hero h1{font-size:clamp(1.7rem,4.6vw,2.8rem);line-height:1.12;margin:.2rem 0 .6rem}
+.bq-hero p{color:var(--muted);max-width:52ch;margin:0 0 1rem}
+.bq-hero .btn-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.bq-hero .btn{flex:1 1 140px;justify-content:center}
+
+.bx-express{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem;box-shadow:var(--shadow)}
+.bx-tete h2{font-size:1.25rem;margin:.1rem 0 .2rem}
+.bx-tete p{margin:0;font-size:.85rem;color:var(--muted)}
+.bx-tete .eyebrow{margin:0}
+.bx-onglets{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:.8rem -2px .4rem;padding:2px}
+.bx-onglets::-webkit-scrollbar{display:none}
+.bx-onglet{flex:none;font:inherit;font-size:.84rem;font-weight:700;padding:.5rem .85rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
+.bx-onglet[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.bx-express:not(.bx-js) .bx-onglets{display:none}
+.bx-js .bx-ligne:not(.on){display:none}
+.bx-ligne.cond-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:.7rem;padding:.6rem 0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.bx-ligne[hidden]{display:none}
+.bx-img .vign{width:56px;height:56px;margin:0;border-radius:8px;aspect-ratio:1/1}
+.bx-img .vign img{padding:4%}
+.bx-img .vign .logo-vign,.bx-img .vign .vr{display:none}
+.bx-img .vign.vide svg{width:50%}
+.bx-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.bx-txt a{font-weight:700;font-size:.88rem;color:var(--ink);text-decoration:none}
+.bx-txt span{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx-txt .prix,.bx-txt .prix-nc{font-size:.9rem;color:var(--navy);margin-top:.15rem}
+.bx-txt .prix b{font-weight:800}
+.bx-act .ajout{min-height:40px;padding:0 .8rem}
+.bx-act .ajout svg{display:none}
+.bx-act .ajout[hidden]{display:none}
+.bx-qte{display:flex;align-items:center;border:1.5px solid var(--navy);border-radius:10px;overflow:hidden}
+.bx-qte[hidden]{display:none}
+.bx-qte button{width:36px;height:38px;border:0;background:#fff;color:var(--navy);font-size:1.2rem;font-weight:800;cursor:pointer}
+.bx-qte span{min-width:24px;text-align:center;font-weight:800}
+.bx-tout{display:block;text-align:center;font-weight:800;padding:.8rem 0 .3rem}
+.bx-client{margin:.3rem 0 0;font-size:.82rem;color:var(--muted);text-align:center}
+
+section.bq-gamme{padding:1.6rem 0 2.4rem}
+.bq-gamme .rayon-tete{align-items:baseline;margin-bottom:.8rem}
+.bq-gamme .rt-titre{margin:0}
+.bq-devis{margin:1rem 0 0;font-size:.9rem;color:var(--muted)}
+.bq-garanties{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:1.4rem}
+.bq-garanties div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.15rem}
+.bq-garanties b{color:var(--navy)}
+.bq-garanties span{font-size:.88rem;color:var(--muted)}
+@media (min-width:640px){.bq-garanties{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){
+  section.bq-haut{padding:2.4rem 0 2.4rem}
+  .bq-grille{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center}
+  .bq-hero .btn{flex:0 0 auto}
+  .bq-garanties{grid-template-columns:repeat(4,1fr)}
+  .bq-rayons{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+/* Barre « Panier » en bas d'écran (boutique, mobile) */
+.barre-panier{display:none}
+@media (max-width:1000px){
+  body.panier-plein .barre-panier{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:85;justify-content:space-between;align-items:center;gap:1rem;
+    padding:.95rem 1.1rem;background:var(--navy);color:#fff;font-weight:800;font-size:.92rem;text-decoration:none;box-shadow:0 -6px 18px rgba(0,0,0,.15)}
+  body.panier-plein .barre-panier[hidden]{display:none}
+  body.panier-plein .mcall{display:none}
+}
+
+/* ===========================================================================
+   Fiche produit allégée (11/12/2026)
+   =========================================================================== */
+.fiche-tete .eyebrow{margin:0 0 .2rem}
+.fiche-usages{display:flex;flex-wrap:wrap;gap:.35rem .4rem;align-items:center;font-size:.9rem}
+.fiche-usages span{background:var(--cream-d);border-radius:999px;padding:.2rem .65rem;font-size:.84rem;color:var(--ink)}
+.fiche-note{font-size:.88rem;color:var(--muted)}
+details.fiche-plus{margin:1.6rem 0 1rem}
+details.fiche-plus > div{padding:0 1.3rem 1rem}
+details.fiche-plus h3{font-size:1rem;margin:1rem 0 .4rem}
+.fiche-voisins{max-width:900px;margin:0 auto}
+@media (min-width:1000px){.fiche-voisins{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bx-liste .bx-ligne.cond-row{background:#fff;padding:.6rem 0}
+.bx-txt .prix,.bx-txt .prix-nc{text-align:left}
+.bx-act .ajout{grid-column:auto;justify-self:auto}
+@media (max-width:640px){
+  .bq-hero h1{font-size:1.65rem}
+  .bq-hero p{font-size:.92rem;margin-bottom:.8rem}
+  .bq-hero .btn{flex:1 1 0;padding-left:.6rem;padding-right:.6rem;font-size:.9rem}
+  .bq-hero .btn-row{flex-wrap:nowrap}
+  .bx-express{padding:.9rem .8rem;margin:0 -4px}
+}
