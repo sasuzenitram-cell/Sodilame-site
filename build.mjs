@@ -20,6 +20,8 @@ import {
 } from './data/produits.mjs';
 import { pageQr, pagePanne, pageAudit } from './src/qr.mjs';
 import { SCRIPT_FILTRES, SCRIPT_TRI, barreTri, groupeFiltres } from './src/catalogue.mjs';
+import { preparerFiltres, blocListe } from './src/filtres.mjs';
+import { filtresCollections } from './data/filtres.mjs';
 import { POSES_GROUPEES } from './data/pose-groupee.mjs';
 import { complements } from './data/complements.mjs';
 import {
@@ -2208,7 +2210,7 @@ const logoMarque = (m, cls = '') =>
 /** Logo d'une marque du catalogue : celui de sa page, sinon `logosSansPage`. */
 const logoDuNom = (nom) => pageMarque(nom) || (logosSansPage[nom] ? { logo: logosSansPage[nom] } : undefined);
 
-function boutonAjout(p, c, k) {
+function boutonAjout(p, c, k, libelle = 'Ajouter au panier') {
   const prix = typeof c.prix === 'number' ? c.prix : '';
   // Une machine emporte son forfait : panier.js lit ces attributs pour créer la
   // ligne liée. Le serveur, lui, ne leur fait pas confiance et recalcule.
@@ -2220,7 +2222,7 @@ function boutonAjout(p, c, k) {
   return `<button class="btn btn-primary btn-sm ajout" type="button"
     data-ref="${esc(p.ref)}" data-nom="${esc(p.nom)}" data-marque="${esc(p.marque)}"
     data-cond="${esc(c.label)}" data-prix="${prix}" data-url="${urlProduit(p)}" data-k="${p.slug}-${k}"${attrsForfait}>
-    ${svg('panier')}Ajouter au panier</button>`;
+    ${svg('panier')}${libelle}</button>`;
 }
 
 // Vignette produit : la vraie photo si elle existe, sinon une vignette de
@@ -2264,6 +2266,41 @@ function carteProduit(p) {
         <p>${esc(p.resume)}</p>
         <span class="prod-bas">${bas}<span class="more">Voir →</span></span>
       </a>`;
+}
+
+/**
+ * Carte des listes filtrables (rayons et collections, décembre 2026).
+ * Elle affiche une VERSION : au build, la moins chère ; ensuite, celle que
+ * retiennent les filtres (src/filtres.mjs). Le bouton « Ajouter » met cette
+ * version au panier, avec le forfait de pose de la machine.
+ * `i` : rang du produit dans le bloc JSON de la liste.
+ */
+function carteFiltre(p, i) {
+  const ordre = p.conditionnements
+    .map((c, k) => ({ c, k }))
+    .sort((a, b) => (typeof a.c.prix === 'number' ? a.c.prix : Infinity) - (typeof b.c.prix === 'number' ? b.c.prix : Infinity));
+  const { c, k } = ordre[0];
+  const plusieurs = p.conditionnements.length > 1;
+  const f = estMachine(p) ? forfaitDe(p) : null;
+  const pose = f && typeof f.conditionnements[0].prix === 'number' ? f.conditionnements[0].prix : null;
+  return `<article class="pc" data-produit data-i="${i}" data-slug="${esc(p.slug)}" data-ref="${esc(p.ref)}" data-marque="${esc(p.marque)}" data-prix="${typeof c.prix === 'number' ? c.prix : ''}">
+            <a class="pc-lien" href="${urlProduit(p)}">
+              ${vignetteProduit(p)}
+              <h3>${esc(p.nom)}</h3>
+            </a>
+            <p class="pc-spec"${plusieurs ? ' hidden' : ''}>${esc(c.label)}</p>
+            ${
+              plusieurs
+                ? `<label class="pc-ver"><span class="visuel-masque">Version de ${esc(p.nom)}</span><select class="pc-version">${ordre
+                    .map((o) => `<option value="${o.k}"${o.k === k ? ' selected' : ''}>${esc(o.c.label)}</option>`)
+                    .join('')}</select></label>`
+                : ''
+            }
+            <p class="pc-prix"><b class="pc-montant">${typeof c.prix === 'number' ? `${euros(c.prix)} HT` : 'Prix sur demande'}</b>${
+              pose !== null ? `<span class="pc-pose">+ pose ${euros(pose).replace(',00', '')} HT</span>` : ''
+            }</p>
+            ${boutonAjout(p, c, k, 'Ajouter')}
+          </article>`;
 }
 
 /**
@@ -2496,26 +2533,41 @@ function rayonPage(r) {
   const service = r.service ? services.find((x) => x.slug === r.service) : null;
   const autres = rayonsBoutique.filter((x) => x.slug !== r.slug);
 
-  // Barre de tri (10/11/2026) : marque (dès deux marques) et prix.
-  const marquesListe = [...new Set(liste.map((p) => p.marque))].sort((a, b) => a.localeCompare(b, 'fr'));
-  const blocCategories = (classe) => `<section${classe}>
+  // Les collections en vignettes photo (décembre 2026) : nombre de références
+  // et premier prix, pour choisir d'un coup d'œil.
+  const tuile = (c) => {
+    const ps = produitsDeCategorie(c.slug);
+    const photo = ps.find((p) => p.photo);
+    const prix = ps.map(prixMini).filter((x) => x !== null);
+    return `<a class="rt" href="${urlCollection(c.slug)}">
+        <span class="rt-img">${photo ? `<img src="/assets/produits/${photo.photo}.jpg" width="800" height="800" alt="" loading="lazy" decoding="async">` : svg(c.icone)}</span>
+        <span class="rt-nom">${esc(c.nomCourt)}</span>
+        <span class="rt-info">${pluriel(ps.length, 'référence')}${prix.length ? ` · dès\u00a0${euros(Math.min(...prix)).replace(/,\d\d/, '')}` : ''}</span>
+      </a>`;
+  };
+  const blocCategories = (classe) => `<section class="rt-sec${classe ? ' alt' : ''}">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Rayon ${esc(r.nom)}</p><h2>Les catégories</h2></div>
-    <div class="grid3">
-      ${cols.map(carteCollection).join('\n      ')}
+    <h2 class="rt-titre">Les catégories</h2>
+    <div class="rt-grille">
+      ${cols.map(tuile).join('\n      ')}
     </div>
   </div>
 </section>`;
-  const blocProduits = (classe) => `<section${classe}>
+  // Toute la liste du rayon, filtrable par catégorie, marque et prix.
+  const filtres = preparerFiltres(liste, undefined, [
+    {
+      cle: 'col',
+      nom: 'Catégorie',
+      options: cols.map((c) => [c.slug, c.nomCourt]),
+      valeur: (p) => p.categorie,
+    },
+  ]);
+  const blocProduits = (classe) => `<section${classe} id="tout-le-rayon">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">${liste.length} références</p><h2>Tout le rayon ${esc(r.nom)}</h2></div>
-    ${barreTri({ marques: marquesListe, total: liste.length }, esc)}
-    <div class="grid3" id="catalogue">
-      ${liste.map(carteProduit).join('\n      ')}
-    </div>
+    <h2 class="rt-titre">Tout le rayon ${esc(r.nom)}</h2>
+    ${blocListe({ f: filtres, cartes: liste.map(carteFiltre), nom: ['référence', 'références'], titre: `Filtrer le rayon ${r.nom}`, total: liste.length }, esc)}
   </div>
-</section>
-<script>${SCRIPT_TRI}</script>`;
+</section>`;
 
   // Consommables : le client vient commander (QR code des machines) — les
   // produits d'abord, filtrables par marque, les catégories ensuite.
@@ -2545,14 +2597,13 @@ function rayonPage(r) {
 </section>`;
 
   const corps = `
-<div class="phero compact">
+${ariane(fil)}
+<section class="ctete">
   <div class="wrap">
-    <p class="eyebrow on-dark">Boutique · Rayon</p>
     <h1>${esc(r.nom)}</h1>
     <p>${esc(r.accroche)}</p>
   </div>
-</div>
-${ariane(fil)}
+</section>
 
 ${contenu}
 
@@ -2610,23 +2661,40 @@ function collectionPage(c) {
   const autres = categoriesPubliques.filter((x) => x.slug !== c.slug);
   const materiel = c.univers === 'materiel';
 
-  const corps = `
-<div class="phero compact">
-  <div class="wrap">
-    <p class="eyebrow on-dark">${esc(r ? `Rayon ${r.nom}` : 'Boutique')}</p>
-    <h1>${esc(c.nom)}</h1>
-    <p>${esc(c.description)}</p>
-  </div>
-</div>
-${ariane(fil)}
+  // Liste filtrable (décembre 2026) : facettes de data/filtres.mjs.
+  const config = filtresCollections[c.slug];
+  const nom = config?.nom || ['référence', 'références'];
+  const filtres = preparerFiltres(liste, config);
+  const poses = liste
+    .filter(estMachine)
+    .map((p) => forfaitDe(p)?.conditionnements[0].prix)
+    .filter((x) => typeof x === 'number');
+  const pmin = Math.min(...poses), pmax = Math.max(...poses);
+  const sousTitre = [
+    pluriel(liste.length, 'référence'),
+    poses.length
+      ? `pose et mise en service ${pmin === pmax ? `${Math.round(pmin)}` : `${Math.round(pmin)} à ${Math.round(pmax)}`}\u00a0€ HT`
+      : materiel ? '' : 'livraison par nos techniciens',
+  ].filter(Boolean).join(' · ');
 
-<section>
+  const corps = `
+${ariane(fil)}
+<section class="ctete">
   <div class="wrap">
-    ${c.intro ? `<p class="lead collec-intro">${esc(c.intro)}</p>` : ''}
-    ${c.conseil ? `<div class="conseil-famille"><b>Le conseil de nos techniciens.</b> ${esc(c.conseil)}</div>` : ''}
-    ${liste.length > 1 ? barreTri({ marques: [...new Set(liste.map((p) => p.marque))].sort((a, b) => a.localeCompare(b, 'fr')), total: liste.length }, esc) : ''}
-    <div class="grid3" id="catalogue">
-      ${liste.map(carteProduit).join('\n      ')}
+    <h1>${esc(c.nom)}</h1>
+    <p>${esc(sousTitre)}</p>
+  </div>
+</section>
+
+<section class="fl-sec">
+  <div class="wrap">
+    ${blocListe({ f: filtres, cartes: liste.map(carteFiltre), nom, titre: `Filtrer les ${nom[1]}`, total: liste.length }, esc)}
+    <div class="fl-aide">
+      <div>
+        <b>Pas sûr du bon modèle ?</b>
+        <span>${materiel ? 'Place disponible, volume, contraintes du local : nos techniciens vous orientent avant que vous commandiez.' : 'Envoyez une photo de la plaque signalétique de votre machine : nous confirmons la bonne référence.'}</span>
+      </div>
+      <a class="btn btn-primary btn-sm" href="tel:${site.telephoneE164}">Appeler le ${site.telephone}</a>
     </div>
     <p class="aucun-resultat">
       Vous ne trouvez pas votre référence ? <b>Notre boutique en ligne est plus courte que notre offre</b> :
@@ -2634,7 +2702,22 @@ ${ariane(fil)}
     </p>
   </div>
 </section>
-${liste.length > 1 ? `<script>${SCRIPT_TRI}</script>` : ''}
+
+${
+  c.intro || c.conseil
+    ? `<section class="alt">
+  <div class="wrap">
+    <div class="collec-conseil">
+      <p class="eyebrow">Bien choisir</p>
+      <h2>${esc(c.nom)} : nos conseils</h2>
+      <p>${esc(c.description)}</p>
+      ${c.intro ? `<p>${esc(c.intro)}</p>` : ''}
+      ${c.conseil ? `<div class="conseil-famille"><b>Le conseil de nos techniciens.</b> ${esc(c.conseil)}</div>` : ''}
+    </div>
+  </div>
+</section>`
+    : ''
+}
 
 ${blocRealisations(realisationsDeCollection(c.slug), { alt: true })}
 

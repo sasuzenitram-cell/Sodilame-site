@@ -206,6 +206,9 @@
         if (!d || !Array.isArray(d.tarifs) || !d.tarifs.length) return;
         var carte = {};
         d.tarifs.forEach(function (t) { carte[t.ref + '__' + t.cond] = t; });
+        // Les listes filtrables (src/filtres.mjs) choisissent la version
+        // affichée selon les filtres : elles lisent elles-mêmes ces tarifs.
+        window.sodilameTarifs = carte;
 
         masquerProduits(horsCatalogue(d.tarifs));
 
@@ -250,6 +253,7 @@
         });
         var cartesModifiees = false;
         Array.prototype.forEach.call(cartes, function (c) {
+          if (c.classList.contains('pc')) return; // prix tenu par la liste filtrable
           var p = mini[c.dataset.ref];
           if (typeof p !== 'number' || c.dataset.prix === String(p)) return;
           c.dataset.prix = String(p);
@@ -262,6 +266,7 @@
           cartesModifiees = true;
         });
         if (cartesModifiees && window.sodilameTri) window.sodilameTri.trier();
+        if (window.sodilameFiltres) window.sodilameFiltres.tarifs();
 
         // Forfaits : le prix affiché sous la machine, et celui que le bouton
         // transmettra au panier. Un forfait n'est jamais « hors vente » : une

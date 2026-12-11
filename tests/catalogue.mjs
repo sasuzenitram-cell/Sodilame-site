@@ -718,7 +718,7 @@ console.log('\n═══ Rayon Consommables : arrivée du QR code, filtre par ma
   const conso = categoriesPubliques.filter((c) => c.rayon === 'consommables').flatMap((c) => produitsDeCategorie(c.slug));
   const marquesConso = [...new Set(conso.map((p) => p.marque))];
   verifier(`filtre par marque sur les consommables (${marquesConso.length} marques)`,
-    h.includes('id="tri-marque"') && marquesConso.every((m) => h.includes(`<option value="${m}">`)));
+    h.includes('id="fl-panneau"') && marquesConso.every((m) => h.includes(`data-f="marque" data-v="${m}"`)));
   verifier('les produits passent avant les catégories sur les consommables',
     h.indexOf('id="catalogue"') > 0 && h.indexOf('id="catalogue"') < h.indexOf('Les catégories'));
 }
@@ -816,7 +816,7 @@ console.log('\n═══ Bandeau des prix retiré, barre de tri ═══');
   verifier('plus de bandeau « Tous les tarifs ne sont pas encore en ligne »',
     pages.every((f) => !/notice-prix|Tous les tarifs ne sont pas encore en ligne|Tarifs en cours de mise en ligne/.test(fs.readFileSync(f, 'utf8'))));
   const ray = fs.readFileSync('public/eshop/froid/index.html', 'utf8');
-  verifier('rayon : barre de tri avec marque et prix', ray.includes('id="tri-barre"') && ray.includes('id="tri-marque"') && ray.includes('value="prix-asc"'));
+  verifier('rayon : barre de tri avec marque et prix', ray.includes('id="fl-barre"') && ray.includes('data-f="marque"') && ray.includes('value="prix-asc"') && ray.includes('id="fl-pmax"'));
   const cat = fs.readFileSync('public/eshop/catalogue/index.html', 'utf8');
   verifier('catalogue : tri par prix, sans second filtre de marque', cat.includes('value="prix-desc"') && !cat.includes('id="tri-marque"'));
   const cartes = [...cat.matchAll(/data-produit data-ref="[^"]*" data-prix="([^"]*)"/g)].map((m) => m[1]);
@@ -1002,6 +1002,54 @@ console.log('\n═══ Pages frigoriste (07/12/2026) ═══');
     && page('/services/froid-professionnel').includes('href="/services/depannage-chambre-froide"')
     && page('/zone-intervention/arles').includes('href="/services/frigoriste-professionnel"'));
   verifier('les deux pages sont dans le sitemap', ['frigoriste-professionnel', 'depannage-chambre-froide'].every((x) => readFileSync('public/sitemap.xml', 'utf8').includes(`/services/${x}`)));
+}
+
+console.log('\n═══ Filtres par version des collections (décembre 2026) ═══');
+{
+  const fs = await import('node:fs');
+  const { filtresCollections, facettesObligatoires } = await import('../data/filtres.mjs');
+  const { preparerFiltres } = await import('../src/filtres.mjs');
+  // Chaque version d'une collection filtrée a une valeur sur ses facettes
+  // principales : un produit ajouté sans libellé exploitable est signalé ici.
+  const manques = [];
+  for (const [slug, cles] of Object.entries(facettesObligatoires)) {
+    const cfg = filtresCollections[slug];
+    for (const p of produitsDeCategorie(slug)) {
+      for (const v of p.conditionnements) {
+        const a = cfg.attributs(p, v);
+        for (const k of cles) if (a[k] === undefined) manques.push(`${slug} · ${v.label} · ${k}`);
+        for (const [k, val] of Object.entries(a)) {
+          const f = cfg.facettes.find((x) => x.cle === k);
+          if (val !== undefined && (!f || !f.options.some(([o]) => o === val))) manques.push(`${slug} · ${v.label} · ${k}=${val} hors options`);
+        }
+      }
+    }
+  }
+  verifier(`chaque version des collections filtrées a ses facettes${manques.length ? ' — ' + manques.slice(0, 4).join(' | ') : ''}`, manques.length === 0);
+
+  // Armoires : chiffres relevés sur la maquette validée.
+  const arm = produitsDeCategorie('armoires-refrigerees');
+  const f = preparerFiltres(arm, filtresCollections['armoires-refrigerees']);
+  const n = (cle, v) => f.facettes.find((x) => x.cle === cle).options.find((o) => o.v === v).n;
+  verifier('armoires : 23 fiches, 15 avec une version négative', arm.length === 23 && n('temp', 'negative') === 15);
+  verifier('armoires : bi-température = EP700HL et AGN602MX', n('temp', 'bi') === 2);
+  const neg = f.donnees.flatMap((d) => d.v.filter((v) => v[3].temp === 'negative').map((v) => v[2]));
+  verifier('armoires négatives de 2 854 à 8 276 € HT', Math.min(...neg) === 2854 && Math.max(...neg) === 8276);
+  const agb = f.donnees[arm.findIndex((p) => p.slug === 'infrico-agb-651-armoire-1-porte-gn-2-1')];
+  verifier('AGB 651 : la version négative est AGB651BT', agb.v.find((v) => v[3].temp === 'negative')[1].startsWith('AGB651BT'));
+
+  const h = fs.readFileSync('public/eshop/armoires-refrigerees/index.html', 'utf8');
+  verifier('page armoires : puces Positives / Négatives / Bi-température / Porte vitrée / Pâtisserie',
+    ['Positives', 'Négatives', 'Bi-température', 'Porte vitrée', 'Pâtisserie'].every((x) => h.includes(`aria-pressed="false">${x} <span`)));
+  verifier('page armoires : barre Filtrer · Trier et panneau', h.includes('class="fl-ouvrir"') && h.includes('id="fl-panneau"') && h.includes('id="fl-tri"'));
+  const cartes = [...h.matchAll(/<article class="pc"/g)].length;
+  verifier(`page armoires : une carte par fiche, avec bouton Ajouter (${cartes})`, cartes === 23 && [...h.matchAll(/class="btn btn-primary btn-sm ajout"/g)].length === 23);
+  verifier('page armoires : forfait de pose affiché sur la carte', h.includes('+ pose 150\u00a0€ HT') && h.includes('+ pose 250\u00a0€ HT'));
+  verifier('page armoires : aucune balise </script> dans les données', !/<\/script>/i.test((h.match(/id="fl-data">([\s\S]*?)<\/script>/) || [, ''])[1]));
+  const ray = fs.readFileSync('public/eshop/froid/index.html', 'utf8');
+  verifier('rayon Froid : 12 collections en vignettes, filtre par catégorie', [...ray.matchAll(/<a class="rt" /g)].length === 12 && ray.includes('data-f="col" data-v="armoires-refrigerees"'));
+  const menu = fs.readFileSync('public/eshop/index.html', 'utf8');
+  verifier('menu mobile : accordéon des rayons avec leurs collections', menu.includes('class="sn-mob"') && /<details[^>]*>\s*<summary>Froid<span>12<\/span><\/summary>/.test(menu));
 }
 
 console.log('\n═══ Redirections des anciennes URL ═══');

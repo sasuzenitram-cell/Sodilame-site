@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { site, navPrincipale, secteurs, etapes, formules } from '../data/site.mjs';
 import { sujets } from '../data/formulaire.mjs';
 import { marquesPied } from '../data/marques.mjs';
-import { ESHOP, URL_PANIER, URL_CATALOGUE, rayonsBoutique, collectionsDuRayon, urlRayon, rayonDuChemin } from '../data/produits.mjs';
+import { ESHOP, URL_PANIER, URL_CATALOGUE, rayonsBoutique, collectionsDuRayon, urlRayon, rayonDuChemin, produitsDeCategorie } from '../data/produits.mjs';
 
 // ---------------------------------------------------------------------------
 // Empreinte des fichiers statiques (anti-cache)
@@ -189,6 +189,33 @@ function entete(chemin) {
 // vers le site SODILAME. Il porte le vert de la boutique (body.boutique), la
 // vitrine garde son bleu.
 // ---------------------------------------------------------------------------
+// Menu des rayons sur mobile (décembre 2026) : sur un écran tactile, il n'y a
+// pas de survol pour ouvrir les collections d'un rayon. Un bouton « Rayons »
+// ouvre la liste ; chaque rayon s'y déplie en accordéon sur ses collections,
+// avec leur nombre de références. HTML pur (<details>) : rien à charger.
+function menuMobileBoutique(chemin) {
+  const rayonActif = rayonDuChemin(chemin);
+  const consommables = rayonsBoutique.find((r) => r.slug === 'consommables');
+  return `<details class="sn-mob">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Rayons</summary>
+      <div class="sn-mob-panneau">
+        ${consommables ? `<a class="sn-mob-express" href="${urlRayon(consommables.slug)}">Commander mes produits lessiviels →</a>` : ''}
+        ${rayonsBoutique
+          .map((r) => {
+            const cols = collectionsDuRayon(r.slug);
+            if (!cols.length) return `<a class="sn-mob-rayon" href="${urlRayon(r.slug)}">${r.nom}</a>`;
+            return `<details${rayonActif?.slug === r.slug ? ' open' : ''}>
+          <summary>${r.nom}<span>${cols.length}</span></summary>
+          ${cols.map((c) => `<a href="${ESHOP}/${c.slug}">${c.nomCourt}<span>${produitsDeCategorie(c.slug).length}</span></a>`).join('\n          ')}
+          <a class="sn-mob-tout" href="${urlRayon(r.slug)}">Tout le rayon ${r.nom} →</a>
+        </details>`;
+          })
+          .join('\n        ')}
+        <a class="sn-mob-rayon" href="${URL_CATALOGUE}">Tout le catalogue</a>
+      </div>
+    </details>`;
+}
+
 function enteteBoutique(chemin) {
   // Premier niveau : les rayons. Second niveau : leurs collections, dans un
   // menu déroulant (sur ordinateur) ; sur mobile, la page du rayon les liste.
@@ -237,6 +264,7 @@ function enteteBoutique(chemin) {
     </div>
   </div>
   <nav class="shop-nav" aria-label="Rayons de la boutique">
+    ${menuMobileBoutique(chemin)}
     <div class="wrap">
       ${rayonsBoutique.map(rayon).join('\n      ')}
       <a class="sn-tout" href="${URL_CATALOGUE}"${actif(URL_CATALOGUE) ? ' aria-current="page"' : ''}>Tout le catalogue</a>
