@@ -1,9 +1,11 @@
+import { articlesNouveauxDec2026B } from './articles-nouveaux-dec2026-b.mjs'
 import { articlesNouveaux } from './articles-nouveaux.mjs'
 // ---------------------------------------------------------------------------
 // Articles « Conseils » — longue traîne SEO
 // ---------------------------------------------------------------------------
 
 export const articles = [
+    ...articlesNouveauxDec2026B,
     ...articlesNouveaux,
   // =========================================================================
   {
