@@ -1229,8 +1229,8 @@ function schemaOffre(o) {
       },
     },
     directApply: true,
-    industry: 'Cuisine professionnelle, froid commercial, laverie',
-    qualifications: 'Permis B. Bases en électricité et en plomberie. Débutant motivé accepté, formation assurée en interne.',
+    industry: o.secteur || 'Cuisine professionnelle, froid commercial, laverie',
+    qualifications: o.qualifications || 'Permis B. Bases en électricité et en plomberie. Débutant motivé accepté, formation assurée en interne.',
   };
 }
 
@@ -1278,7 +1278,7 @@ function recrutementHub() {
     ? offresActives
         .map(
           (o) => `<a class="card" href="/recrutement/${o.slug}">
-          <div class="ico">${svg('outils')}</div>
+          <div class="ico">${svg(o.icone || 'outils')}</div>
           <h3>${esc(o.titreCourt)} (H/F)</h3>
           <p>${esc(o.accroche)}</p>
           <p style="margin-top:.9rem;font-size:.86rem;color:var(--navy)"><b>${esc(o.contrat)}</b> · ${esc(o.tempsTravail)} · ${esc(o.lieu)}${o.priseDePoste ? ` · Prise de poste : ${esc(o.priseDePoste.texte.toLowerCase())}` : ''}</p>
@@ -1305,7 +1305,7 @@ ${ariane(fil)}
     <div class="grid-art">
       <div class="prose">
         <h2>Le métier, tel qu'il est</h2>
-        <p>Un technicien de ${site.nom} part le matin avec sa tournée, son véhicule et ses pièces. Il passe la journée chez des restaurateurs, des hôteliers, des boulangers, des cuisines de collectivité. Il ouvre un four qui ne monte plus en température, démonte une pompe de lave-vaisselle, recherche une fuite sur un groupe froid, raccorde une machine neuve.</p>
+        <p>Un technicien de ${site.nom} part le matin avec sa tournée, son véhicule et ses pièces. Il passe la journée chez des restaurateurs, des hôteliers, des boulangers, des cuisines de collectivité, des établissements de santé. Il ouvre un four qui ne monte plus en température, démonte une pompe de lave-vaisselle, recherche une fuite sur un groupe froid, remet en route un séchoir de buanderie, raccorde une machine neuve.</p>
         <p>C'est un travail où l'on ne fait pas deux fois la même journée, où l'on est seul face au problème, et où l'on sait tout de suite si ce qu'on a fait fonctionne. Pour certains, c'est exactement ce qu'ils cherchent. Pour d'autres, c'est épuisant. Nous préférons le dire avant.</p>
 
         <h2>Ce que nous apportons</h2>
@@ -1364,8 +1364,8 @@ ${ariane(fil)}
 
   return page(
     {
-      titre: `Recrutement — ${site.nom} recrute en cuisine professionnelle à ${A.ville}`,
-      description: `${site.nom} recrute des techniciens de maintenance en cuisine professionnelle à ${A.ville} (13). Débutants acceptés, formation assurée, véhicule fourni. Postulez en ligne.`,
+      titre: `Recrutement — ${site.nom} recrute des techniciens à ${A.ville}`,
+      description: `${site.nom} recrute des techniciens de maintenance en cuisine professionnelle et en blanchisserie à ${A.ville} (13). Débutants acceptés, formation assurée, véhicule fourni. Postulez en ligne.`,
       chemin: '/recrutement',
       schemas: [schemaAriane(fil), schemaLocalBusiness()],
     },
@@ -1386,7 +1386,7 @@ function offrePage(o) {
     ['Lieu', o.lieu],
     ...(o.priseDePoste ? [['Prise de poste', o.priseDePoste.texte]] : []),
     ['Rémunération', o.salaire.texte],
-    ['Expérience', o.debutantAccepte ? 'Débutant accepté, formation assurée' : 'Expérience souhaitée'],
+    ['Expérience', o.experienceTexte || (o.debutantAccepte ? 'Débutant accepté, formation assurée' : 'Expérience souhaitée')],
   ];
 
   const corps = `
@@ -1418,8 +1418,8 @@ ${ariane(fil)}
         ${
           o.debutantAccepte
             ? `<div class="callout">
-          <p><b>Débutant&nbsp;? Postulez quand même.</b></p>
-          <p>Personne ne sort d'une formation en « dépannage de cuisine professionnelle » : cela n'existe pas. Nous formons sur notre matériel, en binôme, et c'est ainsi que la plupart de nos techniciens ont appris. Ce que nous ne pouvons pas vous apprendre, c'est l'envie de comprendre comment marche une machine.</p>
+          <p><b>${esc(o.debutantTitre || 'Débutant ? Postulez quand même.').replace(' ?', '&nbsp;?')}</b></p>
+          <p>${o.debutantTexte || "Personne ne sort d'une formation en « dépannage de cuisine professionnelle » : cela n'existe pas. Nous formons sur notre matériel, en binôme, et c'est ainsi que la plupart de nos techniciens ont appris. Ce que nous ne pouvons pas vous apprendre, c'est l'envie de comprendre comment marche une machine."}</p>
         </div>`
             : ''
         }

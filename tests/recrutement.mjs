@@ -44,6 +44,14 @@ console.log('\n═══ Offres ═══');
 
 const aujourdhui = new Date().toISOString().slice(0, 10);
 
+// Deux offres au même libellé court se confondraient dans le menu « Poste » :
+// le candidat ne saurait pas laquelle il choisit, et la direction non plus.
+verifier('chaque offre a son adresse et son libellé de poste',
+  new Set(offres.map((o) => o.slug)).size === offres.length &&
+  new Set(offres.map((o) => o.titreCourt)).size === offres.length);
+verifier('chaque offre active est proposée dans le menu « Poste » et listée sur /recrutement',
+  offresActives.every((o) => postes.includes(o.titreCourt) && hub.includes(`href="/recrutement/${o.slug}"`)));
+
 for (const o of offres) {
   const chemin = `public/recrutement/${o.slug}/index.html`;
   const html = lire(chemin);
