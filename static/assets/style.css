@@ -913,6 +913,7 @@ header.site.shop{background:#FBFDFA}
 .galerie-poste{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0 .5rem}
 .galerie-poste figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:var(--cream-d)}
 .galerie-poste img{display:block;width:100%;height:auto}
+.galerie-poste figure.paysage{grid-column:1/-1}
 .galerie-poste figcaption{position:absolute;left:10px;top:10px;background:rgba(18,28,40,.78);color:#fff;
   font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .6rem;border-radius:6px}
 

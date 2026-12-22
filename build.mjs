@@ -1418,7 +1418,7 @@ ${ariane(fil)}
         <div class="galerie-poste">
           ${o.photos
             .map(
-              (ph) => `<figure><img src="/assets/recrutement/${ph.fichier}" width="${ph.largeur}" height="${ph.hauteur}" alt="${esc(ph.alt)}" loading="lazy" decoding="async"><figcaption>${esc(ph.etiquette)}</figcaption></figure>`
+              (ph) => `<figure${ph.largeur > ph.hauteur ? ' class="paysage"' : ''}><img src="/assets/recrutement/${ph.fichier}" width="${ph.largeur}" height="${ph.hauteur}" alt="${esc(ph.alt)}" loading="lazy" decoding="async"><figcaption>${esc(ph.etiquette)}</figcaption></figure>`
             )
             .join('\n          ')}
         </div>`

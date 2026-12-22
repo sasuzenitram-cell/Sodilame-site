@@ -104,6 +104,41 @@ export const offres = [
       "Certaines journées finissent plus tard que prévu, parce qu'un restaurant doit rouvrir le soir même. Ces heures-là sont payées.",
     ],
 
+    // Photos prises par SODILAME chez ses clients (fournies par Mathieu le
+    // 22/12/2026), exportées sans métadonnées. Aucun client nommé.
+    photosTitre: 'Le matériel sur lequel vous travaillerez',
+    photosTexte: "Des équipements que nous installons et que nous entretenons, photographiés chez nos clients.",
+    photos: [
+      {
+        fichier: 'cuisine-unox-cheftop.jpg', largeur: 900, hauteur: 1200, etiquette: 'Unox',
+        alt: 'Four mixte Unox Cheftop sur piètement inox, sous la hotte d’une cuisine de restaurant à côté d’un fourneau',
+      },
+      {
+        fichier: 'cuisine-rational-selfcookingcenter.jpg', largeur: 900, hauteur: 1200, etiquette: 'Rational',
+        alt: 'Four mixte Rational SelfCookingCenter dix niveaux sur son support, dans une cuisine de collectivité',
+      },
+      {
+        fichier: 'cuisine-mkn-spacecombi.jpg', largeur: 900, hauteur: 1200, etiquette: 'MKN',
+        alt: 'Four mixte compact MKN SpaceCombi sur piètement, avec son filtre à eau, dans une petite cuisine carrelée',
+      },
+      {
+        fichier: 'cuisine-rational-ivario.jpg', largeur: 900, hauteur: 1200, etiquette: 'iVario',
+        alt: 'Sauteuse multifonction Rational iVario Pro couvercle ouvert, raccordée dans une cuisine',
+      },
+      {
+        fichier: 'cuisine-table-refrigeree.jpg', largeur: 900, hauteur: 1200, etiquette: 'Froid',
+        alt: 'Table réfrigérée inox trois portes avec l’étiquette SAV SODILAME, dans le couloir d’une cuisine',
+      },
+      {
+        fichier: 'cuisine-winterhalter-uc.jpg', largeur: 900, hauteur: 1200, etiquette: 'Laverie',
+        alt: 'Lave-verres Winterhalter UC sur son socle à portillon, sous le comptoir d’un bar',
+      },
+      {
+        fichier: 'cuisine-infrico-saladette.jpg', largeur: 1200, hauteur: 900, etiquette: 'Préparation',
+        alt: 'Plan de travail réfrigéré Infrico à tiroirs, plan granit et vitrine à bacs gastronormes, dans une pizzeria',
+      },
+    ],
+
     motsCles: [
       'technicien de maintenance',
       'technicien SAV cuisine professionnelle',
