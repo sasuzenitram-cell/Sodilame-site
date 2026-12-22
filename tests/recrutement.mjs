@@ -70,6 +70,24 @@ for (const o of offres) {
       o.valideJusquau >= aujourdhui,
       `valide jusqu'au ${o.valideJusquau}, nous sommes le ${aujourdhui}`);
     verifier('    la date de publication n’est pas dans le futur', o.publieeLe <= aujourdhui, o.publieeLe);
+
+    // Google for Jobs fait reculer puis disparaître une offre dont la date de
+    // publication vieillit, même si elle reste valide : au-delà de deux mois,
+    // il faut la republier (nouvelle `publieeLe`) ou la clore.
+    const age = (Date.parse(aujourdhui) - Date.parse(o.publieeLe)) / 864e5;
+    verifier('    l’offre a été publiée ou republiée il y a moins de 60 jours',
+      age <= 60, `publiée le ${o.publieeLe}, il y a ${Math.round(age)} jours`);
+  }
+
+  // La date de prise de poste : la même pour le candidat et pour Google, et
+  // l'offre ne doit pas expirer avant elle.
+  if (o.priseDePoste) {
+    verifier('    la prise de poste est affichée',
+      html.includes(o.priseDePoste.texte) || html.includes(o.priseDePoste.texte.toLowerCase()), o.priseDePoste.texte);
+    verifier('    la prise de poste balisée correspond (jobStartDate)',
+      job.jobStartDate === o.priseDePoste.date, String(job.jobStartDate));
+    verifier("    l'offre reste valide jusqu'à la prise de poste",
+      o.valideJusquau >= o.priseDePoste.date, `${o.valideJusquau} < ${o.priseDePoste.date}`);
   }
 
   // Le candidat et Google doivent lire le même montant.

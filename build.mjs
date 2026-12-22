@@ -1192,12 +1192,14 @@ function schemaOffre(o) {
     title: o.titre,
     description:
       `<p>${esc(o.accroche)}</p><p>${esc(o.resume)}</p>` +
+      (o.priseDePoste ? `<p>Prise de poste : ${esc(o.priseDePoste.texte.toLowerCase())}.</p>` : '') +
       `<h3>Missions</h3><ul>${o.missions.map((m) => `<li>${esc(texte(m))}</li>`).join('')}</ul>` +
       `<h3>Profil</h3><ul>${o.profil.map((p) => `<li>${esc(texte(p))}</li>`).join('')}</ul>` +
       `<h3>Conditions</h3><ul>${o.avantages.map((a) => `<li>${esc(a.titre)} — ${esc(a.detail)}</li>`).join('')}</ul>`,
     identifier: { '@type': 'PropertyValue', name: site.nom, value: o.slug },
     datePosted: o.publieeLe,
     validThrough: `${o.valideJusquau}T23:59:59+01:00`,
+    ...(o.priseDePoste ? { jobStartDate: o.priseDePoste.date } : {}),
     employmentType: o.contratSchema,
     hiringOrganization: {
       '@type': 'Organization',
@@ -1279,7 +1281,7 @@ function recrutementHub() {
           <div class="ico">${svg('outils')}</div>
           <h3>${esc(o.titreCourt)} (H/F)</h3>
           <p>${esc(o.accroche)}</p>
-          <p style="margin-top:.9rem;font-size:.86rem;color:var(--navy)"><b>${esc(o.contrat)}</b> · ${esc(o.tempsTravail)} · ${esc(o.lieu)}</p>
+          <p style="margin-top:.9rem;font-size:.86rem;color:var(--navy)"><b>${esc(o.contrat)}</b> · ${esc(o.tempsTravail)} · ${esc(o.lieu)}${o.priseDePoste ? ` · Prise de poste : ${esc(o.priseDePoste.texte.toLowerCase())}` : ''}</p>
           <span class="more">Lire l'offre et postuler →</span>
         </a>`
         )
@@ -1382,6 +1384,7 @@ function offrePage(o) {
   const faitsSaillants = [
     ['Contrat', `${o.contrat} — ${o.tempsTravail}`],
     ['Lieu', o.lieu],
+    ...(o.priseDePoste ? [['Prise de poste', o.priseDePoste.texte]] : []),
     ['Rémunération', o.salaire.texte],
     ['Expérience', o.debutantAccepte ? 'Débutant accepté, formation assurée' : 'Expérience souhaitée'],
   ];
@@ -1443,7 +1446,7 @@ ${ariane(fil)}
           ${faitsSaillants
             .map(
               ([l, v]) =>
-                `<div class="tier" style="border-color:var(--line);color:var(--ink);align-items:flex-start"><b style="color:var(--navy);white-space:nowrap">${esc(l)}</b><span style="color:var(--terra);text-align:right">${esc(v)}</span></div>`
+                `<div class="tier" style="border-color:var(--line);color:var(--ink);align-items:flex-start"><b style="color:var(--navy);white-space:nowrap">${esc(l)}</b><span style="color:var(--terra);text-align:right;white-space:normal">${esc(v)}</span></div>`
             )
             .join('\n          ')}
           <a class="btn btn-primary btn-sm" href="#postuler" style="width:100%;justify-content:center;margin-top:18px">Postuler</a>
@@ -3490,7 +3493,11 @@ for (const a of articles) await ecrire(`/conseils/${a.slug}`, articlePage(a), { 
 await ecrire('/a-propos', aPropos(), { priorite: 0.7 });
 await ecrire('/marques', marquesHub(), { priorite: 0.8 });
 for (const m of marques) await ecrire(`/marques/${m.slug}`, marquePage(m), { priorite: 0.7 });
-await ecrire('/recrutement', recrutementHub(), { priorite: 0.6 });
+await ecrire('/recrutement', recrutementHub(), {
+  priorite: 0.6,
+  // Le hub change quand une offre est publiée ou republiée.
+  majParDefaut: offresActives.map((o) => o.publieeLe).sort().at(-1),
+});
 // Une offre pourvue reste publiée, en priorité basse : les candidats qui ont
 // gardé le lien tombent sur « poste pourvu » plutôt que sur un 404, et la page
 // conserve le référencement qu'elle a mis des mois à acquérir.

@@ -40,8 +40,15 @@ export const offres = [
     contratSchema: 'FULL_TIME',
     tempsTravail: '35 h, du lundi au vendredi',
     lieu: 'Saint-Martin-de-Crau (13310)',
-    publieeLe: '2026-10-05',
-    valideJusquau: '2027-04-05',
+    // Session de recrutement ouverte le 22/12/2026 pour une prise de poste en
+    // mars 2027 (première diffusion : 05/10/2026). `publieeLe` a été remise à
+    // jour : Google for Jobs fait descendre puis disparaître les offres dont
+    // la date de publication vieillit, même quand elles restent valides.
+    publieeLe: '2026-12-22',
+    valideJusquau: '2027-03-31',
+
+    // Affichée sur la page et dans le balisage (jobStartDate).
+    priseDePoste: { date: '2027-03-01', texte: 'Mars 2027' },
 
     // Fourchette affichée et balisée. Décision du 05/10/2026 : la fourchette
     // seule, sans détailler le salaire d'embauche — la page est lue aussi par
