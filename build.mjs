@@ -1411,6 +1411,20 @@ ${ariane(fil)}
           ${o.missions.map((m) => `<li>${m}</li>`).join('\n          ')}
         </ul>
 
+        ${
+          o.photos?.length
+            ? `<h2>${esc(o.photosTitre || 'Le matériel')}</h2>
+        ${o.photosTexte ? `<p>${esc(o.photosTexte)}</p>` : ''}
+        <div class="galerie-poste">
+          ${o.photos
+            .map(
+              (ph) => `<figure><img src="/assets/recrutement/${ph.fichier}" width="${ph.largeur}" height="${ph.hauteur}" alt="${esc(ph.alt)}" loading="lazy" decoding="async"><figcaption>${esc(ph.etiquette)}</figcaption></figure>`
+            )
+            .join('\n          ')}
+        </div>`
+            : ''
+        }
+
         <h2>Le profil que nous cherchons</h2>
         <ul>
           ${o.profil.map((p) => `<li>${p}</li>`).join('\n          ')}
@@ -1463,8 +1477,8 @@ ${ariane(fil)}
         <p class="eyebrow">Candidature</p>
         <h2>Postuler à ce poste</h2>
         <p>Trois lignes et un CV suffisent. Si vous n'avez pas de CV à jour, envoyez quand même le formulaire avec votre numéro : nous vous rappelons, et c'est souvent plus parlant qu'une feuille A4.</p>
-        <div class="info-row"><i>${svg('tel')}</i><span><b>Téléphone</b><a href="tel:${site.telephoneE164}">${site.telephone}</a></span></div>
-        <div class="info-row"><i>${svg('pin')}</i><span><b>Atelier</b><span>${A.rue} — ${A.complement}<br>${A.codePostal} ${A.ville}</span></span></div>
+        <div class="info-row" style="border-color:var(--line)"><i style="background:var(--cream-d)">${svg('tel')}</i><span><b style="color:var(--terra)">Téléphone</b><a href="tel:${site.telephoneE164}" style="color:var(--navy);font-size:1.15rem;font-weight:700">${site.telephone}</a></span></div>
+        <div class="info-row"><i style="background:var(--cream-d)">${svg('pin')}</i><span><b style="color:var(--terra)">Atelier</b><span style="color:var(--ink)">${A.rue} — ${A.complement}<br>${A.codePostal} ${A.ville}</span></span></div>
       </div>
       ${formulaireCandidature(o.titreCourt)}
     </div>

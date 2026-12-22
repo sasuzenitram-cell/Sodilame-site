@@ -187,6 +187,29 @@ export const offres = [
       "Le poste est physique : un lave-linge professionnel pèse plusieurs centaines de kilos. La manutention se fait à deux et avec le bon matériel, mais il faut aimer le terrain.",
     ],
 
+    // Photos prises par SODILAME chez ses clients (fournies par Mathieu le
+    // 22/12/2026), exportées sans métadonnées. Aucun client nommé.
+    photosTitre: 'Le matériel sur lequel vous travaillerez',
+    photosTexte: "Des machines que nous avons installées et que nous entretenons, photographiées chez nos clients.",
+    photos: [
+      {
+        fichier: 'buanderie-girbau-lave-linge-ecran.jpg', largeur: 900, hauteur: 1200, etiquette: 'Girbau',
+        alt: 'Lave-linge essoreur Girbau à écran tactile en fin de cycle, installé dans une buanderie',
+      },
+      {
+        fichier: 'buanderie-girbau-calandre.jpg', largeur: 900, hauteur: 1200, etiquette: 'Calandre',
+        alt: 'Calandre Girbau PB5119 raccordée à son conduit d’extraction en inox, dans une buanderie en sous-sol',
+      },
+      {
+        fichier: 'buanderie-miele-lave-linge.jpg', largeur: 900, hauteur: 1200, etiquette: 'Miele',
+        alt: 'Lave-linge Miele Professional gris acier à écran tactile et arrêt d’urgence, avec l’étiquette SAV SODILAME',
+      },
+      {
+        fichier: 'buanderie-miele-dosage.jpg', largeur: 900, hauteur: 1200, etiquette: 'Dosage',
+        alt: 'Deux lave-linge Miele Professional blancs sous une rangée de pompes de dosage automatique des produits lessiviels',
+      },
+    ],
+
     secteur: 'Blanchisserie et buanderie professionnelles',
     qualifications:
       'Permis B. Bases en électricité et en plomberie. Expérience en blanchisserie appréciée ; débutant motivé accepté, formation assurée en interne.',

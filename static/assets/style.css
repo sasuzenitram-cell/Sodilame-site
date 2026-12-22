@@ -909,6 +909,13 @@ header.site.shop{background:#FBFDFA}
   .realisation{grid-template-columns:1fr}
 }
 
+/* Photos d'une offre d'emploi : le matériel du poste, en 2 colonnes. */
+.galerie-poste{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0 .5rem}
+.galerie-poste figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:var(--cream-d)}
+.galerie-poste img{display:block;width:100%;height:auto}
+.galerie-poste figcaption{position:absolute;left:10px;top:10px;background:rgba(18,28,40,.78);color:#fff;
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .6rem;border-radius:6px}
+
 /* Rayons de la boutique */
 .rayon-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .rayon-tete .more{font-weight:600;white-space:nowrap}

@@ -111,6 +111,24 @@ for (const o of offres) {
     job.jobLocation.address.postalCode === '13310');
   verifier('    la candidature se fait sur le site (directApply)', job.directApply === true);
 
+  // Le bloc téléphone / atelier est sur fond clair : sans couleur explicite,
+  // il hérite du texte blanc prévu pour les sections sombres et devient
+  // illisible (signalé par Mathieu le 22/12/2026).
+  const lignesInfo = [...html.matchAll(/<div class="info-row"[^]*?<\/div>/g)].map((m) => m[0]);
+  verifier('    téléphone et adresse lisibles sur fond clair',
+    lignesInfo.length >= 2 && lignesInfo.every((l) => /color:var\(--(navy|ink)\)/.test(l)),
+    `${lignesInfo.length} ligne(s)`);
+
+  // Les photos du poste : servies, décrites, sans métadonnées (une photo
+  // d'iPhone porte la position GPS du client).
+  for (const ph of o.photos || []) {
+    const f = `static/assets/recrutement/${ph.fichier}`;
+    const octets = existsSync(f) ? readFileSync(f) : Buffer.alloc(0);
+    verifier(`    photo ${ph.fichier} : présente, décrite, affichée, sans EXIF`,
+      octets.length > 0 && ph.alt?.length > 30 && html.includes(`/assets/recrutement/${ph.fichier}`) &&
+      !octets.includes(Buffer.from('Exif\0\0')));
+  }
+
   // Une offre pourvue reste en ligne, mais le dit.
   if (!o.active) {
     verifier('    une offre pourvue l’annonce clairement', /poste est pourvu/i.test(html));
