@@ -24,6 +24,8 @@ import { preparerFiltres, blocListe } from './src/filtres.mjs';
 import { filtresCollections, filtresRayons } from './data/filtres.mjs';
 import { POSES_GROUPEES } from './data/pose-groupee.mjs';
 import { complements } from './data/complements.mjs';
+import { fichesIllustrees } from './data/fiches-illustrees.mjs';
+import { ficheIllustree } from './src/fiche-illustree.mjs';
 import {
   page, ariane, schemaAriane, schemaLocalBusiness, schemaFaq, blocFaq, blocSecteurs,
   blocEtapes, blocFormules, blocMySodilame, blocCtaFinal, blocContact, blocLivraison, formulaire,
@@ -2118,13 +2120,16 @@ function blocVisuel(p) {
   const v = p.vue3d;
   const credit = p.photo && p.creditVisuel ? `<p class="credit-visuel">Visuel${v ? ' et modèle 3D' : ''} © ${esc(p.creditVisuel)}</p>` : '';
   if (!v) return vignetteProduit(p, ' grande') + credit;
-  return `<div class="vue3d" data-glb="${esc(v.glb)}"${v.usdz ? ` data-usdz="${esc(v.usdz)}"` : ''} data-alt="${esc(`${p.marque} ${p.nom} — vue 3D`)}">
-            ${vignetteProduit(p, ' grande')}
-            <button type="button" class="btn btn-outline btn-sm vue3d-btn" aria-pressed="false">${svg('installation')}<span>Voir en 3D</span></button>
-          </div>
+  return `${bloc3d(p, vignetteProduit(p, ' grande'))}
           ${credit}
           <script>${SCRIPT_VUE3D}</script>`;
 }
+
+/** Le bouton « Voir en 3D » autour d'une photo (`.vign`). À suivre de SCRIPT_VUE3D. */
+const bloc3d = (p, photo) => `<div class="vue3d" data-glb="${esc(p.vue3d.glb)}"${p.vue3d.usdz ? ` data-usdz="${esc(p.vue3d.usdz)}"` : ''} data-alt="${esc(`${p.marque} ${p.nom} — vue 3D`)}">
+            ${photo}
+            <button type="button" class="btn btn-outline btn-sm vue3d-btn" aria-pressed="false">${svg('installation')}<span>Voir en 3D</span></button>
+          </div>`;
 
 const SCRIPT_VUE3D = `(function(){
   var bloc = document.currentScript.parentNode.querySelector('.vue3d');
@@ -3204,8 +3209,34 @@ function produitPage(p) {
             <span>${svg('bidon')}En stock à Saint-Martin-de-Crau</span>
             <span>${svg('user')}Aucun paiement en ligne</span>`;
 
-  const corps = `
-${ariane(fil)}
+  // Fiche illustrée (31/12/2026) : remplace l'en-tête et le corps classiques
+  // pour les machines décrites dans data/fiches-illustrees.mjs. Les blocs de
+  // bas de page, le balisage et le titre Google restent communs.
+  const illustree = fichesIllustrees[p.ref]
+    ? ficheIllustree(p, fichesIllustrees[p.ref], {
+        forfait,
+        euros,
+        prixTexte,
+        prixMini,
+        boutonAjout,
+        urlProduit,
+        produit: (ref) => produitsPublics.find((x) => x.ref === ref),
+        retraitVente: retraitVente(p),
+        vue3d: (photo) => `${bloc3d(p, photo)}
+          <script>${SCRIPT_VUE3D}</script>`,
+        suite: `${blocFichesFabricant}
+    ${blocComplements(p)}
+    <details class="fiche-plus">
+      <summary>Livraison, installation et facturation</summary>
+      <div>
+        ${livraison}
+      </div>
+    </details>
+    ${marque ? `<p>${esc(p.marque)} chez ${esc(site.nom)} : gammes, points forts et services associés sur notre <a href="/marques/${marque.slug}">page ${esc(p.marque)}</a>.</p>` : ''}`,
+      })
+    : '';
+
+  const hautDeFiche = illustree || `
 <section class="ctete fiche-tete">
   <div class="wrap">
     <p class="eyebrow">${esc(p.marque)} · Réf. ${esc(p.ref)}</p>
@@ -3271,7 +3302,10 @@ ${ariane(fil)}
       </aside>
     </div>
   </div>
-</section>
+</section>`;
+
+  const corps = `
+${ariane(fil)}${hautDeFiche}
 
 ${blocRealisations(realisationsDuProduit(p.ref), { sansLienVers: [p.ref] })}
 

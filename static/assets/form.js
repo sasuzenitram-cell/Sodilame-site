@@ -41,6 +41,9 @@
         if (f.sujet.options[i].text === cible) { f.sujet.selectedIndex = i; break; }
       }
     }
+    // Bouton « Demander un devis » d'une fiche : ?produit=Miele … PWM 912
+    var pr = (p.get('produit') || '').slice(0, 120);
+    if (pr && f.message && !f.message.value) f.message.value = 'Bonjour, je souhaite un devis pour : ' + pr + '.\n';
   } catch (e) {}
 
   // ---- Jeton --------------------------------------------------------------
