@@ -33,7 +33,10 @@ import {
 } from './src/layout.mjs';
 
 const OUT = 'public';
-const nav = { services: servicesNav, villes: villesNav, produits: produitsNav };
+// Pied de page : les rayons seulement. Les 39 familles faisaient une colonne
+// interminable (Mathieu, 31/12/2026) ; elles restent dans le menu de la
+// boutique, sur chaque page de rayon et dans le plan du site.
+const nav = { services: servicesNav, villes: villesNav, produits: rayonsBoutique.map((r) => ({ nom: r.nom, url: urlRayon(r.slug) })) };
 const pages = []; // pour sitemap + plan du site
 
 async function ecrire(chemin, html, { priorite = 0.7, dansSitemap = true, majParDefaut } = {}) {

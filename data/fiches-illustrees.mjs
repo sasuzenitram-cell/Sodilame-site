@@ -17,6 +17,7 @@
 // RÈGLES (brief du 31/12/2026, décisions de Mathieu) :
 // — garantie affichée : « Garantie SODILAME 2 ans, pièces et main-d'œuvre » ;
 //   la prise en charge du déplacement n'est JAMAIS écrite sur le site ;
+// — délai RATIONAL : 4 à 10 jours (Mathieu, 31/12/2026) ;
 // — délai Miele : 2 à 4 semaines (exception voulue à la règle « pas de
 //   promesse de délai ») ;
 // — pas d'équivalence « nombre de chambres » : Miele n'en publie pas ;
@@ -25,8 +26,12 @@
 // — textes écrits pour SODILAME : ni copie de Miele, ni d'Expert Blanchisserie.
 // ---------------------------------------------------------------------------
 
+import { secheLingeMiele } from './illustrees/miele-seche-linge.mjs';
+import { autresMiele } from './illustrees/miele-autres.mjs';
+import { rational } from './illustrees/rational.mjs';
+
 export const GARANTIE = 'Garantie SODILAME 2 ans, pièces et main-d’œuvre';
-export const DELAIS = { 'Miele Professional': '2 à 4 semaines' };
+export const DELAIS = { 'Miele Professional': '2 à 4 semaines', Rational: '4 à 10 jours' };
 
 /** Tarifs proposés au départ du calculateur : le client met les siens. */
 export const TARIFS_EXEMPLE = { eau: 4.5, kwh: 0.22 };
@@ -562,4 +567,8 @@ export const fichesIllustrees = {
       },
     ],
   },
+
+  ...secheLingeMiele({ IMG, NOTE, fr, vue, carte, carteImg, emb, Q_DELAI }),
+  ...autresMiele({ IMG, NOTE, fr, vue, carte, carteImg, carteEauChaude, emb, socle, VERSIONS_4, preparer60, EAU_1, VIDANGE_1, DOSAGE, Q_POMPE, Q_230, Q_DELAI, qEauChaude }),
+  ...rational({ IMG }),
 };

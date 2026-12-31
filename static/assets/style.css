@@ -1366,3 +1366,8 @@ details.fiche-plus h3{font-size:1rem;margin:1rem 0 .4rem}
 .fx .vue3d{margin:0}
 .fx .vue3d-btn{width:auto;align-self:center;border-radius:99px;min-height:44px;padding:0 20px}
 @media (max-width:900px){.fx .vue3d-modele{width:min(100%,420px);margin:0 auto}}
+.fx-tailles{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:6px;color:#fff}
+.fx-tailles li{margin:0;padding:0}
+.fx-tailles a{color:#fff;font-weight:600}
+.fx-tailles b{color:var(--gold)}
+.fx-tailles small{color:#D7E6DC;font-size:.86rem;white-space:nowrap}

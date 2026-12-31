@@ -20,7 +20,8 @@ const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 /** « 46 % », « 100 g » : l'unité ne part jamais seule à la ligne. */
 const insecables = (x) =>
   typeof x === 'string'
-    ? x.replace(/(\d) (?=(?:%|g|kg|cm|mm|L|kWh|kW|min|minutes|A|V|N|tr\/min|\d{3})(?![\wà-ÿ]))/g, '$1\u00a0')
+    ? x.replace(/(\d) (?=(?:%|g|kg|cm|mm|m³\/h|L|kWh|kW|min|minutes|A|V|N|tr\/min|\d{3})(?![\wà-ÿ]))/g, '$1\u00a0')
+        .replace(/ ([:;?!»])/g, '\u00a0$1')
     : Array.isArray(x)
       ? x.map(insecables)
       : x && typeof x === 'object'
@@ -29,6 +30,15 @@ const insecables = (x) =>
 
 /** Coût d'un cycle : litres / 1 000 × prix du m³ + kWh × prix du kWh. */
 export const coutCycle = (litres, kwh, prixEau, prixKwh) => (litres / 1000) * prixEau + kwh * prixKwh;
+
+/** Taille d'un four ou d'une sauteuse pour n couverts par jour. */
+export const verdictCouverts = (cv, ref, n) => {
+  const [, a, b] = cv.gamme.find(([r]) => r === ref);
+  return {
+    titre: n < a ? 'Trop grand' : n > b ? 'Trop petit' : 'C’est la bonne taille',
+    aucun: !cv.gamme.some(([, x, y]) => n >= x && n <= y),
+  };
+};
 
 /** Passage de porte : largeur de la porte moins le plus petit côté au sol. */
 export const margePorte = (porte, l, p) => porte - Math.min(l, p);
@@ -42,6 +52,11 @@ export const verdictPorte = (marge) => (marge >= 100 ? 'ok' : marge >= 0 ? 'just
 export function ficheIllustree(p, donneesFiche, o) {
   const d = insecables(donneesFiche);
   const delai = DELAIS[p.marque];
+  // Accord : « elle » par défaut (la machine), « il » pour un four ou un séchoir.
+  const m = d.genre === 'm';
+  const il = m ? 'il' : 'elle';
+  const e = m ? '' : 'e';
+  const source = p.creditVisuel || p.marque;
   const versions = p.conditionnements;
   const prod = (ref) => {
     const x = o.produit(ref);
@@ -52,7 +67,7 @@ export function ficheIllustree(p, donneesFiche, o) {
   const texte = (t) =>
     esc(t)
       .replace(/\{prix:([^}]+)\}/g, (_, r) => `${o.euros(prod(r).conditionnements[0].prix)}\u00a0HT`)
-      .replace(/\{ecart\}/g, () => `${o.euros(versions[1].prix - versions[0].prix)}\u00a0HT`)
+      .replace(/\{ecart(?::(\d)-(\d))?\}/g, (_, a, b) => `${o.euros(versions[a ?? 1].prix - versions[b ?? 0].prix)}\u00a0HT`)
       .replace(/\{delai\}/g, () => {
         if (!delai) throw new Error(`fiche illustrée ${p.ref} : pas de délai pour ${p.marque}`);
         return delai;
@@ -124,21 +139,53 @@ export function ficheIllustree(p, donneesFiche, o) {
         </div>`;
 
   // 4 — Une journée avec la machine
-  const j = d.journee;
+  const j = d.journee && {
+    titre: `Une journée avec le ${p.ref}`,
+    phrase: 'Réglez le nombre de lavages que fait votre établissement dans une journée.',
+    curseur: 'Cycles par jour',
+    quantite: 'Linge lavé par jour',
+    temps: 'Temps de lavage, en eau froide',
+    unite: 'kg',
+    note: 'Combien de chambres ou de résidents cela représente ? Cela dépend de votre linge et de son rythme de change : nous faisons le calcul avec vous, sur vos chiffres.',
+    ...d.journee,
+  };
   const hm = (min) => `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`;
   const journee = j
     ? `
   <section class="fx-b"><div class="fx-w"><div class="fx-fort">
     <div>
-      <h2>Une journée avec le ${esc(p.ref)}</h2>
-      <p>Réglez le nombre de lavages que fait votre établissement dans une journée.</p>
-      <label class="fx-rl" for="fx-jc"><span>Cycles par jour</span><output id="fx-jc-v" for="fx-jc">${j.cycles}</output></label>
+      <h2>${esc(j.titre)}</h2>
+      <p>${esc(j.phrase)}</p>
+      <label class="fx-rl" for="fx-jc"><span>${esc(j.curseur)}</span><output id="fx-jc-v" for="fx-jc">${j.cycles}</output></label>
       <input type="range" id="fx-jc" min="1" max="${j.max}" value="${j.cycles}">
     </div>
     <div class="fx-res">
-      <div><span>Linge lavé par jour</span><b class="fx-gros" id="fx-jkg">${j.cycles * j.kg} kg</b></div>
-      <div><span>Temps de lavage, en eau froide</span><b class="fx-moy" id="fx-jh">${hm(j.cycles * j.minutes)}</b></div>
-      <p class="fx-ex">Combien de chambres ou de résidents cela représente ? Cela dépend de votre linge et de son rythme de change : nous faisons le calcul avec vous, sur vos chiffres.</p>
+      <div><span>${esc(j.quantite)}</span><b class="fx-gros" id="fx-jkg">${nf(j.cycles * j.kg)} ${esc(j.unite)}</b></div>
+      ${j.minutes ? `<div><span>${esc(j.temps)}</span><b class="fx-moy" id="fx-jh">${hm(j.cycles * j.minutes)}</b></div>` : ''}
+      <p class="fx-ex">${esc(j.note)}</p>
+    </div>
+  </div></div></section>`
+    : '';
+
+  // 4 bis — Cuisson : combien de couverts ? Fourchettes publiées par le fabricant.
+  const cv = d.couverts;
+  const nomTaille = (ref) => (versions.length && ref === p.ref ? `<b>${esc(ref)}</b>` : `<a href="${o.urlProduit(prod(ref))}">${esc(ref)}</a>`);
+  const taille = cv && verdictCouverts(cv, p.ref, cv.depart);
+  const blocCouverts = cv
+    ? `
+  <section class="fx-b"><div class="fx-w"><div class="fx-fort">
+    <div>
+      <h2>Quelle taille pour vos couverts ?</h2>
+      <p>Réglez le nombre de couverts que vous servez dans une journée.</p>
+      <label class="fx-rl" for="fx-cv"><span>Couverts par jour</span><output id="fx-cv-v" for="fx-cv">${cv.depart}</output></label>
+      <input type="range" id="fx-cv" min="${cv.min}" max="${cv.max}" step="10" value="${cv.depart}">
+    </div>
+    <div class="fx-res" aria-live="polite">
+      <div><span>${esc(p.ref)}</span><b class="fx-moy" id="fx-cv-t">${taille.titre}</b></div>
+      <div><span>Les modèles prévus pour ce volume</span><ul class="fx-tailles">${cv.gamme
+        .map(([ref, a, b]) => `<li data-fx-min="${a}" data-fx-max="${b}"${cv.depart >= a && cv.depart <= b ? '' : ' hidden'}>${nomTaille(ref)} <small>${a} à ${b} couverts</small></li>`)
+        .join('')}<li data-fx-audela${taille.aucun ? '' : ' hidden'}>${esc(cv.audela)}</li></ul></div>
+      <p class="fx-ex">Fourchettes données par ${esc(source)}. Votre carte et vos horaires comptent aussi : nous en parlons avant de choisir.</p>
     </div>
   </div></div></section>`
     : '';
@@ -146,8 +193,8 @@ export function ficheIllustree(p, donneesFiche, o) {
   // 5 — Pourquoi la choisir
   const cartes = d.cartes?.length
     ? bloc(
-        'Pourquoi la choisir',
-        `Ce que la machine change pour vous, d’après la fiche technique ${p.creditVisuel || p.marque}.`,
+        `Pourquoi ${m ? 'le' : 'la'} choisir`,
+        d.cartesSous || `Ce que la machine change pour vous, d’après la fiche technique ${source}.`,
         `<div class="fx-cartes">${d.cartes
           .map(
             (c) => `<div class="fx-carte">${
@@ -157,7 +204,7 @@ export function ficheIllustree(p, donneesFiche, o) {
             }<div><h3>${esc(c.titre)}</h3><p>${esc(c.texte)}</p></div></div>`
           )
           .join('')}</div>
-    ${d.nePasFaire ? `<p class="fx-pas"><b>Ce qu’elle ne fait pas :</b> ${texte(d.nePasFaire)}</p>` : ''}`
+    ${d.nePasFaire ? `<p class="fx-pas"><b>Ce qu’${il} ne fait pas :</b> ${texte(d.nePasFaire)}</p>` : ''}`
       )
     : '';
 
@@ -165,29 +212,32 @@ export function ficheIllustree(p, donneesFiche, o) {
   // été retiré à la demande de Mathieu (31/12/2026), il faisait peur au client.
   const T = TARIFS_EXEMPLE;
   const c0 = d.cycles?.[0];
-  const cout0 = c0 ? coutCycle(c0[1], c0[2], T.eau, T.kwh) : 0;
+  const cout0 = c0 ? coutCycle(c0[1] || 0, c0[2], T.eau, T.kwh) : 0;
+  const avecEau = d.cycles?.some((c) => c[1]);
+  const passage = d.passage || 'cycle';
+  const conso = (c) => `${c[1] ? `${nf(c[1], 1).replace(',0', '')} L d’eau et ` : ''}${nf(c[2], 2)} kWh par ${passage}`;
   const cout = c0
     ? bloc(
-        'Combien coûte un cycle ?',
-        `Mettez vos tarifs : le calcul reprend l’eau et l’électricité publiées par ${p.creditVisuel || p.marque}.`,
+        `Combien coûte un ${passage} ?`,
+        `Mettez vos tarifs : le calcul reprend ${avecEau ? 'l’eau et l’électricité publiées' : 'la consommation d’électricité publiée'} par ${source}.`,
         `<div class="fx-duo">
       <div class="fx-ent">
         ${
           d.cycles.length > 1
-            ? `<div role="group" aria-label="Raccordement"><span class="fx-lab">Raccordement</span><div class="fx-pills">${d.cycles
+            ? `<div role="group" aria-label="${esc(d.choixCout || 'Raccordement')}"><span class="fx-lab">${esc(d.choixCout || 'Raccordement')}</span><div class="fx-pills">${d.cycles
                 .map((c, i) => `<button type="button" data-fx-cycle="${i}" aria-pressed="${!i}">${esc(c[0])}</button>`)
                 .join('')}</div></div>`
             : ''
         }
-        <div><label class="fx-lab" for="fx-eau">Prix de l’eau</label><span class="fx-ch"><input type="number" id="fx-eau" value="${T.eau}" min="0" step="0.05" inputmode="decimal"> € par m³</span></div>
+        ${avecEau ? `<div><label class="fx-lab" for="fx-eau">Prix de l’eau</label><span class="fx-ch"><input type="number" id="fx-eau" value="${T.eau}" min="0" step="0.05" inputmode="decimal"> € par m³</span></div>` : ''}
         <div><label class="fx-lab" for="fx-kwh">Prix de l’électricité</label><span class="fx-ch"><input type="number" id="fx-kwh" value="${T.kwh}" min="0" step="0.01" inputmode="decimal"> € par kWh</span></div>
       </div>
       <div class="fx-sortie" aria-live="polite">
-        <div><span>Un cycle</span><b class="fx-gros" id="fx-cout">${nf(cout0, 2)} €</b></div>
-        <span id="fx-conso">${nf(c0[1], 1).replace(',0', '')} L d’eau et ${nf(c0[2], 2)} kWh par cycle</span>
+        <div><span>Un ${esc(passage)}</span><b class="fx-gros" id="fx-cout">${nf(cout0, 2)} €</b></div>
+        <span id="fx-conso">${conso(c0)}</span>
       </div>
     </div>
-    <p class="fx-detail">Tarifs de départ donnés en exemple. Source des consommations : ${esc(d.sourceCycles)}. Lessive non comptée. En eau chaude, le coût de production de l’eau chaude n’est pas compté.</p>`
+    <p class="fx-detail">Tarifs de départ donnés en exemple. Source des consommations : ${esc(d.sourceCycles)}. ${esc(d.noteCout || 'Lessive non comptée. En eau chaude, le coût de production de l’eau chaude n’est pas compté.')}</p>`
       )
     : '';
 
@@ -209,21 +259,21 @@ export function ficheIllustree(p, donneesFiche, o) {
   // 8 — En une fois
   const lots = d.enUneFois?.length
     ? bloc(
-        'Ce que vous lavez en une fois',
-        `Un cycle accepte l’une ou l’autre de ces charges, d’après ${p.creditVisuel || p.marque}.`,
-        `<div class="fx-lots">${d.enUneFois.map(([n, t]) => `<div><b>${nf(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`
+        d.lotsTitre || 'Ce que vous lavez en une fois',
+        d.lotsSous || `Un cycle accepte l’une ou l’autre de ces charges, d’après ${source}.`,
+        `<div class="fx-lots">${d.enUneFois.map(([n, t]) => `<div><b>${typeof n === 'number' ? nf(n) : esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`
       )
     : '';
 
   // 9 — Passage de porte
   const porte = d.cotes?.length
     ? bloc(
-        'Est-ce qu’elle passe chez vous ?',
-        'Mesurez la porte la plus étroite du trajet, entre le camion et la buanderie.',
+        `Est-ce qu’${il} passe chez vous ?`,
+        `Mesurez la porte la plus étroite du trajet, entre le camion et ${d.lieu || 'la buanderie'}.`,
         `<div class="fx-duo">
       <div class="fx-ent">
         <div><label class="fx-rl" for="fx-porte"><span>Largeur de la porte</span><output id="fx-porte-v" for="fx-porte">${nf(d.porteDepart || 900)} mm</output></label>
-        <input type="range" id="fx-porte" min="600" max="1300" step="10" value="${d.porteDepart || 900}"></div>
+        <input type="range" id="fx-porte" min="600" max="${d.porteMax || 1300}" step="10" value="${d.porteDepart || 900}"></div>
         ${
           d.cotes[0].emb
             ? `<div role="group" aria-label="Emballage"><span class="fx-lab">Machine</span><div class="fx-pills"><button type="button" data-fx-emb="0" aria-pressed="true">Sans emballage</button><button type="button" data-fx-emb="1" aria-pressed="false">Dans son emballage</button></div></div>`
@@ -241,7 +291,7 @@ export function ficheIllustree(p, donneesFiche, o) {
   const prep = d.preparer?.length
     ? bloc(
         'Ce qu’il faut préparer',
-        `Ce que votre électricien et votre plombier doivent prévoir, d’après la fiche ${p.creditVisuel || p.marque}.`,
+        `Ce que votre électricien et votre plombier doivent prévoir, d’après la fiche ${source}.`,
         `<div class="fx-raccs">${d.preparer.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div>
     <p class="fx-verif">${svg('audit')}<span><b>Nous vérifions tout sur place avant la commande.</b> ${esc(p.attention || '')}</span></p>`
       )
@@ -256,7 +306,7 @@ export function ficheIllustree(p, donneesFiche, o) {
         `<a class="fx-assoc" href="${o.urlProduit(a)}" data-produit data-ref="${esc(a.ref)}" data-prix="${o.prixMini(a) ?? ''}">
       <img src="/assets/produits/${a.photo}.jpg" width="800" height="800" alt="${esc(`${a.marque} ${a.nom}`)}" loading="lazy" decoding="async">
       <span><b class="fx-at">${esc(d.associe.titre)}</b><span>${esc(d.associe.texte)}</span></span>
-      <span class="prod-bas"><span class="cond"${a.conditionnements.length > 1 ? ' data-plusieurs="1"' : ''}>${a.conditionnements.length > 1 ? 'dès ' : ''}<b class="prix-carte">${o.euros(o.prixMini(a))} HT</b></span><span class="more">Voir la fiche →</span></span>
+      <span class="prod-bas">${d.associe.sansPrix ? '' : `<span class="cond"${a.conditionnements.length > 1 ? ' data-plusieurs="1"' : ''}>${a.conditionnements.length > 1 ? 'dès ' : ''}<b class="prix-carte">${o.euros(o.prixMini(a))} HT</b></span>`}<span class="more">Voir la fiche →</span></span>
     </a>`
       )
     : '';
@@ -284,10 +334,12 @@ export function ficheIllustree(p, donneesFiche, o) {
     : '';
 
   const donnees = {
-    journee: j || null,
+    journee: j ? { kg: j.kg, minutes: j.minutes || 0, unite: j.unite } : null,
     cycles: d.cycles || null,
     cotes: d.cotes || null,
     nom: p.ref,
+    passage,
+    couverts: cv ? cv.gamme.find(([r]) => r === p.ref) : null,
   };
 
   return `
@@ -300,10 +352,10 @@ export function ficheIllustree(p, donneesFiche, o) {
       ${d.chiffres?.length ? `<div class="fx-cles">${d.chiffres.map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>` : ''}
       ${o.retraitVente}
       ${achat}
-      <p class="fx-local">${svg('pin')}<span>Posée, mise en service et dépannée par l’équipe de Saint-Martin-de-Crau.</span></p>
+      <p class="fx-local">${svg('pin')}<span>Posé${e}, mis${e} en service et dépanné${e} par l’équipe de Saint-Martin-de-Crau.</span></p>
     </div>
   </div>
-${journee}${cartes}${cout}${video}${lots}${porte}${prep}${associe}${questions}
+${journee}${blocCouverts}${cartes}${cout}${video}${lots}${porte}${prep}${associe}${questions}
   <section class="fx-b"><div class="fx-w prose fx-suite">
     ${o.suite}
   </div></section>
@@ -365,20 +417,29 @@ const SCRIPT_FICHE = `(function(){
   if (D.journee) $('fx-jc').addEventListener('input', function(){
     var c = +this.value, m = c * D.journee.minutes;
     $('fx-jc-v').textContent = c;
-    $('fx-jkg').textContent = n(c * D.journee.kg) + ' kg';
-    $('fx-jh').textContent = Math.floor(m / 60) + ' h ' + ('0' + m % 60).slice(-2);
+    $('fx-jkg').textContent = n(c * D.journee.kg) + ' ' + D.journee.unite;
+    if ($('fx-jh')) $('fx-jh').textContent = Math.floor(m / 60) + ' h ' + ('0' + m % 60).slice(-2);
+  });
+
+  // Couverts par jour
+  if (D.couverts) $('fx-cv').addEventListener('input', function(){
+    var c = +this.value, vus = 0;
+    $('fx-cv-v').textContent = c;
+    $('fx-cv-t').textContent = c < D.couverts[1] ? 'Trop grand' : c > D.couverts[2] ? 'Trop petit' : 'C\\u2019est la bonne taille';
+    tous('[data-fx-min]').forEach(function(l){ var ok = c >= +l.getAttribute('data-fx-min') && c <= +l.getAttribute('data-fx-max'); l.hidden = !ok; if (ok) vus++; });
+    R.querySelector('[data-fx-audela]').hidden = vus > 0;
   });
 
   // Coût d'un cycle
   var cy = 0;
   function cout(){
-    var c = D.cycles[cy], val = function(i){ return Math.max(0, parseFloat($(i).value) || 0); };
-    var t = c[1] / 1000 * val('fx-eau') + c[2] * val('fx-kwh');
+    var c = D.cycles[cy], val = function(i){ return $(i) ? Math.max(0, parseFloat($(i).value) || 0) : 0; };
+    var t = (c[1] || 0) / 1000 * val('fx-eau') + c[2] * val('fx-kwh');
     $('fx-cout').textContent = n(t, 2) + ' \\u20ac';
-    $('fx-conso').textContent = n(c[1], 1).replace(',0', '') + ' L d\\u2019eau et ' + n(c[2], 2) + ' kWh par cycle';
+    $('fx-conso').textContent = (c[1] ? n(c[1], 1).replace(',0', '') + ' L d\\u2019eau et ' : '') + n(c[2], 2) + ' kWh par ' + D.passage;
   }
   if (D.cycles) {
-    ['fx-eau', 'fx-kwh'].forEach(function(i){ $(i).addEventListener('input', cout); });
+    ['fx-eau', 'fx-kwh'].forEach(function(i){ if ($(i)) $(i).addEventListener('input', cout); });
     choix('data-fx-cycle', function(b){ cy = +b.getAttribute('data-fx-cycle'); cout(); });
   }
 
@@ -394,7 +455,7 @@ const SCRIPT_FICHE = `(function(){
   var emb = 0;
   function porte(){
     if (!D.cotes) return;
-    var C = D.cotes[ver] || D.cotes[0], B = emb ? C.emb : C;
+    var C = D.cotes[ver] || D.cotes[0], B = emb && C.emb ? C.emb : C;
     var L = +$('fx-porte').value, q = Math.min(B.l, B.p), g = Math.max(B.l, B.p), m = L - q;
     var cl = m >= 100 ? 'ok' : m >= 0 ? 'juste' : 'non';
     var ti = { ok: 'Ça passe', juste: 'C\\u2019est juste', non: 'Trop étroit' }[cl];
@@ -403,10 +464,11 @@ const SCRIPT_FICHE = `(function(){
       non: 'Il manque ' + n(-m) + ' mm. ' + (emb ? 'Essayez sans emballage : la machine peut être déballée avant de passer.' : 'Appelez-nous : on cherche un autre passage avec vous.') }[cl];
     $('fx-porte-v').textContent = n(L) + ' mm';
     $('fx-verdict').className = 'fx-verdict fx-' + cl;
+    if (B.h >= 1700) tx += ' Vérifiez aussi la hauteur : ' + n(B.h) + ' mm.';
     $('fx-verdict').innerHTML = '<b>' + ti + '</b>' + tx;
     $('fx-cotes').textContent = (emb ? 'Emballage : ' : 'Machine : ') + n(B.l) + ' mm de large, ' + n(B.p) + ' mm de profondeur, ' + n(B.h) + ' mm de haut'
       + (emb ? '' : ', ' + n(C.poids) + ' kg') + '. Le côté de ' + n(q) + ' mm passe en premier.';
-    var k = .26, x = 260, y = 70, lp = L * k, lm = q * k, pr = g * k, ym = y + 24;
+    var k = Math.min(.26, 300 / Math.max(C.l, C.p, C.emb ? C.emb.l : 0, C.emb ? C.emb.p : 0)), x = 260, y = 70, lp = L * k, lm = q * k, pr = g * k, ym = y + 24;
     var co = { ok: '#2F7D5B', juste: '#B26A00', non: '#B3261E' }[cl];
     var li = function(a, b, c, d){ return '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="#1B4A3E" stroke-width="1.5"/>'; };
     var te = function(yy, t, f, w){ return '<text x="' + x + '" y="' + yy + '" text-anchor="middle" font-size="16" fill="' + f + '"' + (w ? ' font-weight="700"' : '') + '>' + t + '</text>'; };
