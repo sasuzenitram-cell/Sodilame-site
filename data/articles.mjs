@@ -1,3 +1,4 @@
+import { articlesNouveauxJan2027 } from './articles-nouveaux-jan2027.mjs'
 import { articlesNouveauxDec2026B } from './articles-nouveaux-dec2026-b.mjs'
 import { articlesNouveaux } from './articles-nouveaux.mjs'
 // ---------------------------------------------------------------------------
@@ -5,6 +6,7 @@ import { articlesNouveaux } from './articles-nouveaux.mjs'
 // ---------------------------------------------------------------------------
 
 export const articles = [
+    ...articlesNouveauxJan2027,
     ...articlesNouveauxDec2026B,
     ...articlesNouveaux,
   // =========================================================================
